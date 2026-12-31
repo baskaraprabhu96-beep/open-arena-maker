@@ -69,9 +69,7 @@ input[type=range]{appearance:none;width:100%;height:18px;border-radius:9px;borde
 #story{display:grid}.sh{display:flex;gap:16px;align-items:center}.sh i{width:64px;height:64px;border-radius:16px;border:1px solid #0002}.sh h2{font-size:26px;line-height:1.2}.says{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}.says span{padding:5px 12px;border-radius:7px;font-size:14px;font-weight:500}
 dl{margin:16px 0 20px;display:grid;gap:10px}dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}dt{font-weight:600;font-size:15px}dd{margin:0;font-size:15px;color:var(--q)}dd.great,dd.fine,dd.rare{display:flex;gap:8px}dd.great{color:#1D6C3D}dd.rare{color:#7A5200}
 .mock{border-radius:12px;border:1px solid var(--line);padding:18px;font-size:14px!important}.mock .ds-button,.mock .ds-field{min-height:36px;padding:7px 13px;font-size:13px}.mock .ds-button{align-self:start}.hero{background:var(--primary);color:var(--on-primary);border-radius:var(--radius-large);padding:22px 14px;margin:0 0 12px;font-size:17px}.hero b,.mock b{font-weight:600}
-.phone{width:240px;max-width:100%;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column}.phone .ds-button{margin-top:12px;align-self:stretch}
 .site{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.site .nav{display:flex;gap:16px;align-items:center;padding:10px 14px}.site .mh{margin:0 auto 0 0}.hero.big{border-radius:0;margin:0;padding:34px 20px;display:grid;gap:16px;justify-items:start;font-size:22px;line-height:1.2}.mock .inv{background:var(--on-primary);color:var(--primary)}
-.dash{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}.side{display:grid;gap:4px;align-content:start}.side span:not(.mark){padding:7px 10px;border-radius:min(var(--radius),12px);color:var(--text-quiet)}.side .on{background:var(--primary-soft);color:var(--on-primary-soft)!important;font-weight:600}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nums div{background:var(--card);border:1px solid var(--line);border-radius:min(var(--radius),12px);padding:10px}.nums small{display:block;color:var(--text-quiet);font-size:13px}.nums b{font-size:20px}.bars{display:flex;gap:9px;align-items:end;height:84px;margin:12px 0}.bars i{flex:1;background:var(--primary);border-radius:4px 4px 0 0}
 .big{font-size:22px;margin-top:44px}.note.wide{max-width:760px}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.lgo{position:relative}.lgo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.lgp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;min-height:190px;padding:20px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;overflow-wrap:anywhere}.lgp svg{width:132px;height:132px}.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0002}.lgp b{font-size:21px;font-weight:600;line-height:1.2}.lgo :checked+.lgp{border-color:var(--b);box-shadow:0 0 0 1px var(--b)}.lgo :focus-visible+.lgp{outline:3px solid var(--b);outline-offset:3px}
 .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn .i{margin-right:8px}.btn:focus-within{outline:3px solid var(--b);outline-offset:2px}
@@ -82,7 +80,7 @@ dl{margin:16px 0 20px;display:grid;gap:10px}dl div{display:grid;grid-template-co
 footer{border-top:1px solid var(--line);background:#fff}footer p{max-width:1240px;margin:auto;padding:20px 24px;font-size:14px;color:var(--q)}footer a{color:var(--b7)}
 @media(min-width:1081px){.bgcol .sws{grid-template-columns:repeat(8,minmax(0,1fr))}.row .sws{grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}.row .sws li{padding:7px 1px}}
 @media(max-width:1080px){.row,.bg2,.pickrow{grid-template-columns:minmax(0,1fr)}.ops{grid-template-columns:minmax(0,1fr);max-width:520px;gap:28px}.row>aside{order:0}}
-@media(max-width:760px){.logos{grid-template-columns:1fr 1fr}.lgp{min-height:150px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.dash{grid-template-columns:minmax(0,1fr)}.two,.reds,.boards,.get{grid-template-columns:minmax(0,1fr)}.drop{min-height:260px}#steps button:not(.now) span{display:none}main{padding:28px 16px 56px}header>div{padding:8px 16px}.panel{padding:16px}table{font-size:13px}.aa{display:none}th,td{padding:9px 5px}}
+@media(max-width:760px){.logos{grid-template-columns:1fr 1fr}.lgp{min-height:150px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.two,.reds,.boards,.get{grid-template-columns:minmax(0,1fr)}.drop{min-height:260px}#steps button:not(.now) span{display:none}main{padding:28px 16px 56px}header>div{padding:8px 16px}.panel{padding:16px}table{font-size:13px}.aa{display:none}th,td{padding:9px 5px}}
 @media(prefers-reduced-motion:no-preference){.btn,.dl,.ds-button{transition:background .15s}}
 </style>
 <style>.i{stroke-width:1.5}</style>
@@ -250,11 +248,9 @@ footer{border-top:1px solid var(--line);background:#fff}footer p{max-width:1240p
   }
 
   /* ---------- backgrounds ---------- */
-  /* Data-heavy products get neutral pages first, so charts and status colors read correctly */
-  function backgrounds(base, product) {
+  function backgrounds(base) {
     const c = lch(base), h = c.c < 0.035 ? 260 : c.h;
-    const first = (id, l) => product === 'dashboard' ? [...l.filter(x => x.id === id), ...l.filter(x => x.id !== id)] : l;
-    const b = {
+    return {
       light: [
         { id: 'tint', name: 'Hint of your color', hex: fromLch(0.978, 0.007, h), why: 'Feels like your brand, and white cards stand out on it.' },
         { id: 'white', name: 'White', hex: '#FFFFFF', why: 'Clean and simple. Photos and logos look right on it.' },
@@ -266,7 +262,6 @@ footer{border-top:1px solid var(--line);background:#fff}footer p{max-width:1240p
         { id: 'navy', name: 'Night blue', hex: '#111927', why: 'Calm and technical. Common in dashboards.' },
         { id: 'black', name: 'Pure black', hex: '#000000', why: 'Strongest contrast, but bright text can feel harsh on it.' }]
     };
-    return { light: first('gray', b.light), dark: first('soft', b.dark) };
   }
   /* A light page must be light enough, a dark page dark enough. If not, returns the nearest one that works */
   function checkBackground(h, theme) {
@@ -342,20 +337,20 @@ footer{border-top:1px solid var(--line);background:#fff}footer p{max-width:1240p
   }
   /* What a color usually says. Common patterns in design, not fixed rules. */
   const STORY = {
-    red: { says: ['Energy', 'Appetite', 'Urgency'], text: 'Red gets seen first. It feels fast, bold and emotional.', best: ['food', 'fun', 'shopping'], rare: ['money', 'health'], product: { app: 'Strong for a single big action. Too much of it makes a screen tiring.', website: 'Works well for a headline or one button on a calm page.', dashboard: 'Hard to use here, because people read red numbers as problems.' } },
-    orange: { says: ['Friendly', 'Affordable', 'Active'], text: 'Orange is warm and approachable. It has red’s energy without the alarm.', best: ['food', 'shopping', 'travel'], rare: ['money', 'health'], product: { app: 'Great for playful, everyday apps.', website: 'Good for offers and sign-up buttons.', dashboard: 'Use it lightly. It sits close to the warning color.' } },
-    yellow: { says: ['Happy', 'Bright', 'Attention'], text: 'Yellow is the most cheerful color, and the easiest to spot from far away.', best: ['food', 'travel', 'fun'], rare: ['money', 'health'], product: { app: 'Lovely for pictures and backgrounds. Too light for text.', website: 'Good as a big color block with dark text.', dashboard: 'Avoid for buttons. People read it as a warning.' } },
-    green: { says: ['Natural', 'Healthy', 'Growth'], text: 'Green feels fresh and safe. Many people link it to nature and to money growing.', best: ['food', 'health', 'money'], rare: ['fun'], product: { app: 'Friendly and calm. Give success messages an icon, so they stand apart.', website: 'Good for natural and local products.', dashboard: 'Careful here, because green numbers already mean “good”.' } },
-    teal: { says: ['Calm', 'Care', 'Clean'], text: 'Teal mixes the trust of blue with the freshness of green.', best: ['health', 'travel', 'learning'], rare: [], product: { app: 'Easy to look at for a long time.', website: 'Feels clean and modern.', dashboard: 'A good choice. It doesn’t fight with red, yellow or green status colors.' } },
-    blue: { says: ['Trust', 'Calm', 'Clear'], text: 'Blue is the safest choice. It feels dependable, and few people dislike it.', best: ['money', 'health', 'work', 'learning', 'travel'], rare: ['food'], product: { app: 'People already know blue means “tap here”.', website: 'Clear for links and buttons. Many others use it, so your logo has to stand out.', dashboard: 'The easiest choice. It stays apart from every status color.' } },
-    purple: { says: ['Creative', 'Special', 'Curious'], text: 'Purple feels imaginative and a little premium. Fewer companies use it, so it’s easy to remember.', best: ['fun', 'learning', 'shopping', 'work'], rare: [], product: { app: 'Stands out on a phone full of blue icons.', website: 'Good for new and creative products.', dashboard: 'Works well. No status color looks like it.' } },
-    pink: { says: ['Bold', 'Playful', 'Warm'], text: 'Pink is confident and fun. It gets noticed quickly.', best: ['shopping', 'fun'], rare: ['money', 'work'], product: { app: 'Strong for social and lifestyle apps.', website: 'Great in big shapes and pictures.', dashboard: 'Use it lightly. Strong pinks can look close to error red.' } },
-    neutral: { says: ['Quiet', 'Classic', 'Premium'], text: 'Black and gray step back, so photos and products do the talking.', best: ['shopping', 'work', 'fun'], rare: ['food'], product: { app: 'Elegant, but add clear icons so buttons are easy to find.', website: 'Perfect when your photos are strong.', dashboard: 'Very readable. Every status color stands out on it.' } }
+    red: { says: ['Energy', 'Appetite', 'Urgency'], text: 'Red gets seen first. It feels fast, bold and emotional.', best: ['food', 'fun', 'shopping'], rare: ['money', 'health'] },
+    orange: { says: ['Friendly', 'Affordable', 'Active'], text: 'Orange is warm and approachable. It has red’s energy without the alarm.', best: ['food', 'shopping', 'travel'], rare: ['money', 'health'] },
+    yellow: { says: ['Happy', 'Bright', 'Attention'], text: 'Yellow is the most cheerful color, and the easiest to spot from far away.', best: ['food', 'travel', 'fun'], rare: ['money', 'health'] },
+    green: { says: ['Natural', 'Healthy', 'Growth'], text: 'Green feels fresh and safe. Many people link it to nature and to money growing.', best: ['food', 'health', 'money'], rare: ['fun'] },
+    teal: { says: ['Calm', 'Care', 'Clean'], text: 'Teal mixes the trust of blue with the freshness of green.', best: ['health', 'travel', 'learning'], rare: [] },
+    blue: { says: ['Trust', 'Calm', 'Clear'], text: 'Blue is the safest choice. It feels dependable, and few people dislike it.', best: ['money', 'health', 'work', 'learning', 'travel'], rare: ['food'] },
+    purple: { says: ['Creative', 'Special', 'Curious'], text: 'Purple feels imaginative and a little premium. Fewer companies use it, so it’s easy to remember.', best: ['fun', 'learning', 'shopping', 'work'], rare: [] },
+    pink: { says: ['Bold', 'Playful', 'Warm'], text: 'Pink is confident and fun. It gets noticed quickly.', best: ['shopping', 'fun'], rare: ['money', 'work'] },
+    neutral: { says: ['Quiet', 'Classic', 'Premium'], text: 'Black and gray step back, so photos and products do the talking.', best: ['shopping', 'work', 'fun'], rare: ['food'] }
   };
   function story(h, a) {
     const k = kind(h), s = STORY[k];
     const fit = s.best.includes(a.industry) ? 'great' : s.rare.includes(a.industry) ? 'rare' : 'fine';
-    return { kind: k, name: colorName(h), says: s.says, text: s.text, best: s.best, fit, product: s.product[a.product] || s.product.app };
+    return { kind: k, name: colorName(h), says: s.says, text: s.text, best: s.best, fit };
   }
 
   /* ---------- the Open Arena Figma file ----------
@@ -954,7 +949,6 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
   const steps = () => st.path === 'fresh' ? ['start', 'questions', 'color', 'logo', 'pages', 'done'] : ['start', 'questions', 'color', 'pages', 'done'];
   const Q = [
     ['industry', 'What kind of business is it?', { money: 'Money', health: 'Health', shopping: 'Shopping', food: 'Food', travel: 'Travel', learning: 'Learning', fun: 'Entertainment', work: 'Work tools', other: 'Something else' }],
-    ['product', 'What are you making?', { app: 'A phone app', website: 'A website', dashboard: 'A dashboard' }],
     ['users', 'Who uses it most?', { everyone: 'Everyone', experts: 'Experts at work', young: 'Young people', older: 'Older people' }],
     ['feel', 'How should it feel?', { modern: 'Modern', traditional: 'Traditional', playful: 'Playful', calm: 'Calm' }],
     ['corners', 'Corners', { sharp: 'Sharp', soft: 'Soft', round: 'Round' }],
@@ -962,7 +956,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
   const FOR = { money: 'money', health: 'health', shopping: 'shopping', food: 'food', travel: 'travel', learning: 'learning', fun: 'entertainment', work: 'work tools', other: 'your business' };
   const RED = { quiet: ['Quiet red', 'Red stays in the logo. Buttons get another color.', 'Money, health, travel, work tools'], two: ['Two reds', 'Buttons use your red. Delete gets a different red and an icon.', 'Shopping, food'], bold: ['Bold red', 'Buttons use your red. Delete is only an outline and asks twice.', 'Entertainment'] };
   const SAMPLE = { money: ['Send money', 'Amount', '₹2,400', 'Send'], health: ['Book a visit', 'Date', '14 March', 'Book'], shopping: ['Your bag', 'Discount code', 'SAVE10', 'Pay now'], learning: ['Join a class', 'Class code', 'ART-204', 'Join'], food: ['Order lunch', 'Deliver to', '12 Lake Road', 'Order'], travel: ['Plan a trip', 'Where to', 'Munnar', 'Search'], fun: ['Get tickets', 'Seats', '2 seats, row F', 'Book'], work: ['New task', 'Task name', 'Plan the launch', 'Add task'], other: ['New request', 'Title', 'Office chair', 'Send'] };
-  const FRESH = () => ({ step: 'start', path: 'logo', seen: [], name: '', logo: '', mark: null, round: 0, want: 0, found: [], brand: '#1B63E8', a: { industry: 'other', product: 'app', users: 'everyone', feel: 'modern', corners: 'soft', space: 'normal', red: 'quiet' }, pick: 0, touched: false, lightId: '', darkId: '', ownLight: '', ownDark: '' });
+  const FRESH = () => ({ step: 'start', path: 'logo', seen: [], name: '', logo: '', mark: null, round: 0, want: 0, found: [], brand: '#1B63E8', a: { industry: 'other', users: 'everyone', feel: 'modern', corners: 'soft', space: 'normal', red: 'quiet' }, pick: 0, touched: false, lightId: '', darkId: '', ownLight: '', ownDark: '' });
   let st = FRESH();
   let note = '', confirmDelete = '';
 
@@ -974,7 +968,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
   function bgOf(theme, base) {
     const id = st[theme + 'Id'], own = st[theme === 'light' ? 'ownLight' : 'ownDark'];
     if (id === 'own' && own) return E.checkBackground(own, theme).hex;
-    const l = E.backgrounds(base, st.a.product)[theme]; return (l.find(b => b.id === id) || l[0]).hex;
+    const l = E.backgrounds(base)[theme]; return (l.find(b => b.id === id) || l[0]).hex;
   }
   const system = (o = option()) => E.build({ brand: st.brand, base: o.hex, light: bgOf('light', o.hex), dark: bgOf('dark', o.hex), answers: st.a });
   const logo = c => st.logo ? `<img class="${c}" src="${st.logo}" alt="">` : `<span class="${c} mark" style="background:${st.brand};color:${E.textOn(st.brand, 4.5)}">${esc(company()[0].toUpperCase())}</span>`;
@@ -1017,7 +1011,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
       <div class="more"><button type="button" class="btn o" data-act="more">${ic('refresh')}Show more ideas</button><label class="btn o">I have a logo now<input type="file" id="file2" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="sr"></label></div>
       <p class="hint">These are starting points. Other people can get the same pictures, so ask a designer to make yours special before you register it.</p>${foot(st.mark ? 'Next: backgrounds' : 'Skip for now')}`; },
 
-    pages: () => { const o = option(), b = E.backgrounds(o.hex, st.a.product), s = system();
+    pages: () => { const o = option(), b = E.backgrounds(o.hex), s = system();
       const col = th => { const own = st[th === 'light' ? 'ownLight' : 'ownDark'], chk = own && E.checkBackground(own, th), id = st[th + 'Id'] || b[th][0].id, t = s[th];
         return `<section class="bgcol panel"><h2>${ic(th === 'light' ? 'sun' : 'moon')} ${th === 'light' ? 'Light' : 'Dark'} theme</h2><fieldset><legend class="sr">${th} background</legend><div class="bgs">${b[th].map((x, i) => `<label><input type="radio" id="bg-${th}-${x.id}" name="bg-${th}" value="${x.id}" ${id === x.id ? 'checked' : ''}><i style="background:${x.hex}"></i><span><b>${x.name}${i ? '' : ' <em>Suggested</em>'}</b><small>${x.why}</small></span></label>`).join('')}
         <label><input type="radio" id="bg-${th}-own" name="bg-${th}" value="own" ${id === 'own' ? 'checked' : ''}><i style="background:${own ? chk.hex : 'repeating-linear-gradient(45deg,#fff 0 5px,#ddd 5px 10px)'}"></i><span><b>Your own color</b><small>Pick any color. We’ll check it.</small></span></label></div></fieldset>
@@ -1048,17 +1042,13 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
   const letter = () => company()[0].toUpperCase();
   const cover = () => { const s = system().light; return `<div class="cover" aria-hidden="true"><small>Made with Open Arena by Baskara Prabhu A</small><b>${esc(company())}</b><span>Design System</span><i>${logo('lg-c')}<s>${esc(company())}</s></i><u>${s.swatches.map(w => `<em style="background:${w.hex}"></em>`).join('')}</u></div>`; };
   const FIT = { great: ['circle-check', 'A great fit for '], fine: ['circle-check', 'Can work well for '], rare: ['alert-triangle', 'Unusual for '] };
-  /* a small picture of the product, in the chosen colors */
-  function mock(s, t) { const x = SAMPLE[st.a.industry], p = st.a.product, bar = [38, 62, 48, 80, 58, 92].map(h => `<i style="height:${h}%"></i>`).join('');
-    const btn = `<span class="ds-button">${x[3]}</span>`, head = `<div class="mh">${logo('lg-s')}<b>${esc(company())}</b></div>`;
-    const inner = p === 'app' ? `<div class="phone">${head}<div class="hero"><b>${x[0]}</b></div><span class="ds-label">${x[1]}</span><div class="ds-field">${x[2]}</div>${btn}</div>`
-      : p === 'website' ? `<div class="site"><div class="nav">${head}<span class="ds-link">Prices</span><span class="ds-link">Help</span></div><div class="hero big"><b>${x[0]}, the easy way</b><span class="ds-button inv">${x[3]}</span></div></div>`
-      : `<div class="dash"><div class="side">${head}<span class="on">Overview</span><span>Reports</span><span>Settings</span></div><div><div class="nums"><div><small>This week</small><b>1,284</b></div><div><small>Open</small><b>36</b></div></div><div class="bars">${bar}</div>${btn}</div></div>`;
-    return `<div class="ds mock ${p}" style="${styleOf(s, t)}" inert>${inner}</div>`; }
-  function colorParts() { const y = E.story(st.brand, st.a), os = options(), s = system(), f = FIT[y.fit], bad = E.clash(st.brand), what = Q[1][2][st.a.product].replace(/^A /, 'a ').toLowerCase();
+  /* a small picture of a page, in the chosen colors */
+  function mock(s, t) { const x = SAMPLE[st.a.industry];
+    return `<div class="ds mock" style="${styleOf(s, t)}" inert><div class="site"><div class="nav"><div class="mh">${logo('lg-s')}<b>${esc(company())}</b></div><span class="ds-link">Prices</span><span class="ds-link">Help</span></div><div class="hero big"><b>${x[0]}, the easy way</b><span class="ds-button inv">${x[3]}</span></div></div></div>`; }
+  function colorParts() { const y = E.story(st.brand, st.a), os = options(), s = system(), f = FIT[y.fit], bad = E.clash(st.brand);
     document.getElementById('story').innerHTML = `<section class="panel story"><div class="sh"><i style="background:${st.brand}"></i><div><h2>${y.name}</h2><code>${st.brand}</code></div></div>
       <div class="says">${y.says.map(q => `<span style="background:${E.mix(st.brand, '#FFFFFF', 0.86)}">${q}</span>`).join('')}</div><p>${y.text}</p>
-      <dl><div><dt>For ${FOR[st.a.industry]}</dt><dd class="${y.fit}">${ic(f[0])}<span>${f[1]}${FOR[st.a.industry]}.${y.fit === 'rare' ? ' You’d stand out, but people may need longer to trust it.' : ''}</span></dd></div><div><dt>On ${what}</dt><dd>${y.product}</dd></div><div><dt>Often used for</dt><dd>${y.best.map(b => FOR[b]).join(', ')}</dd></div></dl>
+      <dl><div><dt>For ${FOR[st.a.industry]}</dt><dd class="${y.fit}">${ic(f[0])}<span>${f[1]}${FOR[st.a.industry]}.${y.fit === 'rare' ? ' You’d stand out, but people may need longer to trust it.' : ''}</span></dd></div><div><dt>Often used for</dt><dd>${y.best.map(b => FOR[b]).join(', ')}</dd></div></dl>
       ${mock(s, s.light)}<p class="hint">Color meanings change between countries and people. Treat this as a guide.</p></section>`;
     const n = { danger: ['Red also means “danger”', '“Save” and “Delete” could look the same. Choose how your buttons should work.'], success: ['Green also means “done”', 'We suggest a button color that people won’t mistake for a success message.'], warning: ['Yellow also means “warning”', 'It’s also hard to read as text, so we suggest a stronger button color.'] }[bad];
     document.getElementById('buttons').innerHTML = `<h2 class="big">Button colors that work with it</h2>${n ? `<div class="note wide">${ic('alert-triangle')}<div><b>${n[0]}</b><p>${n[1]}</p></div></div>` : ''}
@@ -1195,7 +1185,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
     if (t.id === 'file' || t.id === 'file2') return useFile(t.files[0]);
     if (n === 'want') { st.want = +t.value; return draw(); }
     if (n === 'mark') { st.mark = L.ideas(company(), st.a.industry, st.a.corners, st.round, st.want)[+t.value]; paintMark(); app.querySelector('.foot .btn:last-child').textContent = 'Next: backgrounds'; return; }
-    if (n in st.a) { st.a[n] = t.value; st.pick = 0; if (n === 'industry') st.a.red = redTip(); if (n === 'red') { colorParts(); document.getElementById(t.id).focus(); } if (n === 'product') st.lightId = st.darkId = ''; return; }
+    if (n in st.a) { st.a[n] = t.value; st.pick = 0; if (n === 'industry') st.a.red = redTip(); if (n === 'red') { colorParts(); document.getElementById(t.id).focus(); } return; }
     if (n === 'op') { st.pick = +t.value; st.lightId = st.darkId = ''; colorParts(); return document.getElementById(t.id).focus(); }
     if (/^bg-/.test(n)) { st[n.slice(3) + 'Id'] = t.value; return draw(); }
     const m = /^own(hex)?-(light|dark)$/.exec(t.id);
@@ -1211,7 +1201,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
 
   /* ----- start ----- */
   const kit = document.createElement('style'); kit.textContent = K.components; document.head.append(kit);
-  const start = d => { if (d && d.a && d.a.product && NAMES[d.step]) st = d; draw(); };
+  const start = d => { if (d && d.a && NAMES[d.step]) st = d; draw(); };
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => st);
   if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
