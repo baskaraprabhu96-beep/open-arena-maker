@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Arena Maker</title>
+<meta name="claude:search" content="A tool that makes a design system. Start from a logo, or answer questions about the business, pick a color on a wheel, read what the color says, and choose a suggested logo. Test every swatch for contrast on light and dark backgrounds, then download a Figma color file and plugin, CSS, design tokens and a guide. White and blue, with live component previews. Also called a color palette or theme generator.">
+<meta name="description" content="Make an accessible design system from your logo, with tested colors for light and dark.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='15 5 90 86'%3E%3Cpath d='M60 6V74L31 90Q25 90 27 85L56 9Q58 6 60 6Z' fill='%235288EE'/%3E%3Cpath d='M60 6V74L89 90Q95 90 93 85L64 9Q62 6 60 6Z' fill='%23113F94'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--b:#1B63E8;--b7:#154BB0;--ink:#1D1D1B;--q:#4C4C47;--line:#DDD;--ctl:#6D6D6D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FAFAFA;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+h1{font-size:clamp(26px,3.4vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.5px;margin:0;text-wrap:balance}h1:focus{outline:0}
+h2{font-size:17px;font-weight:600;margin:0;line-height:1.4}h3{font-size:14px;font-weight:600;margin:20px 0 8px}p{margin:0}code{font:400 14px Inter,sans-serif;color:var(--q)}
+fieldset{border:0;padding:0;margin:0}
+.i{width:20px;height:20px;flex:none}.xl{width:36px;height:36px;color:var(--b)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header>div{max-width:1240px;margin:auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.lo{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:500}.lo em{color:var(--b);font-style:normal}.lo small{color:var(--ctl);font-size:14px;font-weight:400}
+#steps{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+#steps button{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:none;font:400 14px Inter,sans-serif;color:var(--q);cursor:pointer}#steps button:disabled{color:var(--ctl);cursor:default}
+#steps b{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ctl);display:grid;place-items:center;font-size:12px;font-weight:500}#steps .i{width:14px;height:14px;stroke-width:2.5}
+#steps .now{color:var(--ink);font-weight:500}#steps .now b,#steps .done b{background:var(--b);border-color:var(--b);color:#fff}
+main{max-width:1240px;margin:auto;padding:44px 24px 72px}
+.sub{color:var(--q);margin-top:10px;max-width:68ch}.hint{font-size:14px;color:var(--q);margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:8px;border:1px solid var(--b);background:var(--b);color:#fff;font:500 15px Inter,sans-serif;cursor:pointer}.btn:hover,.drop:hover .btn{background:var(--b7);border-color:var(--b7)}
+.btn.o{background:#fff;color:var(--b)}.btn.o:hover{background:#E3ECFC;color:var(--b7)}.w{width:100%;margin-top:12px}
+.link{border:0;background:none;color:var(--b);font:500 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}.c{display:block;margin:4px auto 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:32px}
+.drop{border:2px dashed var(--ctl);border-radius:16px;background:#fff;min-height:400px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;cursor:pointer;position:relative}.drop h2{font-size:20px}.drop p{color:var(--q);margin-bottom:10px}.drop.over{background:#E3ECFC;border-color:var(--b)}.drop:focus-within{outline:3px solid var(--b);outline-offset:3px}
+.starts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 24px}.starts button{height:60px;border:0;border-radius:12px;cursor:pointer}.starts [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.lab,legend{display:block;font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+.field{width:100%;min-height:44px;border:1px solid var(--ctl);border-radius:8px;padding:8px 12px;font:400 16px Inter,sans-serif;color:var(--ink);background:#fff}
+.hexrow{display:flex;gap:10px;margin:4px 0}.hexrow input[type=color]{width:52px;height:44px;flex:none;padding:3px;border:1px solid var(--ctl);border-radius:8px;background:#fff;cursor:pointer}
+.err{color:#B42323;font-size:14px;min-height:21px;margin:4px 0 8px}.try{color:var(--q)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}.q{margin-top:26px}.q .field{max-width:360px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label,.reds label,.op,.bgs label{position:relative;cursor:pointer}.chips input,.reds input,.op>input,.bgs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ctl);border-radius:8px;background:#fff;font-size:15px}.chips .i{display:none;width:16px;height:16px}
+.chips :checked+span{background:#E3ECFC;border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b);color:var(--b7);font-weight:500}.chips :checked+span .i{display:block}
+.chips :focus-visible+span,.reds :focus-visible+span{outline:3px solid var(--b);outline-offset:2px}.op:has(:focus-visible),.bgs label:has(:focus-visible){outline:3px solid var(--b);outline-offset:3px}
+.reds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.reds span{display:block;height:100%;padding:14px;border:1px solid var(--ctl);border-radius:10px;background:#fff;font-size:14px;color:var(--q)}.reds b{display:block;color:var(--ink);font-size:15px;font-weight:600}.reds small{display:block;margin-top:8px;font-size:13px}
+em{font-style:normal;font-size:12px;font-weight:500;color:var(--b7);background:#E3ECFC;border-radius:5px;padding:2px 6px;white-space:nowrap}.lo em{background:none;padding:0;font-size:inherit}
+.reds :checked+span{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b);background:#F5F8FE}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
+.lc{display:flex;gap:14px;align-items:center;font-size:21px;line-height:1.3;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.lg-l{width:60px;height:60px;object-fit:contain;flex:none}.lg-s{width:22px;height:22px;object-fit:contain;flex:none}.mark{display:grid;place-items:center;border-radius:25%;font-weight:600}.lg-s.mark{font-size:12px}
+.founds{margin-top:10px;display:grid;gap:6px}.founds button{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:400 15px Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left}.founds i{width:32px;height:32px;border-radius:8px;border:1px solid #0002}.founds [aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.note{display:flex;gap:12px;background:#FDF1D7;border-radius:12px;padding:14px;margin-top:16px;font-size:14px}.note .i{color:#7A5200}.note p{color:var(--q);margin-top:2px}
+.ok{display:flex;gap:8px;color:#1D6C3D;font-size:14px;margin-top:12px}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}.op{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.op:has(:checked){border-color:var(--b);box-shadow:0 0 0 1px var(--b)}.op h2{margin-top:14px}.op p{font-size:15px;color:var(--q);margin-top:6px}.op .ok{color:#1D6C3D;font-size:14px}.tag{position:absolute;right:16px;top:-14px;background:var(--b);color:#fff;font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px;z-index:1}
+.mini{padding:16px;border-radius:12px;border:1px solid var(--line);font-size:14px!important;margin-top:0}.mini .ds-card{padding:14px}.mh{display:flex;gap:8px;align-items:center;margin-bottom:10px;overflow-wrap:anywhere}.mini .ds-field,.mini .ds-button{min-height:34px;padding:6px 11px;font-size:13px}.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mini .btns{margin-top:12px}
+.strip{display:flex;margin-top:14px;height:26px;border-radius:7px;overflow:hidden}.strip i{flex:1}.strip .on{flex:2.2}
+.bg2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;align-items:start}.bgcol h2{display:flex;gap:8px;align-items:center;margin-bottom:14px}.bgs{display:grid;gap:8px;margin-bottom:14px}.bgs label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px}.bgs label:has(:checked){border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}.bgs i{width:44px;height:44px;border-radius:8px;border:1px solid #0003;flex:none}.bgs b{display:block;font-weight:600;font-size:15px}.bgs small{font-size:13px;color:var(--q);display:block}.bgcol .mini,.bgcol .hexrow{margin-top:14px}
+.sws{list-style:none;margin:10px 0 0;padding:3px;display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}.sws li{border-radius:7px;padding:7px 5px;font-size:13px;line-height:1.35;text-align:center;border:1px solid #0001}.sws b,.sws span{display:block}.sws .i{width:15px;height:15px;stroke-width:2.5;margin-top:3px}.sws .on{outline:3px solid var(--ink);outline-offset:1px}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 16px}.board{border-radius:16px;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px}.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.bh span{font-size:14px}.fields{display:grid;gap:14px;margin-bottom:8px}
+.row>div>.panel{margin-top:16px}.mt{margin-top:28px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-weight:600}.aa{display:inline-block;padding:2px 7px;margin-right:8px;border-radius:5px;border:1px solid #0002;font-weight:600;font-size:13px}.good{color:#1D6C3D;font-weight:500}.bad{color:#B42323;font-weight:600}
+.dl{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;margin-top:10px;font:400 15px/1.4 Inter,sans-serif;color:var(--ink);cursor:pointer}.dl:hover{border-color:var(--b);background:#F5F8FE}.dl span{flex:1}.dl b{font-weight:600}.dl small{display:block;font-size:13px;color:var(--q)}.dl .i:first-child{color:var(--b)}
+.rules{padding-left:18px;margin:10px 0 0;font-size:14px;color:var(--q)}.rules li{margin-top:8px}
+.drop.solid{border:1px solid var(--line);cursor:default}.drop.solid:focus-within{outline:0}.drop p{max-width:36ch}.two{grid-template-columns:1fr 1fr}
+.narrow{max-width:800px}
+.pickrow{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;margin-top:28px;align-items:stretch}
+#wheel{display:block;width:100%;max-width:330px;height:auto;margin:0 auto 14px;touch-action:none;cursor:crosshair;border-radius:50%}
+input[type=range]{appearance:none;width:100%;height:18px;border-radius:9px;border:1px solid #0003;margin:4px 0 18px;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.wheelbox .lab{font-size:14px;margin-bottom:6px}.wheelbox h3{margin-top:4px}.ideas{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ideas button{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:9px;background:#fff;font:400 14px/1.25 Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left}.ideas i{width:26px;height:26px;border-radius:7px;flex:none;border:1px solid #0002}.ideas [aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+#story{display:grid}.sh{display:flex;gap:16px;align-items:center}.sh i{width:64px;height:64px;border-radius:16px;border:1px solid #0002}.sh h2{font-size:26px;line-height:1.2}.says{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}.says span{padding:5px 12px;border-radius:7px;font-size:14px;font-weight:500}
+dl{margin:16px 0 20px;display:grid;gap:10px}dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}dt{font-weight:600;font-size:15px}dd{margin:0;font-size:15px;color:var(--q)}dd.great,dd.fine,dd.rare{display:flex;gap:8px}dd.great{color:#1D6C3D}dd.rare{color:#7A5200}
+.mock{border-radius:12px;border:1px solid var(--line);padding:18px;font-size:14px!important}.mock .ds-button,.mock .ds-field{min-height:36px;padding:7px 13px;font-size:13px}.mock .ds-button{align-self:start}.hero{background:var(--primary);color:var(--on-primary);border-radius:var(--radius-large);padding:22px 14px;margin:0 0 12px;font-size:17px}.hero b,.mock b{font-weight:600}
+.phone{width:240px;max-width:100%;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column}.phone .ds-button{margin-top:12px;align-self:stretch}
+.site{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.site .nav{display:flex;gap:16px;align-items:center;padding:10px 14px}.site .mh{margin:0 auto 0 0}.hero.big{border-radius:0;margin:0;padding:34px 20px;display:grid;gap:16px;justify-items:start;font-size:22px;line-height:1.2}.mock .inv{background:var(--on-primary);color:var(--primary)}
+.dash{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}.side{display:grid;gap:4px;align-content:start}.side span:not(.mark){padding:7px 10px;border-radius:min(var(--radius),12px);color:var(--text-quiet)}.side .on{background:var(--primary-soft);color:var(--on-primary-soft)!important;font-weight:600}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nums div{background:var(--card);border:1px solid var(--line);border-radius:min(var(--radius),12px);padding:10px}.nums small{display:block;color:var(--text-quiet);font-size:13px}.nums b{font-size:20px}.bars{display:flex;gap:9px;align-items:end;height:84px;margin:12px 0}.bars i{flex:1;background:var(--primary);border-radius:4px 4px 0 0}
+.big{font-size:22px;margin-top:44px}.note.wide{max-width:760px}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.lgo{position:relative}.lgo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.lgp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;min-height:190px;padding:20px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;overflow-wrap:anywhere}.lgp svg{width:72px;height:72px}.lgp b{font-size:21px;font-weight:600;line-height:1.2}.lgo :checked+.lgp{border-color:var(--b);box-shadow:0 0 0 1px var(--b)}.lgo :focus-visible+.lgp{outline:3px solid var(--b);outline-offset:3px}
+.more{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn .i{margin-right:8px}.btn:focus-within{outline:3px solid var(--b);outline-offset:2px}
+.figma{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:28px!important}.figma h2{display:flex;gap:8px;align-items:center;font-size:20px}.figma p,.figma li{font-size:15px;color:var(--q)}.figma p{margin-top:6px}.figma ol{padding-left:20px;margin:12px 0 16px}
+.cover{position:relative;aspect-ratio:16/9;background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:7% 6%;overflow:hidden;display:flex;flex-direction:column}.cover small{font-size:13px;color:var(--q)}.cover b{font-size:clamp(20px,2.5vw,32px);line-height:1.1;letter-spacing:-.03em;margin-top:auto;max-width:62%;overflow-wrap:anywhere}.cover span:not(.mark){font-size:15px;margin:4px 0 auto}.cover>i{position:absolute;right:7%;top:20%;width:30%}.lg-c{width:100%;aspect-ratio:1;object-fit:contain;font-size:40px;font-style:normal}.cover u{display:flex;text-decoration:none;border-radius:5px;overflow:hidden}.cover em{flex:1;height:14px;padding:0;border-radius:0}
+.boards{margin-top:16px!important}
+@media(min-width:1081px){.bgcol .sws{grid-template-columns:repeat(8,minmax(0,1fr))}.row .sws{grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}.row .sws li{padding:7px 1px}}
+@media(max-width:1080px){.row,.bg2,.pickrow{grid-template-columns:minmax(0,1fr)}.ops{grid-template-columns:minmax(0,1fr);max-width:520px;gap:28px}.row>aside{order:0}}
+@media(max-width:760px){.logos{grid-template-columns:1fr 1fr}.lgp{min-height:150px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.dash{grid-template-columns:minmax(0,1fr)}.two,.reds,.boards,.figma{grid-template-columns:minmax(0,1fr)}.drop{min-height:260px}#steps button:not(.now) span{display:none}main{padding:28px 16px 56px}header>div{padding:8px 16px}.panel{padding:16px}table{font-size:13px}.aa{display:none}th,td{padding:9px 5px}}
+@media(prefers-reduced-motion:no-preference){.btn,.dl,.ds-button{transition:background .15s}}
+</style>
+<style>.i{stroke-width:1.5}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Icons: Tabler Icons, MIT license, tabler.io/icons -->
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M5 12l5 5l10 -10" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 9l5 -5l5 5" /> <path d="M12 4l0 12" /></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /> <path d="M12 16h.01" /></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /></symbol>
+<symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> <path d="M16 5.25l-8 4.5" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M14 4l-4 16" /></symbol>
+<symbol id="i-braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M7 4a2 2 0 0 0 -2 2v3a2 3 0 0 1 -2 3a2 3 0 0 1 2 3v3a2 2 0 0 0 2 2" /> <path d="M17 4a2 2 0 0 1 2 2v3a2 3 0 0 0 2 3a2 3 0 0 0 -2 3v3a2 2 0 0 1 -2 2" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M15 8h.01" /> <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" /> <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" /> <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" /></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25" /> <path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol>
+<symbol id="i-brand-figma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M6 6a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3" /> <path d="M9 9a3 3 0 0 0 0 6h3m-3 0a3 3 0 1 0 3 3v-15" /></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1" /> <path d="M12 7v10" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /> <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></symbol>
+<symbol id="i-chart-arcs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M16.924 11.132a5 5 0 1 0 -4.056 5.792" /> <path d="M3 12a9 9 0 1 0 9 -9" /></symbol>
+<symbol id="i-heartbeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" /> <path d="M3 13h2l2 3l2 -6l1 3h3" /></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M5 21c.5 -4.5 2.5 -8 7 -10" /> <path d="M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0" /></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12h4l3 8l4 -16l3 8h4" /></symbol>
+<symbol id="i-shopping-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304" /> <path d="M9 11v-5a3 3 0 0 1 6 0v5" /></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3" /></symbol>
+<symbol id="i-basket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M10 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M5.001 8h13.999a2 2 0 0 1 1.977 2.304l-1.255 7.152a3 3 0 0 1 -2.966 2.544h-9.512a3 3 0 0 1 -2.965 -2.544l-1.255 -7.152a2 2 0 0 1 1.977 -2.304" /> <path d="M17 10l-2 -6" /> <path d="M7 10l2 -6" /></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" /> <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" /> <path d="M9.7 17l4.6 0" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /> <path d="M13.5 6.5l4 4" /></symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 8h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1" /></symbol>
+<symbol id="i-chef-hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151" /> <path d="M6.161 17.009l11.839 -.009" /></symbol>
+<symbol id="i-soup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1" /> <path d="M12 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /> <path d="M16 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /> <path d="M8 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M8 16l2 -6l6 -2l-2 6l-6 2" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 3l0 2" /> <path d="M12 19l0 2" /> <path d="M3 12l2 0" /> <path d="M19 12l2 0" /></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3l4 7" /></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612" /> <path d="M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M9 17v-13h10v13" /> <path d="M9 8h10" /></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M15 5l0 2" /> <path d="M15 11l0 2" /> <path d="M15 17l0 2" /> <path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2" /></symbol>
+<symbol id="i-device-gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4" /> <path d="M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232" /> <path d="M8 9v2" /> <path d="M7 10h2" /> <path d="M14 10h2" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9" /> <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M12 12l0 .01" /> <path d="M3 13a20 20 0 0 0 18 0" /></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /> <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /> <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" /></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></symbol>
+<symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5" /> <path d="M10 12l-2 -2.2l.6 -1" /></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" /></symbol>
+<symbol id="i-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 20l10 -10m0 -5v5h5m-9 -1v5h5m-9 -1v5h5m-5 -5l4 -4l4 -4" /> <path d="M19 10c.638 -.636 1 -1.515 1 -2.486a3.515 3.515 0 0 0 -3.517 -3.514c-.97 0 -1.847 .367 -2.483 1m-3 13l4 -4l4 -4" /></symbol>
+</svg>
+<header><div><div class="lo"><svg width="15" height="20" viewBox="26 5 68 86" aria-hidden="true"><path d="M60 6L60 74L31.5 89.5C28.5 91 25.6 88 26.8 85L56.5 9Q57.8 6 60 6Z" fill="#5288EE"/><path d="M60 6L60 74L88.5 89.5C91.5 91 94.4 88 93.2 85L63.5 9Q62.2 6 60 6Z" fill="#113F94"/></svg><span><em>Open</em> Arena <small>Maker</small></span></div><nav aria-label="Steps"><ol id="steps"></ol></nav></div></header>
+<main id="app"><h1>Open Arena Maker</h1></main>
+<script>
+/* Open Arena Maker: the color engine.
+   Plain functions, no libraries. Works in the browser and in Node (for tests). */
+(function (root) {
+  'use strict';
+
+  /* ---------- color basics ---------- */
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const hex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * t)); };
+  const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const lum = h => { const [r, g, b] = rgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  /* WCAG contrast ratio, 1 to 21 */
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  /* Rounds down, so 4.496 never shows as a passing 4.50 */
+  const ratio = n => (Math.floor(n * 100) / 100).toFixed(2);
+
+  function parseHex(s) {
+    s = String(s || '').trim().replace(/^#/, '');
+    if (/^[0-9a-f]{3}$/i.test(s)) s = s.replace(/./g, '$&$&');
+    return /^[0-9a-f]{6}$/i.test(s) ? '#' + s.toUpperCase() : null;
+  }
+
+  /* OKLab: distances and hues here match what eyes see better than RGB */
+  function lab(h) {
+    const [r, g, b] = rgb(h).map(lin);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  function lch(h) { const [L, a, b] = lab(h); return { l: L, c: Math.hypot(a, b), h: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 }; }
+  function fromLch(L, c, h) {
+    for (; ; c *= 0.9) {
+      const A = c * Math.cos(h * Math.PI / 180), B = c * Math.sin(h * Math.PI / 180);
+      const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+      const v = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+      if (c < 0.001 || v.every(x => x > -0.0005 && x < 1.0005)) return hex(v.map(x => { x = Math.max(0, Math.min(1, x)); return 255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055); }));
+    }
+  }
+  const distance = (a, b) => { const x = lab(a), y = lab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+
+  /* ---------- what a color is, and what it already means ---------- */
+  function kind(h) {
+    const c = lch(h);
+    if (c.c < 0.035) return 'neutral';
+    if (c.h >= 8 && c.h < 42) return c.l > 0.76 ? 'pink' : 'red';
+    if (c.h >= 42 && c.h < 66) return 'orange';
+    if (c.h >= 66 && c.h < 112) return 'yellow';
+    if (c.h >= 112 && c.h < 168) return 'green';
+    if (c.h >= 168 && c.h < 222) return 'teal';
+    if (c.h >= 222 && c.h < 284) return 'blue';
+    if (c.h >= 284 && c.h < 322) return 'purple';
+    return 'pink';
+  }
+  function colorName(h) {
+    const k = kind(h), l = lch(h).l;
+    if (k === 'neutral') return l > 0.95 ? 'White' : l < 0.2 ? 'Black' : l < 0.45 ? 'Charcoal' : 'Gray';
+    const n = k[0].toUpperCase() + k.slice(1);
+    return l < 0.42 ? 'Dark ' + k : l > 0.82 && k !== 'yellow' ? 'Light ' + k : n;
+  }
+  /* Colors people already read as a message */
+  const clash = h => ({ red: 'danger', green: 'success', yellow: 'warning' })[kind(h)] || null;
+
+  /* ---------- the 15 swatches (same recipe as the Open Arena palettes) ---------- */
+  const STEPS = [['0', .6], ['0.5', .54], ['1', .48], ['1.5', .42], ['2', .36], ['3', .24], ['4', .12], ['5', 0], ['6', -.12], ['7', -.24], ['8', -.36], ['8.5', -.42], ['9', -.48], ['9.5', -.54], ['10', -.6]];
+  const DARK = '#1D1D1B';
+  /* Very dark brand colors need lighter tints, or nothing would be readable on a dark page.
+     So the light half stretches until swatch 3 can be read there. */
+  function scale(base) {
+    let k = 1;
+    const three = f => mix(base, '#FFFFFF', 0.24 * f);
+    while (k < 3 && contrast(three(k), DARK) < 4.9) k += 0.05;
+    const f3 = 0.24 * k, top = Math.max(0.6, Math.min(0.86, f3 + 0.24));
+    return STEPS.map(([step, m]) => ({ step, hex: mix(base, m > 0 ? '#FFFFFF' : '#000000', m <= 0 ? -m : m <= 0.24 ? m * k : f3 + (m - 0.24) / 0.36 * (top - f3)) }));
+  }
+
+  /* Moves a color toward black or white, a little at a time, until it passes everywhere */
+  function fit(color, against, need) {
+    const to = lum(against[0]) > 0.18 ? '#000000' : '#FFFFFF';
+    for (let t = 0; t <= 1.0001; t += 0.02) { const c = mix(color, to, Math.min(1, t)); if (against.every(a => contrast(c, a) >= need)) return c; }
+    return to;
+  }
+  const WHITE = '#FFFFFF';
+  function textOn(bg, need) { /* white when it passes, or else a dark ink */
+    if (contrast(bg, WHITE) >= need) return WHITE;
+    const ink = '#16181D';
+    return contrast(bg, ink) >= contrast(bg, WHITE) ? (contrast(bg, ink) >= need ? ink : '#000000') : WHITE;
+  }
+
+  /* Tests all 15 swatches on the chosen background and selects the one closest to the brand color */
+  function testSwatches(base, bg, card, need) {
+    const rows = scale(base).map((s, i) => {
+      const text = textOn(s.hex, need);
+      const onPage = Math.min(contrast(s.hex, bg), contrast(s.hex, card)), label = contrast(s.hex, text);
+      return { ...s, i, text, onPage, label, pass: onPage >= need && label >= need };
+    });
+    const ok = rows.filter(r => r.pass).sort((a, b) => Math.abs(a.i - 7) - Math.abs(b.i - 7));
+    let pick = ok[0];
+    if (!pick) { /* very bright or very dark brand colors: go one step past the scale */
+      const c = fit(base, [bg, card], need), text = textOn(c, need);
+      pick = { step: 'extra', hex: c, i: -1, text, onPage: Math.min(contrast(c, bg), contrast(c, card)), label: contrast(c, text), pass: true };
+      pick.pass = pick.onPage >= need && pick.label >= need;
+    }
+    return { rows, pick };
+  }
+
+  /* ---------- backgrounds ---------- */
+  /* Data-heavy products get neutral pages first, so charts and status colors read correctly */
+  function backgrounds(base, product) {
+    const c = lch(base), h = c.c < 0.035 ? 260 : c.h;
+    const first = (id, l) => product === 'dashboard' ? [...l.filter(x => x.id === id), ...l.filter(x => x.id !== id)] : l;
+    const b = {
+      light: [
+        { id: 'tint', name: 'Hint of your color', hex: fromLch(0.978, 0.007, h), why: 'Feels like your brand, and white cards stand out on it.' },
+        { id: 'white', name: 'White', hex: '#FFFFFF', why: 'Clean and simple. Photos and logos look right on it.' },
+        { id: 'gray', name: 'Soft gray', hex: '#F6F6F6', why: 'Neutral. Good for screens with a lot of data.' },
+        { id: 'warm', name: 'Warm white', hex: '#FBF8F3', why: 'Like paper. Nice for long reading.' }],
+      dark: [
+        { id: 'tint', name: 'Dark hint of your color', hex: fromLch(0.195, 0.014, h), why: 'Easy on the eyes, and it matches the light theme.' },
+        { id: 'soft', name: 'Soft black', hex: '#1A1A1A', why: 'Neutral. Lets your button color lead.' },
+        { id: 'navy', name: 'Night blue', hex: '#111927', why: 'Calm and technical. Common in dashboards.' },
+        { id: 'black', name: 'Pure black', hex: '#000000', why: 'Strongest contrast, but bright text can feel harsh on it.' }]
+    };
+    return { light: first('gray', b.light), dark: first('soft', b.dark) };
+  }
+  /* A light page must be light enough, a dark page dark enough. If not, returns the nearest one that works */
+  function checkBackground(h, theme) {
+    const good = x => theme === 'light' ? lum(x) >= 0.62 : lum(x) <= 0.018;
+    if (good(h)) return { ok: true, hex: h };
+    const to = theme === 'light' ? '#FFFFFF' : '#000000';
+    for (let t = 0.02; t <= 1; t += 0.02) { const c = mix(h, to, t); if (good(c)) return { ok: false, hex: c }; }
+    return { ok: false, hex: to };
+  }
+
+  /* ---------- suggestions ---------- */
+  const POOL = [
+    { id: 'ink', name: 'Ink blue', hex: '#1F4E8C', s: { money: 4, health: 2, work: 3, travel: 1, other: 2, experts: 2, older: 2, everyone: 1, traditional: 3, calm: 1, modern: 1 }, why: 'Calm and steady. A familiar choice for products people need to trust.' },
+    { id: 'blue', name: 'Bright blue', hex: '#1B63E8', s: { money: 2, health: 2, learning: 2, work: 3, travel: 3, other: 3, everyone: 2, modern: 3, experts: 1 }, why: 'Clear and friendly. Most people already read blue as “you can click this”.' },
+    { id: 'teal', name: 'Teal', hex: '#0B7A85', s: { health: 4, travel: 4, learning: 1, food: 1, other: 1, calm: 3, older: 1, everyone: 1, modern: 1 }, why: 'Fresh and calm. It feels caring without looking like a success message.' },
+    { id: 'indigo', name: 'Indigo', hex: '#3F43B8', s: { learning: 3, work: 3, fun: 1, money: 1, other: 2, experts: 1, young: 1, modern: 2, traditional: 1 }, why: 'Smart and focused, with more character than a plain blue.' },
+    { id: 'violet', name: 'Violet', hex: '#6D3FD1', s: { fun: 4, learning: 3, shopping: 2, young: 3, playful: 3, modern: 1 }, why: 'Creative and energetic. It stands apart from every warning color.' },
+    { id: 'plum', name: 'Deep plum', hex: '#6B2A5B', s: { shopping: 3, food: 2, fun: 1, money: 1, everyone: 1, older: 1, traditional: 2, calm: 1, modern: 1 }, why: 'Warm and rich, with a premium feel.' },
+    { id: 'magenta', name: 'Magenta', hex: '#B42CA4', s: { shopping: 3, fun: 3, young: 3, playful: 3 }, why: 'Loud and fun. It gets noticed.' },
+    { id: 'orange', name: 'Burnt orange', hex: '#A84E12', s: { food: 4, travel: 2, shopping: 3, learning: 1, playful: 2, young: 1 }, why: 'Warm and appetizing, and still readable with white text.' },
+    { id: 'charcoal', name: 'Charcoal', hex: '#3A3F47', s: { work: 2, food: 1, fun: 2, shopping: 1, money: 1, other: 1, experts: 2, modern: 2, traditional: 1 }, why: 'Quiet and neutral. Your logo stays the only color people remember.' }
+  ];
+  const poolItem = id => { const p = POOL.find(x => x.id === id); return { id: p.id, name: p.name, hex: p.hex, why: p.why }; };
+
+  function suggest(brand, a) {
+    const k = kind(brand), bad = clash(brand), out = [];
+    const own = (name, why, h) => ({ id: 'own' + out.length, name, hex: h || brand, why });
+    const score = p => {
+      let s = (p.s[a.industry] || 0) + (p.s[a.users] || 0) + (p.s[a.feel] || 0);
+      if (k === 'red') { if (p.id === 'orange' || p.id === 'magenta') return -9; if (p.id === 'plum') s += 6; if (p.id === 'charcoal') s += 3; }
+      if (k === 'green' && p.id === 'teal') s += 8;
+      if (k === 'yellow') { if (p.id === 'charcoal') s += 7; if (p.id === 'orange') s -= 3; }
+      if (k === 'orange') { if (p.id === 'orange') return -9; if (p.id === 'ink') s += 2; }
+      return s;
+    };
+    if (k === 'red' && a.red !== 'quiet') {
+      out.push(own('Your red', a.red === 'two' ? 'Your exact brand color on every main button. Delete moves to a different red and always has an icon.' : 'Full brand energy. Delete is never a filled button, always has an icon, and asks a second time.'));
+      out.push(own('Deeper red', 'The same red, a little darker. Easier to read, and calmer on a full page.', mix(brand, '#000000', 0.24)));
+      out.push({ ...poolItem('charcoal'), why: 'The quiet option. Red stays in the logo and small highlights.' });
+      return out;
+    }
+    const known = a.isNew ? 'It’s the color you chose' : 'People already know you by it';
+    if (!bad) out.push(own(k === 'neutral' ? 'Your own neutral' : 'Your own color', k === 'orange' ? known + '. It sits near the warning color, so warnings always get an icon.' : known + ', and it doesn’t look like a warning or an error.'));
+    const ranked = POOL.map(p => [score(p), p]).sort((x, y) => y[0] - x[0]);
+    for (const [s, p] of ranked) {
+      if (out.length >= 3) break;
+      if (s < 0) continue;
+      const near = out.some(o => distance(o.hex, p.hex) < 0.11 || kind(o.hex) === kind(p.hex)) || distance(brand, p.hex) < 0.07;
+      if (!near) {
+        const x = poolItem(p.id);
+        if (k === 'red') x.why = { plum: 'Warm like your logo, but clearly not red. People won’t mix up “Save” and “Delete”.', charcoal: 'Quiet and neutral. Your red stays the only color people remember.' }[p.id] || x.why + ' It also lets your red logo stand out.';
+        if (k === 'green' && p.id === 'teal') x.why = 'Close to your green, but it won’t be mistaken for a success message.';
+        if (k === 'yellow' && p.id === 'charcoal') x.why = 'Yellow is hard to read as text. Charcoal buttons let your yellow shine in the logo.';
+        out.push(x);
+      }
+      if (bad && k !== 'red' && out.length === 1) out.push(own(k === 'green' ? 'Your own green' : 'Your own yellow', k === 'green' ? 'Stays true to your brand. Success messages always get a check icon, so people can tell them apart.' : 'Stays true to your brand, made darker so people can read it.'));
+    }
+    return out.slice(0, 3);
+  }
+
+  /* ---------- starting without a logo: which brand colors suit this business ---------- */
+  const EXTRA = [
+    { name: 'Leaf green', hex: '#1F7A3D', s: { food: 3, health: 2, travel: 1, calm: 2, everyone: 1 }, why: 'Natural and healthy.' },
+    { name: 'Tomato red', hex: '#D3302F', s: { food: 4, fun: 3, shopping: 1, young: 1, playful: 1 }, why: 'Hungry, fast and full of energy.' },
+    { name: 'Sunny yellow', hex: '#F5B800', s: { food: 2, travel: 2, fun: 2, playful: 3, young: 1 }, why: 'Cheerful and easy to spot.' }];
+  function ideas(a) {
+    const out = [];
+    for (const p of POOL.concat(EXTRA).map(p => [(p.s[a.industry] || 0) * 2 + (p.s[a.users] || 0) + (p.s[a.feel] || 0), p]).sort((x, y) => y[0] - x[0]).map(x => x[1])) {
+      if (p.id === 'charcoal' || out.some(o => kind(o.hex) === kind(p.hex))) continue;
+      out.push({ name: p.name, hex: p.hex, why: p.why }); if (out.length === 4) break;
+    }
+    return out;
+  }
+  /* What a color usually says. Common patterns in design, not fixed rules. */
+  const STORY = {
+    red: { says: ['Energy', 'Appetite', 'Urgency'], text: 'Red gets seen first. It feels fast, bold and emotional.', best: ['food', 'fun', 'shopping'], rare: ['money', 'health'], product: { app: 'Strong for a single big action. Too much of it makes a screen tiring.', website: 'Works well for a headline or one button on a calm page.', dashboard: 'Hard to use here, because people read red numbers as problems.' } },
+    orange: { says: ['Friendly', 'Affordable', 'Active'], text: 'Orange is warm and approachable. It has red’s energy without the alarm.', best: ['food', 'shopping', 'travel'], rare: ['money', 'health'], product: { app: 'Great for playful, everyday apps.', website: 'Good for offers and sign-up buttons.', dashboard: 'Use it lightly. It sits close to the warning color.' } },
+    yellow: { says: ['Happy', 'Bright', 'Attention'], text: 'Yellow is the most cheerful color, and the easiest to spot from far away.', best: ['food', 'travel', 'fun'], rare: ['money', 'health'], product: { app: 'Lovely for pictures and backgrounds. Too light for text.', website: 'Good as a big color block with dark text.', dashboard: 'Avoid for buttons. People read it as a warning.' } },
+    green: { says: ['Natural', 'Healthy', 'Growth'], text: 'Green feels fresh and safe. Many people link it to nature and to money growing.', best: ['food', 'health', 'money'], rare: ['fun'], product: { app: 'Friendly and calm. Give success messages an icon, so they stand apart.', website: 'Good for natural and local products.', dashboard: 'Careful here, because green numbers already mean “good”.' } },
+    teal: { says: ['Calm', 'Care', 'Clean'], text: 'Teal mixes the trust of blue with the freshness of green.', best: ['health', 'travel', 'learning'], rare: [], product: { app: 'Easy to look at for a long time.', website: 'Feels clean and modern.', dashboard: 'A good choice. It doesn’t fight with red, yellow or green status colors.' } },
+    blue: { says: ['Trust', 'Calm', 'Clear'], text: 'Blue is the safest choice. It feels dependable, and few people dislike it.', best: ['money', 'health', 'work', 'learning', 'travel'], rare: ['food'], product: { app: 'People already know blue means “tap here”.', website: 'Clear for links and buttons. Many others use it, so your logo has to stand out.', dashboard: 'The easiest choice. It stays apart from every status color.' } },
+    purple: { says: ['Creative', 'Special', 'Curious'], text: 'Purple feels imaginative and a little premium. Fewer companies use it, so it’s easy to remember.', best: ['fun', 'learning', 'shopping', 'work'], rare: [], product: { app: 'Stands out on a phone full of blue icons.', website: 'Good for new and creative products.', dashboard: 'Works well. No status color looks like it.' } },
+    pink: { says: ['Bold', 'Playful', 'Warm'], text: 'Pink is confident and fun. It gets noticed quickly.', best: ['shopping', 'fun'], rare: ['money', 'work'], product: { app: 'Strong for social and lifestyle apps.', website: 'Great in big shapes and pictures.', dashboard: 'Use it lightly. Strong pinks can look close to error red.' } },
+    neutral: { says: ['Quiet', 'Classic', 'Premium'], text: 'Black and gray step back, so photos and products do the talking.', best: ['shopping', 'work', 'fun'], rare: ['food'], product: { app: 'Elegant, but add clear icons so buttons are easy to find.', website: 'Perfect when your photos are strong.', dashboard: 'Very readable. Every status color stands out on it.' } }
+  };
+  function story(h, a) {
+    const k = kind(h), s = STORY[k];
+    const fit = s.best.includes(a.industry) ? 'great' : s.rare.includes(a.industry) ? 'rare' : 'fine';
+    return { kind: k, name: colorName(h), says: s.says, text: s.text, best: s.best, fit, product: s.product[a.product] || s.product.app };
+  }
+
+  /* ---------- the Open Arena Figma file ----------
+     Returns old color -> new color for every blue (and, when needed, red) in the file.
+     The Figma plugin only applies this list. */
+  const FILE_BLUE = '#1B63E8';
+  const FILE_RED = ['#F6C0C0', '#F4B3B3', '#F2A5A5', '#F09898', '#EE8B8B', '#EA7070', '#E65656', '#E23B3B', '#CC3333', '#B62A2A', '#9F2222', '#941E1E', '#891919', '#7E1515', '#731111'];
+  const FILE_TINTS = ['#E0EBFF', '#F2F5FA', '#DDE3EE', '#ECF3FC', '#D9E0E7', '#C9DBF7', '#9DBEFF', '#DCE5F7', '#E4F0FF', '#8EC2FF'];
+  function tint(h, base) { /* the same soft tint, made from another color */
+    const [r, , b] = rgb(h), s = b / 255, w = r / b;
+    return hex(rgb(base).map(x => s * (w * 255 + (1 - w) * x)));
+  }
+  const oldScale = b => STEPS.map(([, m]) => { const c = rgb(b); return hex(c.map(x => Math.floor((m > 0 ? x + (255 - x) * m : x * (1 + m)) + 0.5))); });
+  function word(o) {
+    const w = { ink: 'Blue', blue: 'Blue', teal: 'Teal', indigo: 'Indigo', violet: 'Violet', plum: 'Plum', magenta: 'Magenta', orange: 'Orange', charcoal: 'Charcoal' }[o.id];
+    if (w) return w;
+    const k = kind(o.hex); return k === 'neutral' ? (lch(o.hex).l < 0.3 ? 'Black' : 'Gray') : k[0].toUpperCase() + k.slice(1);
+  }
+  function figma(o) {
+    const base = fit(o.base, ['#FFFFFF'], 5), now = scale(base).map(x => x.hex), map = {};
+    oldScale(FILE_BLUE).forEach((h, i) => { map[h] = now[i]; });
+    FILE_TINTS.forEach(h => { map[tint(h, FILE_BLUE)] = tint(h, base); });
+    for (const [x, y] of [['#A7C3F6', now[0]], ['#CEDBF3', mix(now[0], '#FFFFFF', 0.45)]]) map[x] = map[x] || y;
+    map[mix(DARK, '#5288EE', 0.12)] = mix(DARK, now[5], 0.12);
+    if (kind(base) === 'red') { /* the main button is red, so danger has to move */
+      const d = fit(['#C2410C', '#9B1144'].sort((x, y) => distance(y, base) - distance(x, base))[0], ['#FFFFFF'], 5), r = scale(d).map(x => x.hex);
+      /* in the file, danger's button is swatch 6, so shift by one */
+      FILE_RED.forEach((h, i) => { map[h] = i < 7 ? scale(d)[Math.min(6, i)].hex : i === 7 ? mix(d, '#FFFFFF', 0.08) : r[Math.min(14, i - 1)]; });
+      map['#E65656'] = r[5]; map['#EA7070'] = r[4]; map['#EE8B8B'] = r[3]; map['#F09898'] = r[2]; map['#F2A5A5'] = r[1]; map['#F4B3B3'] = r[0]; map['#F6C0C0'] = mix(r[0], '#FFFFFF', 0.15);
+    }
+    for (const h of Object.keys(map)) if (map[h] === h) delete map[h];
+    return { base, swatches: now, map };
+  }
+
+  /* ---------- the whole system ---------- */
+  function buildTheme(theme, base, bg, brand, a) {
+    const light = theme === 'light', need = a.users === 'older' ? 7 : 4.5;
+    const card = light ? '#FFFFFF' : mix(bg, '#FFFFFF', 0.06);
+    const pages = [bg, card];
+    const test = testSwatches(base, bg, card, need), p = test.pick;
+    const red = kind(base) === 'red';
+    let dangerBase = '#CC3333';
+    if (red) dangerBase = ['#C2410C', '#9B1144'].sort((x, y) => distance(y, base) - distance(x, base))[0];
+    const outlineDanger = red && a.red === 'bold';
+    const ink = fit(light ? mix('#16181D', bg, 0) : '#F4F4F4', pages, 12) , soft = c => light ? mix(c, '#FFFFFF', 0.88) : mix(c, bg, 0.78);
+    const danger = fit(dangerBase, pages, need), success = fit('#1D7A43', pages, need);
+    const t = {
+      page: bg, card, text: ink,
+      'text-quiet': fit(mix(ink, bg, 0.32), pages, need),
+      line: mix(ink, card, 0.86),
+      'field-border': fit(mix(ink, bg, 0.48), pages, 3),
+      primary: p.hex, 'on-primary': p.text,
+      'primary-hover': mix(p.hex, p.text === WHITE ? '#000000' : '#FFFFFF', 0.14),
+      danger, 'on-danger': textOn(danger, need),
+      'danger-hover': mix(danger, textOn(danger, need) === WHITE ? '#000000' : '#FFFFFF', 0.14)
+    };
+    for (const [n, c] of [['primary', p.hex], ['danger', danger], ['success', success], ['warning', '#A86A00']]) {
+      t[n + '-soft'] = soft(c); t['on-' + n + '-soft'] = fit(c, [t[n + '-soft']], need);
+    }
+    t.focus = fit(p.hex, pages, 3); t.brand = brand;
+    const T = (label, f, b, n) => { const r = Math.min(...[].concat(b).map(x => contrast(t[f], t[x]))); return { label, fg: t[f], bg: t[[].concat(b)[0]], ratio: r, need: n, pass: r >= n }; };
+    const tests = [
+      T('Text', 'text', ['page', 'card'], need), T('Quiet text', 'text-quiet', ['page', 'card'], need),
+      T('Main button label', 'on-primary', 'primary', need), T('Main button label, on hover', 'on-primary', 'primary-hover', need),
+      T('Links and outline buttons', 'primary', ['page', 'card'], need), T('Selected item', 'on-primary-soft', 'primary-soft', need),
+      T('Delete button label', 'on-danger', 'danger', need), T('Error text', 'danger', ['page', 'card'], need),
+      T('Error message', 'on-danger-soft', 'danger-soft', need), T('Success message', 'on-success-soft', 'success-soft', need), T('Warning message', 'on-warning-soft', 'warning-soft', need),
+      T('Field border', 'field-border', ['page', 'card'], 3), T('Focus ring', 'focus', ['page', 'card'], 3)];
+    return { theme, tokens: t, swatches: test.rows, pick: p, tests, outlineDanger, need };
+  }
+  function build(o) {
+    const a = o.answers;
+    const radius = { sharp: 2, soft: 8, round: 20 }[a.corners], pad = { compact: 8, normal: 11, roomy: 15 }[a.space];
+    const font = { modern: 'Inter', traditional: 'Source Serif 4', playful: 'Nunito', calm: 'DM Sans' }[a.feel];
+    return { light: buildTheme('light', o.base, o.light, o.brand, a), dark: buildTheme('dark', o.base, o.dark, o.brand, a), radius, pad, gap: pad * 2, font, size: a.users === 'older' ? 18 : 16 };
+  }
+
+  /* ---------- colors inside a logo ---------- */
+  function logoColors(data) {
+    const bins = new Map(); let seen = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 200) continue;
+      seen++;
+      const key = (data[i] >> 3) << 10 | (data[i + 1] >> 3) << 5 | data[i + 2] >> 3;
+      const b = bins.get(key) || { n: 0, r: 0, g: 0, b: 0 };
+      b.n++; b.r += data[i]; b.g += data[i + 1]; b.b += data[i + 2]; bins.set(key, b);
+    }
+    if (!seen) return [];
+    const groups = [];
+    for (const b of [...bins.values()].sort((x, y) => y.n - x.n).slice(0, 400)) {
+      const h = hex([b.r / b.n, b.g / b.n, b.b / b.n]);
+      const g = groups.find(x => distance(x.hex, h) < 0.1);
+      if (g) g.n += b.n; else groups.push({ hex: h, n: b.n });
+    }
+    const out = groups.map(g => ({ hex: g.hex, share: g.n / seen, neutral: kind(g.hex) === 'neutral' })).filter(g => g.share > 0.015);
+    const col = out.filter(g => !g.neutral).sort((x, y) => y.share - x.share);
+    const neu = out.filter(g => g.neutral && lum(g.hex) < 0.85).sort((x, y) => y.share - x.share);
+    /* a pale version of the main color is usually just transparency, so skip it */
+    const real = col.filter((g, i) => !i || !(lch(g.hex).l > 0.78 && Math.abs(lch(g.hex).h - lch(col[0].hex).h) < 25));
+    return real.concat(neu.slice(0, 1)).slice(0, 5);
+  }
+
+  const api = { mix, contrast, ratio, parseHex, lch, fromLch, distance, kind, colorName, clash, scale, testSwatches, textOn, backgrounds, checkBackground, suggest, build, logoColors, lum, ideas, story, figma, word, fit };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* Open Arena Maker: turns a finished system into files (CSS, tokens, guide, zip) */
+(function () {
+  'use strict';
+  const E = window.Engine;
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const vars = t => Object.entries(t.tokens).map(([k, v]) => `  --${k}: ${v};`).join('\n');
+  const shape = s => `  --radius: ${s.radius}px;\n  --radius-large: ${Math.round(s.radius * 1.5)}px;\n  --space: ${s.gap}px;\n  --button-padding: ${s.pad}px ${Math.round(s.pad * 1.6)}px;\n  --font: "${s.font}", system-ui, sans-serif;\n  --font-size: ${s.size}px;`;
+  const swatchVars = s => s.light.swatches.map(w => `  --swatch-${w.step.replace('.', '-')}: ${w.hex};`).join('\n');
+
+  /* The preview in the app uses this exact CSS, so what you see is what you download */
+  const components = `
+.ds { background: var(--page); color: var(--text); font: 400 var(--font-size)/1.5 var(--font); }
+.ds-title { margin: 0; font: 600 1.5em/1.25 var(--font); }
+.ds-quiet { color: var(--text-quiet); }
+.ds-link { color: var(--primary); text-underline-offset: 3px; }
+.ds-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-large); padding: var(--space); }
+
+.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px; padding: var(--button-padding); border: 1px solid transparent; border-radius: var(--radius); font: 600 .9375em/1.3 var(--font); cursor: pointer; background: var(--primary); color: var(--on-primary); }
+.ds-button:hover { background: var(--primary-hover); }
+.ds-button.outline { background: transparent; border-color: var(--primary); color: var(--primary); }
+.ds-button.outline:hover { background: var(--primary-soft); color: var(--on-primary-soft); }
+.ds-button.danger { background: var(--danger); color: var(--on-danger); }
+.ds-button.danger:hover { background: var(--danger-hover); }
+.ds-button.danger.outline { background: transparent; border-color: var(--danger); color: var(--danger); }
+.ds-button.danger.outline:hover { background: var(--danger-soft); color: var(--on-danger-soft); }
+.ds-button:disabled { background: var(--line); border-color: transparent; color: var(--text-quiet); cursor: not-allowed; }
+
+.ds-label { display: block; margin-bottom: .35em; font: 600 .875em/1.4 var(--font); }
+.ds-field { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--field-border); border-radius: min(var(--radius), 12px); background: var(--card); color: var(--text); font: 400 max(16px, 1em)/1.4 var(--font); }
+.ds-field.error { border: 2px solid var(--danger); }
+.ds-error { display: flex; gap: .4em; align-items: center; margin: .4em 0 0; color: var(--danger); font-size: .875em; }
+.ds-check { display: flex; gap: .6em; align-items: center; min-height: 32px; }
+.ds-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); }
+
+.ds-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.ds-tab { padding: 10px 12px; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-quiet); font: 500 .9375em var(--font); cursor: pointer; }
+.ds-tab[aria-selected=true] { border-color: var(--primary); color: var(--primary); }
+
+.ds-badge { display: inline-flex; gap: .35em; align-items: center; padding: 3px 9px; border-radius: min(var(--radius), 12px); font: 600 .8125em/1.5 var(--font); background: var(--primary-soft); color: var(--on-primary-soft); }
+.ds-badge.success { background: var(--success-soft); color: var(--on-success-soft); }
+.ds-badge.warning { background: var(--warning-soft); color: var(--on-warning-soft); }
+.ds-badge.danger { background: var(--danger-soft); color: var(--on-danger-soft); }
+.ds-message { display: flex; gap: .7em; align-items: flex-start; padding: 12px 14px; border-radius: min(var(--radius), 12px); font-size: .9375em; background: var(--danger-soft); color: var(--on-danger-soft); }
+.ds-message.success { background: var(--success-soft); color: var(--on-success-soft); }
+
+.ds :is(button, input, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ds svg { width: 1.25em; height: 1.25em; flex: none; }
+`;
+
+  function css(s, name) {
+    const safe = name.replace(/[*/\\]/g, ' ');
+    const fam = s.font.replace(/ /g, '+');
+    return `@import url("https://fonts.googleapis.com/css2?family=${fam}:wght@400;500;600&display=swap");
+
+/* ${safe} design system. Made with Open Arena Maker.
+   Put class="ds" on your page. Dark theme follows the device.
+   Add data-theme="light" or data-theme="dark" to <html> to fix one. */
+
+:root {
+  color-scheme: light;
+${shape(s)}
+
+  /* Swatches */
+${swatchVars(s)}
+
+  /* Light theme */
+${vars(s.light)}
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+${vars(s.dark)}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+${vars(s.dark).replace(/^/gm, '  ')}
+  }
+}
+
+/* Components */
+*, *::before, *::after { box-sizing: border-box; }
+${components}`;
+  }
+
+  function tokens(s, name) {
+    const c = v => ({ $type: 'color', $value: v }), d = v => ({ $type: 'dimension', $value: v + 'px' });
+    const th = t => Object.fromEntries(Object.entries(t.tokens).map(([k, v]) => [k, c(v)]));
+    return JSON.stringify({ $description: name + ' design system, made with Open Arena Maker', swatch: Object.fromEntries(s.light.swatches.map(w => [w.step.replace('.', '-'), c(w.hex)])), light: th(s.light), dark: th(s.dark), radius: { normal: d(s.radius), large: d(Math.round(s.radius * 1.5)) }, space: { normal: d(s.gap) }, font: { family: { $type: 'fontFamily', $value: s.font }, size: d(s.size) } }, null, 2);
+  }
+
+  function guide(s, i) {
+    const chip = h => `<i style="background:${h}"></i><code>${h}</code>`;
+    const sw = t => `<div class="sw">${t.swatches.map(w => `<div style="background:${w.hex};color:${E.textOn(w.hex, 4.5)}"${w.step === t.pick.step ? ' class="on"' : ''}><b>${w.step}</b><span>${E.ratio(w.onPage)}</span><span>${w.step === t.pick.step ? 'Selected' : w.pass ? 'Pass' : 'Fail'}</span></div>`).join('')}</div>`;
+    const part = (t, n) => `<h2>${n}</h2><p>Page color ${chip(t.tokens.page)}, cards ${chip(t.tokens.card)}. We tested all 15 swatches on this background. ${t.pick.step === 'extra' ? 'None passed, so we made a stronger one:' : `Swatch ${t.pick.step} is the closest to your color that passes:`} ${chip(t.pick.hex)}</p>${sw(t)}<table><tr><th>What was tested</th><th>Colors</th><th>Contrast</th><th>Needs</th><th>Result</th></tr>${t.tests.map(x => `<tr><td>${x.label}</td><td><span class="p" style="color:${x.fg};background:${x.bg}">Aa</span></td><td>${E.ratio(x.ratio)}:1</td><td>${x.need}:1</td><td>${x.pass ? 'Pass' : 'Fail'}</td></tr>`).join('')}</table>`;
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(i.name)} design guide</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#1d1d1b;max-width:860px;margin:40px auto;padding:0 20px}h1{font-size:36px;line-height:1.2}h2{margin-top:44px}i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #0003;vertical-align:-3px;margin:0 5px}.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px;margin:16px 0}.sw div{padding:10px 8px;border-radius:6px;font-size:12px;line-height:1.5}.sw span,.sw b{display:block}.sw .on{outline:3px solid #1d1d1b;outline-offset:2px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}.p{padding:3px 9px;border-radius:4px;border:1px solid #0002;font-weight:600}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}</style></head><body>${i.logo ? `<img src="${i.logo}" alt="" width="72" style="margin-bottom:12px">` : ''}<h1>${esc(i.name)} design guide</h1><p>Brand color ${chip(i.brand)}. Button color: ${esc(i.option.name)} ${chip(i.option.hex)}</p><h2>What your brand color says</h2><p>${i.story.says.join(', ')}. ${i.story.text} ${i.story.product}</p><h2>Why this button color</h2><p>${esc(i.option.why)}</p><h2>Delete and warnings</h2><ul>${i.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${part(s.light, 'Light theme')}${part(s.dark, 'Dark theme')}<h2>Shape and text</h2><p>Corners ${s.radius}px. Font ${s.font}, ${s.size}px. Buttons are at least 44px tall, so they are easy to tap.</p><h2>What the numbers cover</h2><p>These are color contrast tests from WCAG 2.2${s.light.need === 7 ? ', using the stricter 7:1 level because many of your users are older' : ', level AA'}. A full accessibility check also needs keyboard and screen reader testing with real pages.</p></body></html>`;
+  }
+
+  /* Smallest possible zip writer (files are stored, not compressed) */
+  function zip(files) {
+    const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
+    const crcOf = b => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; };
+    const head = (sig, f, extra) => { const v = new DataView(new ArrayBuffer(sig === 0x04034b50 ? 30 : 46)); let p = 0; const w2 = x => { v.setUint16(p, x, true); p += 2; }, w4 = x => { v.setUint32(p, x, true); p += 4; };
+      w4(sig); if (extra) w2(20); w2(20); w2(0x800); w2(0); w2(0); w2(0x21); w4(f.crc); w4(f.data.length); w4(f.data.length); w2(f.name.length); w2(0); if (extra) { w2(0); w2(0); w2(0); w4(0); w4(f.at); } return new Uint8Array(v.buffer); };
+    for (const [n, text] of files) { const f = { name: enc.encode(n), data: typeof text === 'string' ? enc.encode(text) : text, at }; f.crc = crcOf(f.data); const h = head(0x04034b50, f); parts.push(h, f.name, f.data); at += h.length + f.name.length + f.data.length; dir.push(f); }
+    let size = 0; for (const f of dir) { const h = head(0x02014b50, f, true); parts.push(h, f.name); size += h.length + f.name.length; }
+    const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, dir.length, true); e.setUint16(10, dir.length, true); e.setUint32(12, size, true); e.setUint32(16, at, true); parts.push(new Uint8Array(e.buffer));
+    return new Blob(parts, { type: 'application/zip' });
+  }
+  /* The file the Figma plugin reads */
+  function figma(i) {
+    const f = E.figma({ base: i.base });
+    return JSON.stringify({ kind: 'open-arena-maker', version: 1, company: i.name, word: i.word, brand: i.brand, base: f.base, swatches: f.swatches, map: f.map, logo: i.logo ? i.logo.split(',')[1] : '' });
+  }
+  const HOWTO = `How to get your whole Figma file
+
+1. Open Open Arena in Figma and duplicate the file. Always work in the copy.
+2. In the Figma desktop app, open the menu, then Plugins, Development, Import plugin from manifest.
+   Choose manifest.json in the figma-plugin folder. You only do this once.
+3. In your copy, open Plugins, Development, Open Arena Maker.
+4. Choose the file that ends in -figma.json and wait. It can take a few minutes.
+
+It changes the main color everywhere, the color codes in the text, the contrast numbers,
+the company name and the logo. Page backgrounds, corners and fonts stay as they are in Open Arena.
+`;
+  window.Kit = { figma, HOWTO, css, tokens, guide, zip, components, vars, shape, esc };
+})();
+</script>
+<script>
+/* Open Arena Maker: starting ideas for a logo.
+   Marks are free Tabler icons, a letter, or simple shapes drawn here. */
+(function () {
+  'use strict';
+  const BY = { money: ['coin', 'wallet', 'chart-arcs'], health: ['heartbeat', 'leaf', 'activity'], shopping: ['shopping-bag', 'tag', 'basket'], learning: ['book', 'bulb', 'pencil'], food: ['bowl', 'chef-hat', 'soup'], travel: ['compass', 'plane', 'mountain'], fun: ['music', 'ticket', 'device-gamepad-2'], work: ['briefcase', 'layout-grid', 'rocket'], other: ['star', 'bolt', 'diamond'] };
+  const ANY = ['flame', 'feather', 'star', 'bolt', 'diamond', 'rocket'];
+  /* simple shapes in a 24 by 24 box. "a" is the main color, "b" is a softer one */
+  const SHAPES = {
+    steps: '<rect x="3" y="13" width="5" height="8" rx="2.5" fill="b"/><rect x="9.500" y="8" width="5" height="13" rx="2.5" fill="a"/><rect x="16" y="3" width="5" height="18" rx="2.5" fill="a"/>',
+    petals: '<path d="M12 12C12 6.500 8.500 3 3 3c0 5.500 3.500 9 9 9Z" fill="a"/><path d="M12 12c5.500 0 9-3.500 9-9-5.500 0-9 3.500-9 9Z" fill="b"/><path d="M12 12c0 5.500 3.500 9 9 9 0-5.500-3.500-9-9-9Z" fill="a"/><path d="M12 12c-5.500 0-9 3.500-9 9 5.500 0 9-3.500 9-9Z" fill="b"/>',
+    fold: '<path d="M4 4h9l7 8h-9Z" fill="a"/><path d="M4 20h9l7-8h-9Z" fill="b"/>',
+    door: '<path d="M3 21V12a9 9 0 0 1 9-9v18Z" fill="a"/><rect x="13.500" y="12" width="7.500" height="9" rx="1.500" fill="b"/>',
+    sprout: '<path d="M12 21V11" stroke="a" stroke-width="3" stroke-linecap="round"/><path d="M12 12C12 7 9 4 3.500 4 3.500 9 6.500 12 12 12Z" fill="a"/><path d="M12 10c0-4 2.800-6.500 8.500-6.500C20.500 8 17 10 12 10Z" fill="b"/>'
+  };
+  const paths = id => document.getElementById('i-' + id).innerHTML;
+  const hash = s => [...s].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7);
+
+  function ideas(name, industry, corners, round) {
+    const own = BY[industry] || BY.other, n = hash(name) + round * 3, sh = Object.keys(SHAPES), any = ANY.filter(x => !own.includes(x));
+    const box = { sharp: 'square', soft: 'soft', round: 'circle' }[corners];
+    const i = k => (round ? own.concat(any) : own)[(k + round * 3) % (round ? own.length + any.length : own.length)];
+    return [
+      { mark: 'icon', id: i(0), box }, { mark: 'letter', box: round % 2 ? 'circle' : box }, { mark: 'shape', id: sh[n % 5], box: 'none' },
+      { mark: 'icon', id: i(1), box: 'none' }, { mark: 'shape', id: sh[(n + 1) % 5], box }, { mark: 'letter', box: round % 2 ? 'tint' : 'ring' },
+      { mark: 'icon', id: i(2), box: round % 2 ? 'none' : 'tint' }, { mark: 'shape', id: sh[(n + 2) % 5], box: 'none' }, { mark: 'letter', box: 'none' }];
+  }
+  const key = m => [m.mark, m.id || '', m.box].join('-');
+  /* The picture as SVG, 48 by 48. The letter is left out when "bare" is set, and drawn on canvas instead */
+  function svg(m, c, letter, font, bare, size) {
+    const E = window.Engine, on = E.textOn(c, 3), solid = ['square', 'soft', 'circle'].includes(m.box), tint = E.mix(c, '#FFFFFF', 0.86);
+    const fg = solid ? on : c, second = solid ? E.mix(c, on, 0.6) : E.mix(c, '#FFFFFF', 0.45);
+    const back = m.box === 'square' ? `<rect width="48" height="48" rx="3" fill="${c}"/>` : m.box === 'soft' ? `<rect width="48" height="48" rx="13" fill="${c}"/>` : m.box === 'circle' ? `<circle cx="24" cy="24" r="24" fill="${c}"/>` : m.box === 'tint' ? `<rect width="48" height="48" rx="13" fill="${tint}"/>` : m.box === 'ring' ? `<circle cx="24" cy="24" r="21.500" fill="none" stroke="${c}" stroke-width="5"/>` : '';
+    const none = m.box === 'none', k = none ? 1.9 : 1.2, o = 24 - 12 * k; let art = '';
+    if (m.mark === 'icon') art = `<g transform="translate(${o} ${o}) scale(${k})" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths(m.id)}</g>`;
+    if (m.mark === 'shape') art = `<g transform="translate(${o} ${o}) scale(${k})" fill="none">${SHAPES[m.id].replace(/"a"/g, `"${fg}"`).replace(/"b"/g, `"${second}"`)}</g>`;
+    if (m.mark === 'letter' && !bare) art = `<text x="24" y="24" dy=".355em" text-anchor="middle" font-family="'${font}',Inter,sans-serif" font-weight="600" font-size="${size48(m)}" fill="${fg}">${window.Kit.esc(letter)}</text>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"${size ? ` width="${size}" height="${size}"` : ''}>${back}${art}</svg>`;
+  }
+  const size48 = m => m.box === 'none' ? 50 : m.box === 'ring' ? 23 : 28;
+  function png(m, c, letter, font, size) {
+    return new Promise((ok, no) => {
+      const img = new Image(); img.onerror = no;
+      img.onload = async () => {
+        const cv = document.createElement('canvas'); cv.width = cv.height = size; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, size, size);
+        if (m.mark === 'letter') { const f = `600 ${size48(m) * size / 48}px "${font}", Inter, sans-serif`; try { await document.fonts.load(f, letter); } catch (e) { /* the fallback font is fine */ } x.font = f; x.textAlign = 'center'; x.fillStyle = ['none', 'ring'].includes(m.box) ? c : window.Engine.textOn(c, 3); const q = x.measureText(letter); x.fillText(letter, size / 2, size / 2 + (q.actualBoundingBoxAscent - q.actualBoundingBoxDescent) / 2); }
+        ok(cv.toDataURL('image/png'));
+      };
+      img.src = 'data:image/svg+xml,' + encodeURIComponent(svg(m, c, letter, font, true, size));
+    });
+  }
+  window.Logos = { ideas, svg, png, key };
+})();
+</script>
+<script>
+/* Made by build.py from the figma-plugin folder */
+window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\": \"open-arena-maker\",\n  \"api\": \"1.0.0\",\n  \"main\": \"code.js\",\n  \"ui\": \"ui.html\",\n  \"editorType\": [\"figma\"],\n  \"documentAccess\": \"dynamic-page\",\n  \"networkAccess\": { \"allowedDomains\": [\"none\"] }\n}\n", "code.js": "/* Open Arena Maker for Figma.\n   Takes the color file from the web app and turns a copy of Open Arena into your design system. */\nfigma.showUI(__html__, { width: 400, height: 330 });\nconst mixed = figma.mixed;\nconst say = s => figma.ui.postMessage({ s });\nconst rest = () => new Promise(r => setTimeout(r, 5));\nconst hx = c => '#' + ['r', 'g', 'b'].map(k => Math.round(c[k] * 255).toString(16).padStart(2, '0')).join('').toUpperCase();\nconst rgb = h => ({ r: parseInt(h.slice(1, 3), 16) / 255, g: parseInt(h.slice(3, 5), 16) / 255, b: parseInt(h.slice(5, 7), 16) / 255 });\nconst lum = c => { const v = ['r', 'g', 'b'].map(k => c[k] <= 0.03928 ? c[k] / 12.92 : ((c[k] + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };\nconst contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };\nconst own = n => !n.id.startsWith('I'); /* not inside a component copy */\n\nfigma.ui.onmessage = async m => {\n  if (m.t !== 'run') return;\n  try { say(await run(m.d)); } catch (e) { say('It stopped: ' + (e && e.message ? e.message : e) + '\\n\\nOpen version history and go back to “Before Open Arena Maker”.'); }\n};\n\nasync function run(d) {\n  const page = n => figma.root.children.find(p => p.name === n);\n  const doc = page('Design Documentation'), cover = page('Cover'), icons = page('Icons'), inv = page('Components Inventory'), logos = page('Free logo pack');\n  if (!doc || !inv || !icons) return 'This isn’t an Open Arena file. Open your copy of Open Arena first, then run this again.';\n  if (figma.root.getPluginData('maker')) return 'This copy already has its new colors. To try other colors, make a fresh copy of Open Arena.';\n  for (const p of [doc, cover, icons, inv, logos]) if (p) { say('Opening ' + p.name + '…'); await p.loadAsync(); }\n  await figma.saveVersionHistoryAsync('Before Open Arena Maker');\n  const M = d.map, count = { colors: 0, texts: 0, tests: 0 };\n\n  /* With a red brand, \"Info\" messages stay blue. Red ones would look like errors. */\n  const keepInfo = !!M['#CC3333'];\n  const isInfo = n => { if (!keepInfo) return false; for (let q = n; q && q.type !== 'PAGE'; q = q.parent) { if (q.type === 'COMPONENT' && /=\\s*Info\\b/i.test(q.name)) return true; if (q.type === 'INSTANCE' && Object.values(q.componentProperties || {}).some(v => v.type === 'VARIANT' && v.value === 'Info')) return true; } return false; };\n\n  /* 1. color variables */\n  for (const v of await figma.variables.getLocalVariablesAsync('COLOR')) for (const [mode, x] of Object.entries(v.valuesByMode)) {\n    if (!x || x.r === undefined || (keepInfo && /(^|\\/)info(\\/|$)/.test(v.name))) continue; const to = M[hx(x)];\n    if (to) { v.setValueForMode(mode, { ...rgb(to), a: x.a === undefined ? 1 : x.a }); count.colors++; }\n  }\n\n  /* 2. every fill and line that isn't a variable */\n  const swap = ps => { let c = false; const out = ps.map(q => { if (q.type === 'SOLID' && !(q.boundVariables && q.boundVariables.color) && M[hx(q.color)]) { c = true; return { ...q, color: rgb(M[hx(q.color)]) }; } return q; }); return c && out; };\n  const paint = n => { for (const k of ['fills', 'strokes']) { const ps = n[k];\n    if (ps === mixed) { if (n.type === 'TEXT') for (const g of n.getStyledTextSegments(['fills'])) { const f = swap(g.fills); if (f && !isInfo(n)) { n.setRangeFills(g.start, g.end, f); count.colors++; } } }\n    else if (ps && ps.length) { const f = swap(ps); if (f && !isInfo(n)) { n[k] = f; count.colors++; } } } };\n  const heading = logos && logos.children.filter(n => !/^Logo \\//.test(n.name)) || [];\n  const jobs = [[inv, inv.findAll()], [doc, doc.findAll()], [icons, icons.findAll(n => n.type !== 'VECTOR')]];\n  if (cover) jobs.push([cover, cover.findAll()]);\n  if (logos) jobs.push([logos, heading.reduce((a, n) => a.concat(n, n.findAll ? n.findAll() : []), [])]);\n  for (const [p, all] of jobs) for (const first of [true, false]) { /* components first, then their copies */\n    let i = 0; for (const n of all) { if (own(n) !== first) continue; paint(n); if (++i % 1500 === 0) { say('Coloring ' + p.name + '… ' + Math.round(i / all.length * 100) + '%'); await rest(); } }\n  }\n\n  /* 3. the words: color codes, color names and your company name */\n  say('Updating the words…'); await rest();\n  const loaded = new Set();\n  const load = async t => { for (const g of t.getStyledTextSegments(['fontName'])) { const k = JSON.stringify(g.fontName); if (!loaded.has(k)) { await figma.loadFontAsync(g.fontName); loaded.add(k); } } };\n  const rep = async (t, from, to) => { await load(t); let i = t.characters.indexOf(from); while (i >= 0) { t.insertCharacters(i + from.length, to, 'BEFORE'); t.deleteCharacters(i, i + from.length); i = t.characters.indexOf(from, i + to.length); } };\n  const W = d.word, w = W.toLowerCase(), an = /^[aeiou]/.test(w), missed = [];\n  for (const t of doc.findAllWithCriteria({ types: ['TEXT'] })) {\n    const c0 = t.characters;\n    if (!own(t) || !/#[0-9a-f]{6}|\\bblue\\b|Open Arena/i.test(c0) || /^Dark Blue/.test(c0)) continue;\n    const w0 = t.width, x0 = t.x, after = t.parent.children.filter(q => q !== t && /Palette Icon/.test(q.name) && q.x > t.x);\n    try {\n      for (const h of new Set(c0.match(/#[0-9a-fA-F]{6}/g) || [])) if (M[h.toUpperCase()]) await rep(t, h, M[h.toUpperCase()]);\n      if (/\\bblue\\b/i.test(c0)) { if (an && / a blue/.test(t.characters)) await rep(t, ' a blue', ' an ' + w); if (an && /^A blue/.test(t.characters)) await rep(t, 'A blue', 'An ' + w); if (W !== 'Blue') { await rep(t, 'Blue', W); await rep(t, 'blue', w); } }\n      if (/Open Arena/.test(c0)) await rep(t, 'Open Arena', d.company);\n      if (w === 'red' && /Use red only when/.test(c0)) { await load(t); t.characters = 'Use the danger red and a bin icon when something will be lost for good. Use your main red for everything else.'; }\n    } catch (e) { missed.push(c0.slice(0, 30)); continue; }\n    if (t.characters === c0) continue;\n    count.texts++; if (t.name === c0) t.name = t.characters;\n    const grew = t.width - w0; for (const q of after) q.x += grew;\n    if (/^title\\.bg/.test(t.parent.name) && t.parent.layoutMode === 'NONE') t.parent.resize(t.x + t.width + 13, t.parent.height);\n    else if (/^Label - #/.test(t.parent.name) && /^#/.test(t.characters)) t.x = x0 + w0 - t.width;\n  }\n  for (const n of doc.findAll(x => x.type !== 'TEXT' && own(x) && /#[0-9a-f]{6}/i.test(x.name))) { const h = n.name.match(/#[0-9a-f]{6}/i)[0], to = M[h.toUpperCase()]; if (to) n.name = n.name.replace(h, to.toLowerCase()); }\n  /* labels printed on swatches: white or black, whichever is easier to read */\n  for (const t of doc.findAllWithCriteria({ types: ['TEXT'] })) {\n    if (!own(t) || !/^#[0-9a-f]{6}$/i.test(t.characters) || t.fills === mixed || !t.fills.length) continue;\n    const h = t.characters.toUpperCase(), on = [t.parent, ...t.parent.children].some(q => q !== t && q.type !== 'TEXT' && q.fills && q.fills !== mixed && q.fills.length && q.fills[0].type === 'SOLID' && hx(q.fills[0].color) === h && q.width >= t.width && q.height >= t.height);\n    if (on && Object.values(M).includes(h)) { const to = contrast(rgb(h), rgb('#FFFFFF')) >= 4.5 ? '#FFFFFF' : '#000000'; if (hx(t.fills[0].color) !== to) t.fills = [{ type: 'SOLID', color: rgb(to) }]; }\n  }\n  for (const f of doc.findAll(x => x.type === 'FRAME' && own(x) && /^Label - #/.test(x.name))) {\n    const c = rgb(f.name.match(/#[0-9a-f]{6}/i)[0]), white = contrast(c, { r: 1, g: 1, b: 1 }) >= 4.5, to = white ? { r: 1, g: 1, b: 1 } : { r: 0, g: 0, b: 0 };\n    for (const t of f.children) if (t.type === 'TEXT' && t.fills !== mixed && t.fills.length && hx(t.fills[0].color) !== hx(to)) t.fills = [{ type: 'SOLID', color: to }];\n  }\n\n  for (const f of doc.findAll(x => x.type === 'FRAME' && own(x) && /^title\\.bg/.test(x.name) && x.fills !== mixed && x.fills.length && x.fills[0].type === 'SOLID')) {\n    const h = hx(f.fills[0].color); if (!Object.values(M).includes(h)) continue;\n    const to = contrast(rgb(h), rgb('#FFFFFF')) >= 4.5 ? '#FFFFFF' : '#000000';\n    for (const n of f.findAll(x => own(x) && ['TEXT', 'ELLIPSE', 'VECTOR'].includes(x.type))) if (n.fills !== mixed && n.fills.length && ['#000000', '#FFFFFF', '#1D1D1B'].includes(hx(n.fills[0].color || rgb('#808080')))) n.fills = [{ type: 'SOLID', color: rgb(to) }];\n  }\n\n  /* 4. test every contrast row again with the new colors */\n  say('Testing contrast…'); await rest();\n  const low = [];\n  for (const row of doc.findAll(n => n.name === 'RCONT')) {\n    const tx = row.findAll(n => n.type === 'TEXT'), h = tx.map(t => (t.characters.match(/#[0-9a-f]{6}/i) || [])[0]).filter(Boolean), r = tx.find(t => /^\\d+(\\.\\d+)?:1$/.test(t.characters.trim()));\n    if (h.length < 2 || !r) continue;\n    const v = contrast(rgb(h[0]), rgb(h[1])), s = (Math.floor(v * 100) / 100).toFixed(2) + ':1'; count.tests++;\n    if (Math.abs(v - parseFloat(r.characters)) > 0.011) { await load(r); r.characters = s; }\n    if (v < 3) low.push(h.join(' on '));\n  }\n  /* the button page and the icon page show these pairs with see-through tints */\n  const mixc = (a, b, k) => ({ r: a.r * k + b.r * (1 - k), g: a.g * k + b.g * (1 - k), b: a.b * k + b.b * (1 - k) });\n  const S = d.swatches.map(rgb), WH = rgb('#FFFFFF'), DK = rgb('#1D1D1B'), dl = rgb(M['#CC3333'] || '#CC3333'), dd = rgb(M['#E65656'] || '#E65656');\n  const pairs = { '2651:23764': [S[7], WH], '2651:23767': [S[5], DK], '2651:23777': [dl, WH], '2651:23780': [dd, DK], '2651:23803': [S[9], mixc(S[7], WH, 0.12)], '2651:23806': [S[2], mixc(S[5], DK, 0.12)], '2651:23816': [S[7], WH], '2651:23819': [S[4], DK], '2651:23842': [S[7], WH], '2651:23845': [S[2], DK], '2651:23867': [S[7], mixc(S[7], WH, 0.12)], '2651:23870': [S[5], mixc(S[5], DK, 0.12)], '2676:61824': [S[7], WH] };\n  for (const [id, [a, b]] of Object.entries(pairs)) { const t = await figma.getNodeByIdAsync(id); if (!t || t.type !== 'TEXT' || !/^\\d+\\.\\d+:1/.test(t.characters)) continue; await load(t); t.characters = (Math.floor(contrast(a, b) * 100) / 100).toFixed(2) + ':1' + (/contrast/.test(t.characters) ? ' contrast' : ''); count.tests++; }\n\n  /* 5. your name and logo */\n  say('Adding your name and logo…'); await rest();\n  const ink = [{ type: 'SOLID', color: rgb('#1D1D1B') }];\n  let image = null; if (d.logo) try { image = figma.createImage(figma.base64Decode(d.logo)).hash; } catch (e) { image = null; }\n  const picture = (parent, x, y, size) => { const r = figma.createRectangle(); r.name = d.company + ' logo'; r.fills = [{ type: 'IMAGE', scaleMode: 'FIT', imageHash: image }]; parent.appendChild(r); r.resize(size, size); r.x = x; r.y = y; };\n  const nav = doc.findOne(n => n.type === 'COMPONENT' && n.name === 'Nav Bar');\n  if (nav) {\n    const t = nav.children.find(n => n.type === 'TEXT'), mark = nav.children.find(n => n.name === 'Logo');\n    if (t) { try { await load(t); t.characters = d.company; t.fills = ink; t.name = d.company; t.textAutoResize = 'WIDTH_AND_HEIGHT'; while (t.width > 157 && t.fontSize > 11) t.fontSize = t.fontSize - 1; } catch (e) { missed.push('menu name'); } }\n    if (image && mark) { mark.visible = false; picture(nav, 18, 17, 24); }\n  }\n  const front = cover && cover.children.find(n => n.name === 'Cover');\n  if (front) {\n    const by = front.children.find(n => n.type === 'TEXT' && /^by /.test(n.characters)), title = front.children.find(n => n.type === 'TEXT' && n.characters === 'Open Arena'), art = front.children.find(n => n.name === 'Drawing');\n    if (by) { await load(by); by.characters = 'Made with Open Arena ' + by.characters; }\n    if (title) { await load(title); title.characters = d.company; title.fills = ink; title.name = d.company; const bottom = title.y + title.height; while (title.width > 900 && title.fontSize > 48) title.fontSize = title.fontSize - 6; title.y = bottom - title.height; }\n    if (image && art) { const g = art.children.find(n => n.type === 'GROUP'); if (g) { const s = 420; g.visible = false; picture(art, 198, 130, s); } }\n  }\n  figma.root.setPluginData('maker', d.company);\n  await figma.saveVersionHistoryAsync(d.company + ' design system');\n  return d.company + ' design system is ready.\\n\\n' + count.colors.toLocaleString() + ' colors changed\\n' + count.texts + ' texts updated\\n' + count.tests + ' contrast numbers tested again' + (low.length ? '\\nLow contrast to look at: ' + [...new Set(low)].join(', ') : '') + (missed.length ? '\\nNot changed because a font is missing: ' + missed.length : '');\n}\n", "ui.html": "<style>\n*{box-sizing:border-box}body{font:14px/1.5 Inter,system-ui,sans-serif;margin:20px;color:#1d1d1b}h1{font-size:18px;margin:0 0 6px;font-weight:600}p{margin:0 0 14px;color:#4c4c47}\nlabel.b,button{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid #1b63e8;background:#1b63e8;color:#fff;font:500 14px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}\nlabel.b:focus-within,button:focus-visible{outline:3px solid #1b63e8;outline-offset:2px}input[type=file]{position:absolute;opacity:0;width:1px}button.o{background:#fff;color:#1b63e8;margin-top:8px}\ntextarea{width:100%;height:44px;margin:12px 0 0;border:1px solid #6d6d6d;border-radius:8px;padding:8px;font:12px Inter,sans-serif}#s{white-space:pre-wrap;margin-top:14px;color:#1d1d1b}\n</style>\n<div id=\"f\"><h1>Make this file yours</h1><p>Use this in a copy of Open Arena. Choose the Figma color file you downloaded from Open Arena Maker.</p>\n<label class=\"b\">Choose the color file<input type=\"file\" id=\"file\" accept=\".json,application/json\"></label>\n<textarea id=\"t\" aria-label=\"Or paste the text of the color file\" placeholder=\"Or paste the text of the file here\"></textarea><button class=\"o\" id=\"go\">Use pasted text</button></div>\n<div id=\"s\" role=\"status\"></div>\n<script>\nconst f=document.getElementById('f'),s=document.getElementById('s'),t=document.getElementById('t');\nconst send=x=>{let d;try{d=JSON.parse(x);if(d.kind!=='open-arena-maker'||!d.map)throw 0}catch(e){s.textContent='That isn’t a color file from Open Arena Maker.';return}\n f.style.display='none';s.textContent='Starting. Keep this window open.';parent.postMessage({pluginMessage:{t:'run',d}},'*')};\ndocument.getElementById('file').onchange=e=>e.target.files[0]&&e.target.files[0].text().then(send);\ndocument.getElementById('go').onclick=()=>send(t.value);\nonmessage=e=>{const m=e.data.pluginMessage;if(m)s.textContent=m.s};\n<\/script>\n"};
+</script>
+<script>
+/* Open Arena Maker: the screens */
+{
+  const E = window.Engine, K = window.Kit, esc = K.esc, L = window.Logos, app = document.getElementById('app');
+  const ic = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const NAMES = { start: 'Start', questions: 'Questions', color: 'Color', logo: 'Logo', pages: 'Backgrounds', done: 'Download' };
+  const steps = () => st.path === 'fresh' ? ['start', 'questions', 'color', 'logo', 'pages', 'done'] : ['start', 'questions', 'color', 'pages', 'done'];
+  const Q = [
+    ['industry', 'What kind of business is it?', { money: 'Money', health: 'Health', shopping: 'Shopping', food: 'Food', travel: 'Travel', learning: 'Learning', fun: 'Entertainment', work: 'Work tools', other: 'Something else' }],
+    ['product', 'What are you making?', { app: 'A phone app', website: 'A website', dashboard: 'A dashboard' }],
+    ['users', 'Who uses it most?', { everyone: 'Everyone', experts: 'Experts at work', young: 'Young people', older: 'Older people' }],
+    ['feel', 'How should it feel?', { modern: 'Modern', traditional: 'Traditional', playful: 'Playful', calm: 'Calm' }],
+    ['corners', 'Corners', { sharp: 'Sharp', soft: 'Soft', round: 'Round' }],
+    ['space', 'Space', { compact: 'Compact', normal: 'Normal', roomy: 'Roomy' }]];
+  const FOR = { money: 'money', health: 'health', shopping: 'shopping', food: 'food', travel: 'travel', learning: 'learning', fun: 'entertainment', work: 'work tools', other: 'your business' };
+  const RED = { quiet: ['Quiet red', 'Red stays in the logo. Buttons get another color.', 'Money, health, travel, work tools'], two: ['Two reds', 'Buttons use your red. Delete gets a different red and an icon.', 'Shopping, food'], bold: ['Bold red', 'Buttons use your red. Delete is only an outline and asks twice.', 'Entertainment'] };
+  const SAMPLE = { money: ['Send money', 'Amount', '₹2,400', 'Send'], health: ['Book a visit', 'Date', '14 March', 'Book'], shopping: ['Your bag', 'Discount code', 'SAVE10', 'Pay now'], learning: ['Join a class', 'Class code', 'ART-204', 'Join'], food: ['Order lunch', 'Deliver to', '12 Lake Road', 'Order'], travel: ['Plan a trip', 'Where to', 'Munnar', 'Search'], fun: ['Get tickets', 'Seats', '2 seats, row F', 'Book'], work: ['New task', 'Task name', 'Plan the launch', 'Add task'], other: ['New request', 'Title', 'Office chair', 'Send'] };
+  const FRESH = () => ({ step: 'start', path: 'logo', seen: [], name: '', logo: '', mark: null, round: 0, found: [], brand: '#1B63E8', a: { industry: 'other', product: 'app', users: 'everyone', feel: 'modern', corners: 'soft', space: 'normal', red: 'quiet' }, pick: 0, touched: false, lightId: '', darkId: '', ownLight: '', ownDark: '' });
+  let st = FRESH();
+  let note = '', confirmDelete = '';
+
+  const company = () => st.name.trim() || 'Your company';
+  const options = () => E.suggest(st.brand, { ...st.a, isNew: st.path === 'fresh' });
+  /* which way of using red suits this kind of business */
+  const redTip = () => ({ food: 'two', shopping: 'two', fun: 'bold' })[st.a.industry] || 'quiet';
+  const option = () => options()[st.pick] || options()[0];
+  function bgOf(theme, base) {
+    const id = st[theme + 'Id'], own = st[theme === 'light' ? 'ownLight' : 'ownDark'];
+    if (id === 'own' && own) return E.checkBackground(own, theme).hex;
+    const l = E.backgrounds(base, st.a.product)[theme]; return (l.find(b => b.id === id) || l[0]).hex;
+  }
+  const system = (o = option()) => E.build({ brand: st.brand, base: o.hex, light: bgOf('light', o.hex), dark: bgOf('dark', o.hex), answers: st.a });
+  const logo = c => st.logo ? `<img class="${c}" src="${st.logo}" alt="">` : `<span class="${c} mark" style="background:${st.brand};color:${E.textOn(st.brand, 4.5)}">${esc(company()[0].toUpperCase())}</span>`;
+  const styleOf = (s, t) => (K.shape(s) + K.vars(t)).replace(/"/g, "'").replace(/\s*\n\s*/g, '');
+  const isRed = () => E.kind(st.brand) === 'red';
+
+  /* ----- pieces ----- */
+  const dangerBtn = (t, label = 'Delete', extra = '') => `<button type="button" class="ds-button danger ${t.outlineDanger ? 'outline' : ''}" ${extra}>${ic('trash')}${label}</button>`;
+  const mini = (s, t) => { const x = SAMPLE[st.a.industry]; return `<div class="ds mini" style="${styleOf(s, t)}" inert><div class="ds-card"><div class="mh">${logo('lg-s')}<b>${esc(company())}</b></div><span class="ds-label">${x[1]}</span><div class="ds-field">${x[2]}</div><div class="btns"><span class="ds-button">${x[3]}</span><span class="ds-button outline">Cancel</span>${dangerBtn(t)}</div></div></div>`; };
+  function swatches(t, small) {
+    const p = t.pick;
+    const cells = t.swatches.map(w => { const on = w.step === p.step; return `<li class="${on ? 'on' : ''} ${w.pass ? '' : 'no'}" style="background:${w.hex};color:${E.textOn(w.hex, 4.5)}"><b>${w.step}</b><span>${E.ratio(w.onPage)}</span>${ic(w.pass ? 'check' : 'x')}<span class="sr">${on ? 'selected, ' : ''}${w.pass ? 'passes' : 'fails'}</span></li>`; }).join('');
+    const n = t.swatches.filter(w => w.pass).length;
+    return `<ul class="sws">${cells}</ul><p class="ok">${ic('circle-check')}<span>${n} of 15 pass here. ${p.step === 'extra' ? `None was strong enough, so we made <b>${p.hex}</b>.` : `We selected <b>${p.step} (${p.hex})</b>, the closest to your color that passes.`}</span></p>`;
+  }
+  const chips = (key, set) => `<div class="chips">${Object.entries(set).map(([v, l]) => `<label><input type="radio" id="q-${key}-${v}" name="${key}" value="${v}" ${st.a[key] === v ? 'checked' : ''}><span>${ic('check')}${l}</span></label>`).join('')}</div>`;
+
+  /* ----- screens ----- */
+  const foot = next => { const l = steps(), i = l.indexOf(st.step); return `<div class="foot"><button type="button" class="btn o" data-go="${l[i - 1]}">Back</button><button type="button" class="btn" data-go="${l[i + 1]}">${next}</button></div>`; };
+  const screens = {
+    start: () => `<h1 tabindex="-1">Make your own design system</h1><p class="sub">Answer a few questions and get colors, components and a full Figma file, with contrast already tested.</p>
+      <div class="two"><label class="drop" id="drop">${ic('photo', 'xl')}<h2>Start from your logo</h2><p>Drop it here. SVG, PNG or JPG. It never leaves your device.</p><input type="file" id="file" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="sr"><span class="btn">Choose a file</span></label>
+      <div class="drop solid">${ic('palette', 'xl')}<h2>I don’t have a logo yet</h2><p>Tell us about the business. We’ll help you find a color, then suggest a logo.</p><button type="button" class="btn" data-act="fresh">Start with questions</button></div></div>
+      <p class="err" role="alert">${esc(note)}</p><p class="try">Just looking? <button type="button" class="link" data-act="sample">Try a sample red logo</button></p>`,
+
+    questions: () => `<div class="narrow"><h1 tabindex="-1">Tell us about it</h1><p class="sub">Your answers decide which colors${st.path === 'fresh' ? ', logos' : ''} and backgrounds we suggest.</p>
+      <div class="q"><label class="lab" for="name">Company name</label><input class="field" id="name" value="${esc(st.name)}" placeholder="Your company" maxlength="40" autocomplete="off"></div>
+      ${Q.map(([k, t, o]) => `<fieldset class="q"><legend>${t}</legend>${chips(k, o)}</fieldset>`).join('')}${foot('Next: color')}</div>`,
+
+    color: () => { const fresh = st.path === 'fresh';
+      return `<h1 tabindex="-1">${fresh ? 'Find your color' : 'Your logo’s color'}</h1><p class="sub">${fresh ? 'Move the dot on the wheel, or start from one of our ideas. See what each color says about you.' : 'This is the main color we found. You can keep it, or move the dot.'}</p>
+      <div class="pickrow"><div class="panel wheelbox"><canvas id="wheel" width="560" height="560" tabindex="0" role="slider" aria-label="Color wheel. Left and right change the color, up and down change how strong it is." aria-valuemin="0" aria-valuemax="360"></canvas><label class="lab" for="light">Dark to bright</label><input type="range" id="light" min="15" max="100"><label class="lab" for="hex">Color code</label><input class="field" id="hex" maxlength="7" autocomplete="off" spellcheck="false"><p class="err" id="hexerr" role="alert"></p>
+      <h3>${fresh ? `Ideas for ${FOR[st.a.industry]}` : st.found.length > 1 ? 'Found in your logo' : 'From your logo'}</h3><div class="ideas">${(fresh ? E.ideas(st.a) : st.found.map(f => ({ hex: f.hex, name: E.colorName(f.hex) }))).map(c => `<button type="button" data-idea="${c.hex}"><i style="background:${c.hex}"></i>${c.name}</button>`).join('')}</div></div>
+      <div id="story"></div></div><div id="buttons"></div>${foot(fresh ? 'Next: logo' : 'Next: backgrounds')}`; },
+
+    logo: () => { const list = L.ideas(company(), st.a.industry, st.a.corners, st.round), font = system().font;
+      return `<h1 tabindex="-1">Choose a logo to start with</h1><p class="sub">Made for ${esc(company())} with your color. Pick one, or skip this and add your own later.</p>
+      <div class="logos">${list.map((m, i) => `<label class="lgo"><input type="radio" name="mark" id="mark-${i}" value="${i}" ${st.mark && L.key(st.mark) === L.key(m) ? 'checked' : ''}><span class="lgp">${L.svg(m, st.brand, letter(), font)}<b style="font-family:'${font}',Inter,sans-serif">${esc(company())}</b></span></label>`).join('')}</div>
+      <div class="more"><button type="button" class="btn o" data-act="more">${ic('refresh')}Show more ideas</button><label class="btn o">I have a logo now<input type="file" id="file2" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="sr"></label></div>
+      <p class="hint">These are starting points. The icons are free Tabler icons that anyone can use, so ask a designer to make it special before you register it.</p>${foot(st.mark ? 'Next: backgrounds' : 'Skip for now')}`; },
+
+    pages: () => { const o = option(), b = E.backgrounds(o.hex, st.a.product), s = system();
+      const col = th => { const own = st[th === 'light' ? 'ownLight' : 'ownDark'], chk = own && E.checkBackground(own, th), id = st[th + 'Id'] || b[th][0].id, t = s[th];
+        return `<section class="bgcol panel"><h2>${ic(th === 'light' ? 'sun' : 'moon')} ${th === 'light' ? 'Light' : 'Dark'} theme</h2><fieldset><legend class="sr">${th} background</legend><div class="bgs">${b[th].map((x, i) => `<label><input type="radio" id="bg-${th}-${x.id}" name="bg-${th}" value="${x.id}" ${id === x.id ? 'checked' : ''}><i style="background:${x.hex}"></i><span><b>${x.name}${i ? '' : ' <em>Suggested</em>'}</b><small>${x.why}</small></span></label>`).join('')}
+        <label><input type="radio" id="bg-${th}-own" name="bg-${th}" value="own" ${id === 'own' ? 'checked' : ''}><i style="background:${own ? chk.hex : 'repeating-linear-gradient(45deg,#fff 0 5px,#ddd 5px 10px)'}"></i><span><b>Your own color</b><small>Pick any color. We’ll check it.</small></span></label></div></fieldset>
+        ${id === 'own' ? `<div class="hexrow"><input type="color" id="own-${th}" aria-label="Your ${th} background" value="${own || t.tokens.page}"><input class="field" id="ownhex-${th}" aria-label="Color code for ${th} background" value="${own || t.tokens.page}" maxlength="7"></div>${own && !chk.ok ? `<div class="note">${ic('alert-triangle')}<div><b>${own} is too ${th === 'light' ? 'dark for a light' : 'light for a dark'} page</b><p>We’re using ${chk.hex}, the nearest shade where everything stays readable.</p></div></div>` : ''}` : ''}
+        ${mini(s, t)}<h3>All 15 swatches, tested on ${t.tokens.page}</h3>${swatches(t)}</section>`; };
+      return `<h1 tabindex="-1">Choose your backgrounds</h1><p class="sub">Your button color is tested again on every background you try. Dark theme usually needs a lighter swatch.</p><div class="bg2">${col('light')}${col('dark')}</div>
+      ${foot('Make my design system')}`; },
+
+    done: () => { const s = system();
+      const board = t => { const d = t.theme, x = SAMPLE[st.a.industry]; return `<div class="ds board" style="${styleOf(s, t)}"><div class="bh"><p class="ds-title">${x[0]}</p><span class="ds-quiet">${d === 'light' ? 'Light' : 'Dark'} theme</span></div>
+        <div class="ds-tabs" role="tablist" aria-label="Sample tabs">${['Overview', 'Activity', 'Settings'].map((n, i) => `<button type="button" role="tab" class="ds-tab" aria-selected="${!i}">${n}</button>`).join('')}</div>
+        <div class="btns"><button type="button" class="ds-button">${x[3]}</button><button type="button" class="ds-button outline">Cancel</button><button type="button" class="ds-button" disabled>Unavailable</button></div>
+        <div class="ds-card"><div class="fields"><div><label class="ds-label" for="f1-${d}">${x[1]}</label><input class="ds-field" id="f1-${d}" value="${x[2]}"></div><div><label class="ds-label" for="f2-${d}">Email</label><input class="ds-field error" id="f2-${d}" value="sam@" aria-invalid="true"><p class="ds-error">${ic('alert-circle')}Add the rest of the email</p></div></div><label class="ds-check"><input type="checkbox" id="c-${d}" checked>Remember me</label><a class="ds-link" href="#" data-act="noop">Read the terms</a></div>
+        <div class="btns"><span class="ds-badge">New</span><span class="ds-badge success">${ic('check')}Done</span><span class="ds-badge warning">${ic('alert-triangle')}At risk</span><span class="ds-badge danger">${ic('alert-circle')}Failed</span></div>
+        ${confirmDelete === d ? `<div class="ds-message" role="alertdialog" aria-label="Confirm delete">${ic('alert-triangle')}<div><b>Delete this project?</b><br>You can’t undo this.</div></div><div class="btns">${dangerBtn(t, 'Delete project', 'data-act="undel"')}<button type="button" class="ds-button outline" data-act="undel" id="keep-${d}">Keep it</button></div>` : `<div class="btns">${dangerBtn(t, 'Delete project', `data-del="${d}" id="del-${d}"`)}</div>`}</div>`; };
+      const all = [...s.light.tests, ...s.dark.tests], ok = all.filter(t => t.pass).length;
+      return `<div class="row"><div><h1 tabindex="-1">${esc(company())} design system is ready</h1><p class="sub">${ok} of ${all.length} contrast tests pass${s.light.need === 7 ? ', at the stricter 7:1 level for older people' : ''}. These are live components, so try them.</p>
+      <div class="panel figma"><div><h2>${ic('brand-figma')} Your whole Figma file</h2><p>All 26 pages, every component and the 1,134 icons, changed to your color, name and logo. The color codes and contrast numbers in the text change too.</p><ol><li>Open Open Arena in Figma and duplicate it.</li><li>Download the Figma files here, and add the plugin once (the steps are inside).</li><li>Run the plugin in your copy and choose your color file.</li></ol><button type="button" class="btn" data-dl="figma">Download Figma files</button></div>${cover()}</div>
+      <div class="boards">${board(s.light)}${board(s.dark)}</div>
+      <div class="panel"><h2>Swatches on light, ${s.light.tokens.page}</h2>${swatches(s.light)}<h2 class="mt">Swatches on dark, ${s.dark.tokens.page}</h2>${swatches(s.dark)}</div>
+      <div class="panel"><h2>Contrast tests</h2><table><thead><tr><th>Where</th><th>Light</th><th>Dark</th><th>Needs</th><th>Result</th></tr></thead><tbody>${s.light.tests.map((t, i) => { const d = s.dark.tests[i], y = t.pass && d.pass, c = q => `<span class="aa" style="color:${q.fg};background:${q.bg}">Aa</span>${E.ratio(q.ratio)}`; return `<tr><td>${t.label}</td><td>${c(t)}</td><td>${c(d)}</td><td>${t.need}</td><td class="${y ? 'good' : 'bad'}">${y ? 'Pass' : 'Fail'}</td></tr>`; }).join('')}</tbody></table><p class="hint">Tests follow WCAG 2.2. They cover color contrast only. Keyboard and screen reader checks still need a person.</p></div></div>
+      <aside class="panel stick"><h2>Download</h2>
+      ${[['zip', 'package', 'Everything', 'Figma, CSS, tokens, guide' + (st.logo ? ' and logo' : '')], ['figma', 'brand-figma', 'Figma', 'Color file and plugin that turn a copy of Open Arena into yours'], ['css', 'code', 'CSS', 'Colors and components for developers'], ['json', 'braces', 'Design tokens', 'All values as data, for tools'], ['guide', 'file-text', 'Guide', 'Why each color was chosen. Print it to make a PDF']].map(([k, i, t, d]) => `<button type="button" class="dl" data-dl="${k}">${ic(i)}<span><b>${t}</b><small>${d}</small></span>${ic('download')}</button>`).join('')}
+      <button type="button" class="btn o w" data-act="copy">Copy CSS</button><p class="hint" id="said" role="status"></p>
+      <h2 class="mt">Rules to follow</h2><ul class="rules">${rules().map(r => `<li>${r}</li>`).join('')}</ul>
+      <button type="button" class="btn o w" data-go="pages">Back</button><button type="button" class="link c" data-act="restart">Start again</button></aside></div>`; }
+  };
+  const letter = () => company()[0].toUpperCase();
+  const cover = () => { const s = system().light; return `<div class="cover" aria-hidden="true"><small>Made with Open Arena</small><b>${esc(company())}</b><span>Design System</span><i>${logo('lg-c')}</i><u>${s.swatches.map(w => `<em style="background:${w.hex}"></em>`).join('')}</u></div>`; };
+  const FIT = { great: ['circle-check', 'A great fit for '], fine: ['circle-check', 'Can work well for '], rare: ['alert-triangle', 'Unusual for '] };
+  /* a small picture of the product, in the chosen colors */
+  function mock(s, t) { const x = SAMPLE[st.a.industry], p = st.a.product, bar = [38, 62, 48, 80, 58, 92].map(h => `<i style="height:${h}%"></i>`).join('');
+    const btn = `<span class="ds-button">${x[3]}</span>`, head = `<div class="mh">${logo('lg-s')}<b>${esc(company())}</b></div>`;
+    const inner = p === 'app' ? `<div class="phone">${head}<div class="hero"><b>${x[0]}</b></div><span class="ds-label">${x[1]}</span><div class="ds-field">${x[2]}</div>${btn}</div>`
+      : p === 'website' ? `<div class="site"><div class="nav">${head}<span class="ds-link">Prices</span><span class="ds-link">Help</span></div><div class="hero big"><b>${x[0]}, the easy way</b><span class="ds-button inv">${x[3]}</span></div></div>`
+      : `<div class="dash"><div class="side">${head}<span class="on">Overview</span><span>Reports</span><span>Settings</span></div><div><div class="nums"><div><small>This week</small><b>1,284</b></div><div><small>Open</small><b>36</b></div></div><div class="bars">${bar}</div>${btn}</div></div>`;
+    return `<div class="ds mock ${p}" style="${styleOf(s, t)}" inert>${inner}</div>`; }
+  function colorParts() { const y = E.story(st.brand, st.a), os = options(), s = system(), f = FIT[y.fit], bad = E.clash(st.brand), what = Q[1][2][st.a.product].replace(/^A /, 'a ').toLowerCase();
+    document.getElementById('story').innerHTML = `<section class="panel story"><div class="sh"><i style="background:${st.brand}"></i><div><h2>${y.name}</h2><code>${st.brand}</code></div></div>
+      <div class="says">${y.says.map(q => `<span style="background:${E.mix(st.brand, '#FFFFFF', 0.86)}">${q}</span>`).join('')}</div><p>${y.text}</p>
+      <dl><div><dt>For ${FOR[st.a.industry]}</dt><dd class="${y.fit}">${ic(f[0])}<span>${f[1]}${FOR[st.a.industry]}.${y.fit === 'rare' ? ' You’d stand out, but people may need longer to trust it.' : ''}</span></dd></div><div><dt>On ${what}</dt><dd>${y.product}</dd></div><div><dt>Often used for</dt><dd>${y.best.map(b => FOR[b]).join(', ')}</dd></div></dl>
+      ${mock(s, s.light)}<p class="hint">Color meanings change between countries and people. Treat this as a guide.</p></section>`;
+    const n = { danger: ['Red also means “danger”', '“Save” and “Delete” could look the same. Choose how your buttons should work.'], success: ['Green also means “done”', 'We suggest a button color that people won’t mistake for a success message.'], warning: ['Yellow also means “warning”', 'It’s also hard to read as text, so we suggest a stronger button color.'] }[bad];
+    document.getElementById('buttons').innerHTML = `<h2 class="big">Button colors that work with it</h2>${n ? `<div class="note wide">${ic('alert-triangle')}<div><b>${n[0]}</b><p>${n[1]}</p></div></div>` : ''}
+      ${isRed() ? `<fieldset class="q"><legend class="sr">How should buttons work?</legend><div class="reds">${Object.entries(RED).map(([v, r]) => `<label><input type="radio" id="q-red-${v}" name="red" value="${v}" ${st.a.red === v ? 'checked' : ''}><span><b>${r[0]}${v === redTip() ? ' <em>Recommended</em>' : ''}</b>${r[1]}<small>Good for: ${r[2]}</small></span></label>`).join('')}</div></fieldset>` : ''}
+      <div class="ops">${os.map((o, i) => { const z = system(o), t = z.light, p = t.pick; return `<label class="op"><input type="radio" id="op-${i}" name="op" value="${i}" ${i === st.pick ? 'checked' : ''}>${i ? '' : '<span class="tag">Recommended</span>'}${mini(z, t)}<div class="strip">${t.swatches.map(w => `<i class="${w.step === p.step ? 'on' : ''}" style="background:${w.hex}"></i>`).join('')}</div><h2>${o.name} <code>${o.hex}</code></h2><p>${o.why}</p><p class="ok">${ic('circle-check')}<span>Label ${E.ratio(p.label)}:1, passes ${t.need === 7 ? 'AAA' : 'AA'}${p.hex !== o.hex ? `<br>Button uses ${p.hex}, so it’s readable` : ''}</span></p></label>`; }).join('')}</div>`;
+  }
+
+  /* ----- the wheel: angle is the color, distance from the middle is how strong it is ----- */
+  const toHsv = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), d = mx - Math.min(r, g, b); const u = !d ? 0 : mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: u * 60, s: mx ? d / mx : 0, v: mx }; };
+  const fromHsv = ({ h, s, v }) => '#' + [5, 3, 1].map(n => { const k = (n + h / 60) % 6; return Math.round((v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  let hsv = toHsv(st.brand), disc = null, discV = -1, waiting = 0;
+  function drawWheel() {
+    const c = document.getElementById('wheel'); if (!c) return; const x = c.getContext('2d'), N = c.width, R = N / 2 - 16;
+    if (discV !== hsv.v) { disc = x.createImageData(N, N); const D = disc.data; for (let y = 0, i = 0; y < N; y++) for (let q = 0; q < N; q++, i += 4) { const dx = q - N / 2, dy = y - N / 2, r = Math.hypot(dx, dy); if (r > R + 1) continue; const s = Math.min(1, r / R), h = (Math.atan2(-dy, dx) * 180 / Math.PI + 360) % 360, f = k0 => { const k = (k0 + h / 60) % 6; return hsv.v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))) * 255; }; D[i] = f(5); D[i + 1] = f(3); D[i + 2] = f(1); D[i + 3] = r > R ? 255 * (R + 1 - r) : 255; } discV = hsv.v; }
+    x.clearRect(0, 0, N, N); x.putImageData(disc, 0, 0);
+    const a = hsv.h * Math.PI / 180, px = N / 2 + Math.cos(a) * hsv.s * R, py = N / 2 - Math.sin(a) * hsv.s * R;
+    x.beginPath(); x.arc(px, py, 22, 0, 7); x.fillStyle = st.brand; x.fill(); x.lineWidth = 7; x.strokeStyle = '#fff'; x.stroke(); x.beginPath(); x.arc(px, py, 26, 0, 7); x.lineWidth = 2.5; x.strokeStyle = '#1D1D1B'; x.stroke();
+    c.setAttribute('aria-valuenow', Math.round(hsv.h)); c.setAttribute('aria-valuetext', E.colorName(st.brand) + ' ' + st.brand);
+    const l = document.getElementById('light'), hx = document.getElementById('hex'); l.value = Math.round(hsv.v * 100); l.style.background = `linear-gradient(90deg,${fromHsv({ ...hsv, v: 0.15 })},${fromHsv({ ...hsv, v: 1 })})`; if (document.activeElement !== hx) hx.value = st.brand;
+    app.querySelectorAll('[data-idea]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idea === st.brand));
+  }
+  function choose(c, keep) { st.brand = c; st.pick = 0; st.lightId = st.darkId = ''; if (!keep) hsv = toHsv(c); st.touched = true; drawWheel(); if (!waiting) waiting = requestAnimationFrame(() => { waiting = 0; if (st.step === 'color') colorParts(); }); }
+  const turn = p => { Object.assign(hsv, p); choose(fromHsv(hsv), true); };
+  function wireWheel() {
+    const c = document.getElementById('wheel'); hsv = toHsv(st.brand); discV = -1;
+    const at = e => { const b = c.getBoundingClientRect(), k = c.width / b.width, x = (e.clientX - b.left) * k - c.width / 2, y = (e.clientY - b.top) * k - c.height / 2; turn({ h: (Math.atan2(-y, x) * 180 / Math.PI + 360) % 360, s: Math.min(1, Math.hypot(x, y) / (c.width / 2 - 16)) }); };
+    c.onpointerdown = e => { c.setPointerCapture(e.pointerId); if (hsv.v < 0.2) hsv.v = 0.85; at(e); }; c.onpointermove = e => { if (c.hasPointerCapture(e.pointerId)) at(e); };
+    c.onkeydown = e => { const k = { ArrowLeft: { h: (hsv.h + 357) % 360 }, ArrowRight: { h: (hsv.h + 3) % 360 }, ArrowUp: { s: Math.min(1, hsv.s + 0.03) }, ArrowDown: { s: Math.max(0, hsv.s - 0.03) } }[e.key]; if (k) { e.preventDefault(); turn(k); } };
+    drawWheel(); colorParts();
+  }
+  function rules() {
+    const r = ['Use one main button on each screen.'];
+    if (E.kind(option().hex) === 'red') r.push(st.a.red === 'bold' ? 'Never fill a delete button with color. Keep it as an outline.' : 'Delete uses a different red from your main button. The two are still close, so never rely on color alone.');
+    else if (isRed()) r.push('Keep your red in the logo. Don’t use it on buttons.');
+    r.push('Always write what will be deleted, like “Delete project”, and show the bin icon.', 'Ask a second time before anything is deleted for good.');
+    if (E.kind(option().hex) === 'green') r.push('Your buttons are green, so success messages must always have a check icon.');
+    return r;
+  }
+
+  /* ----- drawing ----- */
+  const fonts = {};
+  function loadFont(n) { if (n === 'Inter' || fonts[n]) return; fonts[n] = 1; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + n.replace(/ /g, '+') + ':wght@400;500;600&display=swap'; document.head.append(l); }
+  function draw(focus) {
+    const keep = document.activeElement && document.activeElement.id, l = steps(), at = l.indexOf(st.step);
+    document.getElementById('steps').innerHTML = l.map((s, i) => `<li><button type="button" data-go="${s}" class="${i < at ? 'done' : i === at ? 'now' : ''}" ${st.seen.includes(s) || i <= at ? '' : 'disabled'} ${i === at ? 'aria-current="step"' : ''}><b>${i < at ? ic('check') : i + 1}</b><span>${NAMES[s]}</span></button></li>`).join('');
+    if (at > 1) loadFont(system().font);
+    app.innerHTML = screens[st.step]();
+    if (st.step === 'color') wireWheel();
+    if (focus) { scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true }); }
+    else if (keep) { const e = document.getElementById(keep); if (e) e.focus({ preventScroll: true }); }
+  }
+  async function go(n) {
+    note = ''; confirmDelete = '';
+    if (st.path === 'fresh') {
+      if (n === 'color' && !st.touched) st.brand = E.ideas(st.a)[0].hex;
+      if (st.mark && st.step !== 'logo') await paintMark();
+    }
+    st.step = n; if (!st.seen.includes(n)) st.seen.push(n); draw(true);
+  }
+  const paintMark = async () => { st.logo = await L.png(st.mark, st.brand, letter(), system().font, 512); };
+
+  /* ----- logo ----- */
+  function useImage(src, name, revoke) {
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth || 256, h = img.naturalHeight || 256, k = 512 / Math.max(w, h), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+      let found = []; try { found = E.logoColors(x.getImageData(0, 0, c.width, c.height).data); st.logo = c.toDataURL('image/png'); } catch (e) { return fail(); } finally { if (revoke) URL.revokeObjectURL(src); }
+      if (st.step === 'logo') { st.mark = null; st.path = 'logo'; st.found = found.length ? found : [{ hex: st.brand }]; if (found[0]) st.brand = found[0].hex; st.pick = 0; return go('color'); }
+      st = { ...FRESH(), path: 'logo', logo: st.logo, name, found: found.length ? found : [{ hex: '#3A3F47' }], brand: found[0] ? found[0].hex : '#3A3F47', touched: true, seen: ['start'] }; go('questions');
+    };
+    const fail = () => { note = 'We couldn’t read that file. Try an SVG, PNG or JPG.'; draw(); };
+    img.onerror = fail; img.src = src;
+  }
+  function useFile(f) {
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { note = 'That isn’t an image. Try an SVG, PNG or JPG.'; return draw(); }
+    const n = f.name.replace(/\.[^.]+$/, '').replace(/[-_ ]*(logo|icon|final|copy|\d+x\d+)[-_ ]*/gi, ' ').replace(/[-_]+/g, ' ').trim().slice(0, 40);
+    useImage(URL.createObjectURL(f), n && n[0].toUpperCase() + n.slice(1), true);
+  }
+
+  /* ----- downloads ----- */
+  async function save(kind) {
+    const s = system(), o = option(), slug = company().toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') || 'design-system', said = document.getElementById('said');
+    const css = K.css(s, company()), json = K.tokens(s, company()), guide = K.guide(s, { name: company(), brand: st.brand, option: o, rules: rules(), logo: st.logo, story: E.story(st.brand, st.a) });
+    const bytes = u => Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0));
+    const fig = [['figma/' + slug + '-figma.json', K.figma({ name: company(), base: s.light.pick.hex, word: E.word({ id: o.id, hex: s.light.pick.hex }), brand: st.brand, logo: st.logo })], ['figma/Read me first.txt', K.HOWTO], ...Object.entries(window.PLUGIN).map(([n, t]) => ['figma/figma-plugin/' + n, t])];
+    const art = st.logo ? [[slug + '-logo.png', bytes(st.logo)]] : []; if (st.mark && st.mark.mark !== 'letter') art.push([slug + '-logo.svg', L.svg(st.mark, st.brand, letter(), s.font)]);
+    const pack = l => K.zip(l), hosted = window.claude && window.claude.use;
+    let file = { zip: [slug + '-design-system.zip', () => pack([[slug + '.css', css], [slug + '-tokens.json', json], [slug + '-guide.html', guide], ...art, ...fig])], figma: [slug + '-figma-files.zip', () => pack(fig)], css: hosted ? [slug + '-css.zip', () => pack([[slug + '.css', css]])] : [slug + '.css', () => new Blob([css], { type: 'text/css' })], json: [slug + '-tokens.json', () => new Blob([json], { type: 'application/json' })], guide: [slug + '-guide.html', () => new Blob([guide], { type: 'text/html' })] }[kind];
+    const data = file[1]();
+    try {
+      if (hosted) { const d = await dl; if (!d) throw { code: 'unavailable' }; await d.save({ filename: file[0], data }); }
+      else { const u = URL.createObjectURL(data), l = document.createElement('a'); l.href = u; l.download = file[0]; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+      said.textContent = file[0] + ' is ready.';
+    } catch (e) { said.textContent = e.code === 'declined' ? 'Nothing was saved.' : 'Downloads don’t work in this view. Use Copy CSS.'; }
+  }
+  const dl = window.claude && window.claude.use ? window.claude.use('downloads') : null;
+
+  /* ----- events ----- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button,a'); if (!b) return;
+    const d = b.dataset;
+    if (d.go) return go(d.go);
+    if (d.idea) return choose(d.idea);
+    if (d.dl) return save(d.dl);
+    if (d.del) { confirmDelete = d.del; draw(); return document.getElementById('keep-' + d.del).focus(); }
+    const act = d.act;
+    if (act === 'noop') e.preventDefault();
+    if (act === 'fresh') { st = { ...FRESH(), path: 'fresh', seen: ['start'] }; go('questions'); }
+    if (act === 'more') { st.round++; draw(); }
+    if (act === 'sample') useImage('data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#D9372C"/><circle cx="19" cy="24" r="9" fill="#fff"/><path d="M29 15a9 9 0 0 1 0 18z" fill="#fff" opacity=".65"/></svg>'), 'Emberly');
+    if (act === 'undel') { const w = confirmDelete; confirmDelete = ''; draw(); document.getElementById('del-' + w).focus(); }
+    if (act === 'restart') { st = FRESH(); go('start'); }
+    if (act === 'copy') navigator.clipboard.writeText(K.css(system(), company())).then(() => document.getElementById('said').textContent = 'CSS copied.', () => document.getElementById('said').textContent = 'Copy was blocked by the browser.');
+    if (b.classList.contains('ds-tab')) b.parentNode.querySelectorAll('.ds-tab').forEach(t => t.setAttribute('aria-selected', t === b));
+  });
+  document.addEventListener('change', e => {
+    const t = e.target, n = t.name;
+    if (t.id === 'file' || t.id === 'file2') return useFile(t.files[0]);
+    if (n === 'mark') { st.mark = L.ideas(company(), st.a.industry, st.a.corners, st.round)[+t.value]; paintMark(); app.querySelector('.foot .btn:last-child').textContent = 'Next: backgrounds'; return; }
+    if (n in st.a) { st.a[n] = t.value; st.pick = 0; if (n === 'industry') st.a.red = redTip(); if (n === 'red') { colorParts(); document.getElementById(t.id).focus(); } if (n === 'product') st.lightId = st.darkId = ''; return; }
+    if (n === 'op') { st.pick = +t.value; st.lightId = st.darkId = ''; colorParts(); return document.getElementById(t.id).focus(); }
+    if (/^bg-/.test(n)) { st[n.slice(3) + 'Id'] = t.value; return draw(); }
+    const m = /^own(hex)?-(light|dark)$/.exec(t.id);
+    if (m) { const c = E.parseHex(t.value); if (c) st[m[2] === 'light' ? 'ownLight' : 'ownDark'] = c; draw(); }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'name') st.name = t.value;
+    if (t.id === 'light') turn({ v: t.value / 100 });
+    if (t.id === 'hex') { const c = E.parseHex(t.value); if (c) choose(c); document.getElementById('hexerr').textContent = c || t.value.length < 7 ? '' : 'Use a code like #1B63E8.'; }
+  });
+  for (const n of ['dragover', 'dragleave', 'drop']) document.addEventListener(n, e => { e.preventDefault(); const d = document.getElementById('drop'); if (d) d.classList.toggle('over', n === 'dragover'); if (n === 'drop' && st.step === 'start') useFile(e.dataTransfer.files[0]); });
+
+  /* ----- start ----- */
+  const kit = document.createElement('style'); kit.textContent = K.components; document.head.append(kit);
+  const start = d => { if (d && d.a && d.a.product && NAMES[d.step]) st = d; draw(); };
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => st);
+  if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
