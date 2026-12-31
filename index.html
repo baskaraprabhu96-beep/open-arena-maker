@@ -578,7 +578,9 @@ ${components}`;
   }
   const HOWTO = `How to get your whole Figma file
 
-1. Open Open Arena in Figma and duplicate the file. Always work in the copy.
+1. Open Open Arena in Figma and choose "Duplicate to your drafts" from the menu beside the file name.
+   https://www.figma.com/design/EnoeHtM6S50Ikq0gNW2gy4/Open-Arena-by-Baskara-Prabhu
+   Always work in the copy.
 2. In the Figma desktop app, open the menu, then Plugins, Development, Import plugin from manifest.
    Choose manifest.json in the figma-plugin folder. You only do this once.
 3. In your copy, open Plugins, Development, Open Arena Maker.
@@ -737,7 +739,7 @@ window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\
         ${confirmDelete === d ? `<div class="ds-message" role="alertdialog" aria-label="Confirm delete">${ic('alert-triangle')}<div><b>Delete this project?</b><br>You can’t undo this.</div></div><div class="btns">${dangerBtn(t, 'Delete project', 'data-act="undel"')}<button type="button" class="ds-button outline" data-act="undel" id="keep-${d}">Keep it</button></div>` : `<div class="btns">${dangerBtn(t, 'Delete project', `data-del="${d}" id="del-${d}"`)}</div>`}</div>`; };
       const all = [...s.light.tests, ...s.dark.tests], ok = all.filter(t => t.pass).length;
       return `<div class="row"><div><h1 tabindex="-1">${esc(company())} design system is ready</h1><p class="sub">${ok} of ${all.length} contrast tests pass${s.light.need === 7 ? ', at the stricter 7:1 level for older people' : ''}. These are live components, so try them.</p>
-      <div class="panel figma"><div><h2>${ic('brand-figma')} Your whole Figma file</h2><p>All 26 pages, every component and the 1,134 icons, changed to your color, name and logo. The color codes and contrast numbers in the text change too.</p><ol><li>Open Open Arena in Figma and duplicate it.</li><li>Download the Figma files here, and add the plugin once (the steps are inside).</li><li>Run the plugin in your copy and choose your color file.</li></ol><button type="button" class="btn" data-dl="figma">Download Figma files</button></div>${cover()}</div>
+      <div class="panel figma"><div><h2>${ic('brand-figma')} Your whole Figma file</h2><p>All 26 pages, every component and the 1,134 icons, changed to your color, name and logo. The color codes and contrast numbers in the text change too.</p><ol><li>Open <a href="https://www.figma.com/design/EnoeHtM6S50Ikq0gNW2gy4/Open-Arena-by-Baskara-Prabhu" target="_blank" rel="noopener" style="color:#154BB0;font-weight:500">Open Arena in Figma</a>, sign in, and choose “Duplicate to your drafts” from the menu beside the file name.</li><li>Download the Figma files here, and add the plugin once (the steps are inside).</li><li>Run the plugin in your copy and choose your color file.</li></ol><button type="button" class="btn" data-dl="figma">Download Figma files</button></div>${cover()}</div>
       <div class="boards">${board(s.light)}${board(s.dark)}</div>
       <div class="panel"><h2>Swatches on light, ${s.light.tokens.page}</h2>${swatches(s.light)}<h2 class="mt">Swatches on dark, ${s.dark.tokens.page}</h2>${swatches(s.dark)}</div>
       <div class="panel"><h2>Contrast tests</h2><table><thead><tr><th>Where</th><th>Light</th><th>Dark</th><th>Needs</th><th>Result</th></tr></thead><tbody>${s.light.tests.map((t, i) => { const d = s.dark.tests[i], y = t.pass && d.pass, c = q => `<span class="aa" style="color:${q.fg};background:${q.bg}">Aa</span>${E.ratio(q.ratio)}`; return `<tr><td>${t.label}</td><td>${c(t)}</td><td>${c(d)}</td><td>${t.need}</td><td class="${y ? 'good' : 'bad'}">${y ? 'Pass' : 'Fail'}</td></tr>`; }).join('')}</tbody></table><p class="hint">Tests follow WCAG 2.2. They cover color contrast only. Keyboard and screen reader checks still need a person.</p></div></div>
