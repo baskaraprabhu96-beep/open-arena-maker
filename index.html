@@ -567,7 +567,7 @@ ${components}`;
   const HOWTO = `How to open your Figma file
 
 1. Open Figma and go to the home page, where your files are.
-2. Click Import and choose the file that ends in .fig.
+2. At the top, open More, click Import and choose the file that ends in .fig.
    You can also drag the file onto the page.
 3. It opens like any other Figma file, and you can edit everything.
 
@@ -1029,7 +1029,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
         ${confirmDelete === d ? `<div class="ds-message" role="alertdialog" aria-label="Confirm delete">${ic('alert-triangle')}<div><b>Delete this project?</b><br>You can’t undo this.</div></div><div class="btns">${dangerBtn(t, 'Delete project', 'data-act="undel"')}<button type="button" class="ds-button outline" data-act="undel" id="keep-${d}">Keep it</button></div>` : `<div class="btns">${dangerBtn(t, 'Delete project', `data-del="${d}" id="del-${d}"`)}</div>`}</div>`; };
       const all = [...s.light.tests, ...s.dark.tests], ok = all.filter(t => t.pass).length;
       return `<h1 tabindex="-1">${esc(company())} design system is ready</h1><p class="sub">Everything is already in your color, with your name and logo. Download it and start using it.</p>
-      <div class="get"><section class="panel figma"><h2>${ic('brand-figma')}For designers</h2><p>The whole Figma file: 26 pages, every component and 1,134 icons.</p>${cover()}<button type="button" class="btn w" data-dl="figma">${ic('download')}Download Figma file</button><p class="hint" id="figsaid" role="status">Then click Import on the Figma home page and choose the file.</p></section>
+      <div class="get"><section class="panel figma"><h2>${ic('brand-figma')}For designers</h2><p>The whole Figma file: 26 pages, every component and 1,134 icons.</p>${cover()}<button type="button" class="btn w" data-dl="figma">${ic('download')}Download Figma file</button><p class="hint" id="figsaid" role="status">Then, on the Figma home page, open More, click Import and choose the file.</p></section>
       <section class="panel figma"><h2>${ic('code')}For developers</h2><p>Ready-made CSS, design tokens, and documentation with code to copy.</p><div class="files" aria-hidden="true">${[['code', 'CSS', 'Colors and components'], ['braces', 'Design tokens', 'Every value as data'], ['file-text', 'Documentation', 'Open it in any browser']].map(([i, t, d]) => `<div>${ic(i)}<span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button type="button" class="btn w" data-dl="dev">${ic('download')}Download developer files</button><p class="hint" id="devsaid" role="status">Open the documentation first. It shows how to add the CSS.</p></section></div>
       <p class="both"><button type="button" class="link" data-dl="zip">Download both together</button><span class="hint" id="said" role="status"></span></p>
       <h2 class="big">See what you made</h2><p class="sub">These are live components, so try them.</p>
@@ -1158,7 +1158,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.copy'),b=e.targ
     try {
       if (hosted) { const d = await dl; if (!d) throw { code: 'unavailable' }; await d.save({ filename: file[0], data }); }
       else { const u = URL.createObjectURL(data), l = document.createElement('a'); l.href = u; l.download = file[0]; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
-      tell(kind === 'dev' ? 'Downloaded. Open the documentation first. It shows how to add the CSS.' : big && !fig ? 'Downloaded, but the Figma file couldn’t be added. Try again.' : 'Downloaded. On the Figma home page, click Import and choose it.');
+      tell(kind === 'dev' ? 'Downloaded. Open the documentation first. It shows how to add the CSS.' : big && !fig ? 'Downloaded, but the Figma file couldn’t be added. Try again.' : 'Downloaded. On the Figma home page, open More, click Import and choose it.');
     } catch (e) { tell(e.code === 'declined' ? 'Nothing was saved.' : 'Downloads don’t work in this view. Open the website in your browser.'); }
   }
   const dl = window.claude && window.claude.use ? window.claude.use('downloads') : null;
