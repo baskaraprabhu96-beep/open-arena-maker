@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Arena Maker</title>
-<meta name="claude:search" content="A tool that makes a design system. Start from a logo, or answer questions about the business, pick a color on a wheel, read what the color says, and choose a suggested logo. Test every swatch for contrast on light and dark backgrounds, then download a Figma color file and plugin, CSS, design tokens and a guide. White and blue, with live component previews. Also called a color palette or theme generator.">
+<meta name="claude:search" content="A tool that makes a design system. Start from a logo, or answer questions about the business, pick a color on a wheel, read what the color says, and choose a suggested logo. Test every swatch for contrast on light and dark backgrounds, then download a finished Figma file, CSS, design tokens and a guide. White and blue, with live component previews. Also called a color palette or theme generator.">
 <meta name="description" content="Make an accessible design system from your logo, with tested colors for light and dark.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='15 5 90 86'%3E%3Cpath d='M60 6V74L31 90Q25 90 27 85L56 9Q58 6 60 6Z' fill='%235288EE'/%3E%3Cpath d='M60 6V74L89 90Q95 90 93 85L64 9Q62 6 60 6Z' fill='%23113F94'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -75,11 +75,12 @@ dl{margin:16px 0 20px;display:grid;gap:10px}dl div{display:grid;grid-template-co
 .site{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.site .nav{display:flex;gap:16px;align-items:center;padding:10px 14px}.site .mh{margin:0 auto 0 0}.hero.big{border-radius:0;margin:0;padding:34px 20px;display:grid;gap:16px;justify-items:start;font-size:22px;line-height:1.2}.mock .inv{background:var(--on-primary);color:var(--primary)}
 .dash{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}.side{display:grid;gap:4px;align-content:start}.side span:not(.mark){padding:7px 10px;border-radius:min(var(--radius),12px);color:var(--text-quiet)}.side .on{background:var(--primary-soft);color:var(--on-primary-soft)!important;font-weight:600}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nums div{background:var(--card);border:1px solid var(--line);border-radius:min(var(--radius),12px);padding:10px}.nums small{display:block;color:var(--text-quiet);font-size:13px}.nums b{font-size:20px}.bars{display:flex;gap:9px;align-items:end;height:84px;margin:12px 0}.bars i{flex:1;background:var(--primary);border-radius:4px 4px 0 0}
 .big{font-size:22px;margin-top:44px}.note.wide{max-width:760px}
-.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.lgo{position:relative}.lgo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.lgp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;min-height:190px;padding:20px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;overflow-wrap:anywhere}.lgp svg{width:72px;height:72px}.lgp b{font-size:21px;font-weight:600;line-height:1.2}.lgo :checked+.lgp{border-color:var(--b);box-shadow:0 0 0 1px var(--b)}.lgo :focus-visible+.lgp{outline:3px solid var(--b);outline-offset:3px}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.lgo{position:relative}.lgo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.lgp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;min-height:190px;padding:20px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;overflow-wrap:anywhere}.lgp svg{width:132px;height:132px}.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0002}.lgp b{font-size:21px;font-weight:600;line-height:1.2}.lgo :checked+.lgp{border-color:var(--b);box-shadow:0 0 0 1px var(--b)}.lgo :focus-visible+.lgp{outline:3px solid var(--b);outline-offset:3px}
 .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn .i{margin-right:8px}.btn:focus-within{outline:3px solid var(--b);outline-offset:2px}
 .figma{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:28px!important}.figma h2{display:flex;gap:8px;align-items:center;font-size:20px}.figma p,.figma li{font-size:15px;color:var(--q)}.figma p{margin-top:6px}.figma ol{padding-left:20px;margin:12px 0 16px}
-.cover{position:relative;aspect-ratio:16/9;background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:7% 6%;overflow:hidden;display:flex;flex-direction:column}.cover small{font-size:13px;color:var(--q)}.cover b{font-size:clamp(20px,2.5vw,32px);line-height:1.1;letter-spacing:-.03em;margin-top:auto;max-width:62%;overflow-wrap:anywhere}.cover span:not(.mark){font-size:15px;margin:4px 0 auto}.cover>i{position:absolute;right:7%;top:20%;width:30%}.lg-c{width:100%;aspect-ratio:1;object-fit:contain;font-size:40px;font-style:normal}.cover u{display:flex;text-decoration:none;border-radius:5px;overflow:hidden}.cover em{flex:1;height:14px;padding:0;border-radius:0}
+.cover{position:relative;aspect-ratio:16/9;background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:7% 6%;overflow:hidden;display:flex;flex-direction:column}.cover small{font-size:13px;line-height:1.35;color:var(--q);max-width:58%}.cover b{font-size:clamp(20px,2.5vw,32px);line-height:1.1;letter-spacing:-.03em;margin-top:auto;max-width:62%;overflow-wrap:anywhere}.cover span:not(.mark){font-size:15px;margin:4px 0 auto}.cover>i{position:absolute;right:7%;top:16%;width:27%;text-align:center;font-style:normal}.cover s{display:block;text-decoration:none;font-weight:700;font-size:14px;line-height:1.2;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere}.lg-c{width:100%;aspect-ratio:1;object-fit:contain;font-size:40px;font-style:normal}.cover u{display:flex;text-decoration:none;border-radius:5px;overflow:hidden}.cover em{flex:1;height:14px;padding:0;border-radius:0}
 .boards{margin-top:16px!important}
+footer{border-top:1px solid var(--line);background:#fff}footer p{max-width:1240px;margin:auto;padding:20px 24px;font-size:14px;color:var(--q)}footer a{color:var(--b7)}
 @media(min-width:1081px){.bgcol .sws{grid-template-columns:repeat(8,minmax(0,1fr))}.row .sws{grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}.row .sws li{padding:7px 1px}}
 @media(max-width:1080px){.row,.bg2,.pickrow{grid-template-columns:minmax(0,1fr)}.ops{grid-template-columns:minmax(0,1fr);max-width:520px;gap:28px}.row>aside{order:0}}
 @media(max-width:760px){.logos{grid-template-columns:1fr 1fr}.lgp{min-height:150px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.dash{grid-template-columns:minmax(0,1fr)}.two,.reds,.boards,.figma{grid-template-columns:minmax(0,1fr)}.drop{min-height:260px}#steps button:not(.now) span{display:none}main{padding:28px 16px 56px}header>div{padding:8px 16px}.panel{padding:16px}table{font-size:13px}.aa{display:none}th,td{padding:9px 5px}}
@@ -140,6 +141,7 @@ dl{margin:16px 0 20px;display:grid;gap:10px}dl div{display:grid;grid-template-co
 </svg>
 <header><div><div class="lo"><svg width="15" height="20" viewBox="26 5 68 86" aria-hidden="true"><path d="M60 6L60 74L31.5 89.5C28.5 91 25.6 88 26.8 85L56.5 9Q57.8 6 60 6Z" fill="#5288EE"/><path d="M60 6L60 74L88.5 89.5C91.5 91 94.4 88 93.2 85L63.5 9Q62.2 6 60 6Z" fill="#113F94"/></svg><span><em>Open</em> Arena <small>Maker</small></span></div><nav aria-label="Steps"><ol id="steps"></ol></nav></div></header>
 <main id="app"><h1>Open Arena Maker</h1></main>
+<footer><p>Open Arena and Open Arena Maker © 2026 Baskara Prabhu A. Built with Claude. Icons by <a href="https://tabler.io/icons">Tabler</a>.</p></footer>
 <script>
 /* Open Arena Maker: the color engine.
    Plain functions, no libraries. Works in the browser and in Node (for tests). */
@@ -517,7 +519,8 @@ dl{margin:16px 0 20px;display:grid;gap:10px}dl div{display:grid;grid-template-co
     const fam = s.font.replace(/ /g, '+');
     return `@import url("https://fonts.googleapis.com/css2?family=${fam}:wght@400;500;600&display=swap");
 
-/* ${safe} design system. Made with Open Arena Maker.
+/* ${safe} design system. Created with Open Arena Maker by Baskara Prabhu A.
+   Open Arena and Open Arena Maker © 2026 Baskara Prabhu A.
    Put class="ds" on your page. Dark theme follows the device.
    Add data-theme="light" or data-theme="dark" to <html> to fix one. */
 
@@ -550,14 +553,14 @@ ${components}`;
   function tokens(s, name) {
     const c = v => ({ $type: 'color', $value: v }), d = v => ({ $type: 'dimension', $value: v + 'px' });
     const th = t => Object.fromEntries(Object.entries(t.tokens).map(([k, v]) => [k, c(v)]));
-    return JSON.stringify({ $description: name + ' design system, made with Open Arena Maker', swatch: Object.fromEntries(s.light.swatches.map(w => [w.step.replace('.', '-'), c(w.hex)])), light: th(s.light), dark: th(s.dark), radius: { normal: d(s.radius), large: d(Math.round(s.radius * 1.5)) }, space: { normal: d(s.gap) }, font: { family: { $type: 'fontFamily', $value: s.font }, size: d(s.size) } }, null, 2);
+    return JSON.stringify({ $description: name + ' design system. Created with Open Arena Maker by Baskara Prabhu A. Open Arena and Open Arena Maker © 2026 Baskara Prabhu A.', swatch: Object.fromEntries(s.light.swatches.map(w => [w.step.replace('.', '-'), c(w.hex)])), light: th(s.light), dark: th(s.dark), radius: { normal: d(s.radius), large: d(Math.round(s.radius * 1.5)) }, space: { normal: d(s.gap) }, font: { family: { $type: 'fontFamily', $value: s.font }, size: d(s.size) } }, null, 2);
   }
 
   function guide(s, i) {
     const chip = h => `<i style="background:${h}"></i><code>${h}</code>`;
     const sw = t => `<div class="sw">${t.swatches.map(w => `<div style="background:${w.hex};color:${E.textOn(w.hex, 4.5)}"${w.step === t.pick.step ? ' class="on"' : ''}><b>${w.step}</b><span>${E.ratio(w.onPage)}</span><span>${w.step === t.pick.step ? 'Selected' : w.pass ? 'Pass' : 'Fail'}</span></div>`).join('')}</div>`;
     const part = (t, n) => `<h2>${n}</h2><p>Page color ${chip(t.tokens.page)}, cards ${chip(t.tokens.card)}. We tested all 15 swatches on this background. ${t.pick.step === 'extra' ? 'None passed, so we made a stronger one:' : `Swatch ${t.pick.step} is the closest to your color that passes:`} ${chip(t.pick.hex)}</p>${sw(t)}<table><tr><th>What was tested</th><th>Colors</th><th>Contrast</th><th>Needs</th><th>Result</th></tr>${t.tests.map(x => `<tr><td>${x.label}</td><td><span class="p" style="color:${x.fg};background:${x.bg}">Aa</span></td><td>${E.ratio(x.ratio)}:1</td><td>${x.need}:1</td><td>${x.pass ? 'Pass' : 'Fail'}</td></tr>`).join('')}</table>`;
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(i.name)} design guide</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#1d1d1b;max-width:860px;margin:40px auto;padding:0 20px}h1{font-size:36px;line-height:1.2}h2{margin-top:44px}i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #0003;vertical-align:-3px;margin:0 5px}.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px;margin:16px 0}.sw div{padding:10px 8px;border-radius:6px;font-size:12px;line-height:1.5}.sw span,.sw b{display:block}.sw .on{outline:3px solid #1d1d1b;outline-offset:2px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}.p{padding:3px 9px;border-radius:4px;border:1px solid #0002;font-weight:600}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}</style></head><body>${i.logo ? `<img src="${i.logo}" alt="" width="72" style="margin-bottom:12px">` : ''}<h1>${esc(i.name)} design guide</h1><p>Brand color ${chip(i.brand)}. Button color: ${esc(i.option.name)} ${chip(i.option.hex)}</p><h2>What your brand color says</h2><p>${i.story.says.join(', ')}. ${i.story.text} ${i.story.product}</p><h2>Why this button color</h2><p>${esc(i.option.why)}</p><h2>Delete and warnings</h2><ul>${i.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${part(s.light, 'Light theme')}${part(s.dark, 'Dark theme')}<h2>Shape and text</h2><p>Corners ${s.radius}px. Font ${s.font}, ${s.size}px. Buttons are at least 44px tall, so they are easy to tap.</p><h2>What the numbers cover</h2><p>These are color contrast tests from WCAG 2.2${s.light.need === 7 ? ', using the stricter 7:1 level because many of your users are older' : ', level AA'}. A full accessibility check also needs keyboard and screen reader testing with real pages.</p></body></html>`;
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(i.name)} design guide</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#1d1d1b;max-width:860px;margin:40px auto;padding:0 20px}h1{font-size:36px;line-height:1.2}h2{margin-top:44px}i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #0003;vertical-align:-3px;margin:0 5px}.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px;margin:16px 0}.sw div{padding:10px 8px;border-radius:6px;font-size:12px;line-height:1.5}.sw span,.sw b{display:block}.sw .on{outline:3px solid #1d1d1b;outline-offset:2px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}.p{padding:3px 9px;border-radius:4px;border:1px solid #0002;font-weight:600}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}</style></head><body>${i.logo ? `<img src="${i.logo}" alt="" width="72" style="margin-bottom:12px">` : ''}<h1>${esc(i.name)} design guide</h1><p>Brand color ${chip(i.brand)}. Button color: ${esc(i.option.name)} ${chip(i.option.hex)}</p><h2>What your brand color says</h2><p>${i.story.says.join(', ')}. ${i.story.text} ${i.story.product}</p><h2>Why this button color</h2><p>${esc(i.option.why)}</p><h2>Delete and warnings</h2><ul>${i.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${part(s.light, 'Light theme')}${part(s.dark, 'Dark theme')}<h2>Shape and text</h2><p>Corners ${s.radius}px. Font ${s.font}, ${s.size}px. Buttons are at least 44px tall, so they are easy to tap.</p><h2>What the numbers cover</h2><p>These are color contrast tests from WCAG 2.2${s.light.need === 7 ? ', using the stricter 7:1 level because many of your users are older' : ', level AA'}. A full accessibility check also needs keyboard and screen reader testing with real pages.</p><p style="margin-top:40px;border-top:1px solid #ddd;padding-top:16px;font-size:14px">Created with Open Arena Maker by Baskara Prabhu A. Open Arena and Open Arena Maker © 2026 Baskara Prabhu A.</p></body></html>`;
   }
 
   /* Smallest possible zip writer (files are stored, not compressed) */
@@ -571,84 +574,322 @@ ${components}`;
     const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, dir.length, true); e.setUint16(10, dir.length, true); e.setUint32(12, size, true); e.setUint32(16, at, true); parts.push(new Uint8Array(e.buffer));
     return new Blob(parts, { type: 'application/zip' });
   }
-  /* The file the Figma plugin reads */
+  /* What has to change in the Figma file */
   function figma(i) {
     const f = E.figma({ base: i.base });
-    return JSON.stringify({ kind: 'open-arena-maker', version: 1, company: i.name, word: i.word, brand: i.brand, base: f.base, swatches: f.swatches, map: f.map, logo: i.logo ? i.logo.split(',')[1] : '' });
+    return { company: i.name, word: i.word, base: f.base, swatches: f.swatches, map: f.map, logo: i.logo ? i.logo.split(',')[1] : '' };
   }
-  const HOWTO = `How to get your whole Figma file
+  const HOWTO = `How to open your Figma file
 
-1. Open Open Arena in Figma and choose "Duplicate to your drafts" from the menu beside the file name.
-   https://www.figma.com/design/EnoeHtM6S50Ikq0gNW2gy4/Open-Arena-by-Baskara-Prabhu
-   Always work in the copy.
-2. In the Figma desktop app, open the menu, then Plugins, Development, Import plugin from manifest.
-   Choose manifest.json in the figma-plugin folder. You only do this once.
-3. In your copy, open Plugins, Development, Open Arena Maker.
-4. Choose the file that ends in -figma.json and wait. It can take a few minutes.
+1. Open Figma and go to the home page, where your files are.
+2. Click Import and choose the file that ends in .fig.
+   You can also drag the file onto the page.
+3. It opens like any other Figma file, and you can edit everything.
 
-It changes the main color everywhere, the color codes in the text, the contrast numbers,
-the company name and the logo. Page backgrounds, corners and fonts stay as they are in Open Arena.
+Your color, company name and logo are already in it, on every page.
+Page backgrounds, corners and fonts stay as they are in Open Arena.
+
+Created with Open Arena Maker by Baskara Prabhu A.
+Open Arena and Open Arena Maker © 2026 Baskara Prabhu A.
 `;
   window.Kit = { figma, HOWTO, css, tokens, guide, zip, components, vars, shape, esc };
 })();
 </script>
 <script>
-/* Open Arena Maker: starting ideas for a logo.
-   Marks are free Tabler icons, a letter, or simple shapes drawn here. */
+/* Open Arena Maker: logo ideas. Small pictures in one, two or three colors, drawn by Baskara Prabhu A with Claude.
+   Every picture sits in a box from -60 to 60. Colors: a brand, b and c partners, k dark, w white, l pale. */
 (function () {
   'use strict';
-  const BY = { money: ['coin', 'wallet', 'chart-arcs'], health: ['heartbeat', 'leaf', 'activity'], shopping: ['shopping-bag', 'tag', 'basket'], learning: ['book', 'bulb', 'pencil'], food: ['bowl', 'chef-hat', 'soup'], travel: ['compass', 'plane', 'mountain'], fun: ['music', 'ticket', 'device-gamepad-2'], work: ['briefcase', 'layout-grid', 'rocket'], other: ['star', 'bolt', 'diamond'] };
-  const ANY = ['flame', 'feather', 'star', 'bolt', 'diamond', 'rocket'];
-  /* simple shapes in a 24 by 24 box. "a" is the main color, "b" is a softer one */
-  const SHAPES = {
-    steps: '<rect x="3" y="13" width="5" height="8" rx="2.5" fill="b"/><rect x="9.500" y="8" width="5" height="13" rx="2.5" fill="a"/><rect x="16" y="3" width="5" height="18" rx="2.5" fill="a"/>',
-    petals: '<path d="M12 12C12 6.500 8.500 3 3 3c0 5.500 3.500 9 9 9Z" fill="a"/><path d="M12 12c5.500 0 9-3.500 9-9-5.500 0-9 3.500-9 9Z" fill="b"/><path d="M12 12c0 5.500 3.500 9 9 9 0-5.500-3.500-9-9-9Z" fill="a"/><path d="M12 12c-5.500 0-9 3.500-9 9 5.500 0 9-3.500 9-9Z" fill="b"/>',
-    fold: '<path d="M4 4h9l7 8h-9Z" fill="a"/><path d="M4 20h9l7-8h-9Z" fill="b"/>',
-    door: '<path d="M3 21V12a9 9 0 0 1 9-9v18Z" fill="a"/><rect x="13.500" y="12" width="7.500" height="9" rx="1.500" fill="b"/>',
-    sprout: '<path d="M12 21V11" stroke="a" stroke-width="3" stroke-linecap="round"/><path d="M12 12C12 7 9 4 3.500 4 3.500 9 6.500 12 12 12Z" fill="a"/><path d="M12 10c0-4 2.800-6.500 8.500-6.500C20.500 8 17 10 12 10Z" fill="b"/>'
+  const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const P = (d, f) => `<path d="${d}" fill="${f}"/>`;
+  const S = (d, s, w) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const R = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+  const E2 = (x, y, rx, ry, f, t = 0) => `<ellipse rx="${rx}" ry="${ry}" fill="${f}" transform="translate(${x} ${y}) rotate(${t})"/>`;
+  const G = (t, s) => `<g transform="${t}">${s}</g>`;
+  const clip = (id, shape, s) => `<defs><clipPath id="${id}">${shape}</clipPath></defs><g clip-path="url(#${id})">${s}</g>`;
+  const wave = (y, f) => P(`M-70 ${y}C-52 ${y - 16} -36 ${y - 16} -18 ${y}S18 ${y + 16} 36 ${y}S60 ${y - 14} 74 ${y - 4}V70H-70Z`, f);
+
+  const DRAW = {
+    /* money */
+    seedcoin: p => C(0, 20, 38, p.b) + C(0, 20, 26, p.c) + S('M0 20V-26', p.k, 6) + P('M0 -20C-2 -46 -22 -56 -44 -54C-44 -34 -28 -18 0 -20Z', p.a) + P('M0 -28C2 -48 18 -58 40 -58C40 -40 26 -26 0 -28Z', p.a2),
+    coins: p => [[34, p.k], [14, p.a], [-6, p.b]].map(([y, f]) => P(`M-46 ${y - 8}V${y + 8}A46 16 0 0 0 46 ${y + 8}V${y - 8}Z`, f)).join('') + E2(0, -14, 46, 16, p.c) + E2(0, -14, 28, 8, p.b) + C(34, -46, 9, p.a),
+    shield: p => P('M0 -58L50 -40V-2C50 30 28 50 0 60C-28 50 -50 30 -50 -2V-40Z', p.a) + P('M0 -58L50 -40V-2C50 30 28 50 0 60Z', p.k) + R(-28, 6, 14, 24, 5, p.w) + R(-7, -10, 14, 40, 5, p.b) + R(14, -28, 14, 58, 5, p.c),
+    /* health */
+    heart: p => P('M0 54C-40 24 -58 2 -58 -20A30 30 0 0 1 0 -32Z', p.a) + P('M0 54C40 24 58 2 58 -20A30 30 0 0 0 0 -32Z', p.b) + S('M-40 2H-18L-8 -18L8 22L18 2H40', p.w, 7),
+    drop: p => P('M0 -60C26 -26 42 -6 42 18A42 42 0 0 1 -42 18C-42 -6 -26 -26 0 -60Z', p.a) + P('M-6 44C-6 10 10 -6 38 -8C42 24 24 44 -6 44Z', p.b) + S('M-10 48C0 28 10 14 24 4', p.k, 5) + C(-20, 10, 7, p.c),
+    pill: p => G('rotate(-38)', P('M0 -26H-32A26 26 0 0 0 -32 26H0Z', p.a) + P('M0 -26H32A26 26 0 0 1 32 26H0Z', p.b) + S('M-36 -13H-14', p.w, 6)) + C(38, 38, 11, p.c) + C(-40, -40, 7, p.k),
+    /* shopping */
+    bag: p => S('M-20 -20V-34A20 20 0 0 1 20 -34V-20', p.k, 9) + P('M-44 -24H44L52 46A12 12 0 0 1 40 58H-40A12 12 0 0 1 -52 46Z', p.a) + P('M-52 46L-50 26H50L52 46A12 12 0 0 1 40 58H-40A12 12 0 0 1 -52 46Z', p.b) + C(-18, -2, 6, p.w) + C(18, -2, 6, p.w) + S('M-14 10A16 14 0 0 0 14 10', p.w, 6),
+    gift: p => R(-46, -8, 92, 64, 9, p.a) + R(-54, -28, 108, 26, 8, p.k) + R(-9, -28, 18, 84, 0, p.b) + P('M0 -28C-30 -30 -42 -42 -34 -54C-24 -66 -4 -50 0 -28Z', p.b) + P('M0 -28C30 -30 42 -42 34 -54C24 -66 4 -50 0 -28Z', p.c),
+    tag: p => G('rotate(-14)', P('M-50 -36L6 -46A12 12 0 0 1 16 -43L54 -4A12 12 0 0 1 54 13L16 50A12 12 0 0 1 -1 50L-52 0A12 12 0 0 1 -55 -9L-57 -26A9 9 0 0 1 -50 -36Z', p.a) + C(-32, -16, 9, p.w) + P('M16 30C-4 16 -8 6 -4 -2A11 11 0 0 1 14 -2A11 11 0 0 1 34 0C38 10 32 18 16 30Z', p.b)) + C(44, -44, 8, p.c),
+    /* food */
+    bowl: p => S('M-16 -52C-26 -42 -6 -36 -16 -24M10 -58C0 -46 20 -40 10 -26', p.c, 7) + P('M-56 -10H56C56 26 34 50 0 50S-56 26 -56 -10Z', p.a) + R(-26, 44, 52, 12, 6, p.k) + P('M-52 8H52C49 16 46 23 41 29H-41C-46 23 -49 16 -52 8Z', p.b) + S('M20 -14L52 -52M32 -14L60 -44', p.k, 5),
+    fruit: p => G('translate(0 6) rotate(14)', P('M4 -46C38 -48 52 -18 46 12C40 42 8 56 -22 48C-46 42 -62 26 -56 14C-50 4 -38 2 -32 -14C-26 -32 -16 -45 4 -46Z', p.a) + P('M4 -46C-16 -45 -26 -32 -32 -14C-38 2 -50 4 -56 14C-62 26 -46 42 -22 48C-20 20 -8 -14 4 -46Z', p.a2)) + P('M14 -40C20 -62 40 -64 56 -56C48 -38 32 -30 14 -40Z', p.b) + S('M14 -38C12 -46 9 -50 4 -54', p.k, 6),
+    bento: p => R(-52, -52, 50, 66, 10, p.a) + R(6, -52, 46, 32, 10, p.b) + R(6, -12, 46, 64, 10, p.k) + R(-52, 22, 50, 30, 10, p.c) + S('M-38 -4V-18M-27 -4V-36M-16 -4V-25', p.w, 6) + C(29, 20, 12, p.b),
+    cup: p => C(0, -26, 28, p.b) + S('M36 0H42A15 15 0 0 1 42 30H34', p.k, 9) + P('M-46 -14H40V18A38 38 0 0 1 2 56H-8A38 38 0 0 1 -46 18Z', p.a) + P('M-46 8C-30 -2 -18 -2 -3 8S24 18 40 8V18A38 38 0 0 1 2 56H-8A38 38 0 0 1 -46 18Z', p.c),
+    /* travel */
+    beach: (p, i) => C(0, 0, 58, p.l) + C(20, -20, 15, p.b) + clip('w' + i, '<circle r="58"/>', wave(-2, p.a2) + wave(17, p.a) + wave(36, p.k)),
+    kite: p => G('translate(6 -6) rotate(24)', P('M0 -58L-38 -8H0Z', p.b) + P('M0 -58L38 -8H0Z', p.c) + P('M0 56L-38 -8H0Z', p.a) + P('M0 56L38 -8H0Z', p.k)) + S('M-17 45C-30 48 -24 58 -38 58', p.k, 4),
+    peaks: p => C(24, -30, 20, p.b) + P('M-60 48L-16 -34A6 6 0 0 1 -6 -34L38 48Z', p.a) + P('M-26 -15L-16 -34A6 6 0 0 1 -6 -34L4 -15L-6 -7L-12 -15L-18 -7Z', p.w) + P('M0 48L26 4A5 5 0 0 1 35 4L60 48Z', p.k) + R(-60, 44, 120, 11, 5, p.c),
+    balloon: p => P('M0 -60C32 -60 46 -38 46 -16C46 8 22 22 14 32H-14C-22 22 -46 8 -46 -16C-46 -38 -32 -60 0 -60Z', p.a) + P('M0 -60C18 -60 22 -36 22 -16C22 8 10 22 8 32H-8C-10 22 -22 8 -22 -16C-22 -36 -18 -60 0 -60Z', p.b) + S('M-10 33L-8 44M10 33L8 44', p.k, 4) + R(-13, 42, 26, 18, 6, p.k) + E2(-48, 34, 13, 6, p.c) + E2(48, 22, 11, 5, p.c),
+    /* learning */
+    owl: p => P('M-46 -54C-34 -46 -18 -48 0 -48S34 -46 46 -54V12A46 46 0 0 1 -46 12Z', p.a) + P('M-24 53C-20 34 -10 26 0 26S20 34 24 53A46 46 0 0 1 -24 53Z', p.c) + C(-20, -13, 21, p.w) + C(20, -13, 21, p.w) + C(-16, -13, 10, p.k) + C(16, -13, 10, p.k) + P('M-9 6H9L0 21Z', p.b),
+    lamp: p => P('M-28 4L-56 56H56L28 4Z', p.b) + P('M-50 6A50 50 0 0 1 50 6Z', p.a) + P('M0 -44A50 50 0 0 1 50 6H20C20 -14 12 -32 0 -44Z', p.a2) + R(-5, -62, 10, 24, 5, p.k) + C(0, 9, 9, p.c),
+    book: p => C(0, -24, 24, p.b) + S('M0 -62V-56M-34 -46L-30 -42M34 -46L30 -42', p.c, 7) + P('M0 0C-14 -12 -36 -14 -56 -8V42C-36 36 -14 38 0 50Z', p.a) + P('M0 0C14 -12 36 -14 56 -8V42C36 36 14 38 0 50Z', p.k),
+    quill: p => P('M40 -60C-10 -54 -42 -18 -34 34C18 34 52 -8 40 -60Z', p.a) + P('M40 -60C52 -8 18 34 -34 34C-22 4 6 -30 40 -60Z', p.b) + S('M24 -40C6 -14 -20 20 -42 56', p.k, 6) + C(30, 44, 9, p.c),
+    /* entertainment */
+    planet: p => G('rotate(-22)', `<path d="M-62 0A62 19 0 0 1 62 0" fill="none" stroke="${p.b}" stroke-width="8"/>` + C(0, 0, 36, p.a) + P('M-36 0A36 36 0 0 0 36 0Z', p.k) + `<path d="M-62 0A62 19 0 0 0 62 0" fill="none" stroke="${p.b}" stroke-width="8"/>`) + C(44, -44, 10, p.c),
+    cat: p => P('M26 -56A58 58 0 1 0 56 30A48 48 0 0 1 26 -56Z', p.b) + P('M-16 38C-22 12 -10 -4 -2 -8L-6 -32L10 -22H22L38 -32L34 -8C46 2 48 24 44 38Z', p.k) + C(9, -13, 3.5, p.b) + C(24, -13, 3.5, p.b) + C(46, -44, 7, p.a) + C(-2, 50, 0, p.a) + R(-34, 38, 88, 12, 6, p.a),
+    play: p => R(-56, -36, 88, 88, 22, p.b) + R(-34, -54, 90, 90, 22, p.a) + P('M-2 -30L32 -11A3 3 0 0 1 32 -6L-2 14A4 4 0 0 1 -8 10V-26A4 4 0 0 1 -2 -30Z', p.w) + C(-34, 30, 9, p.c),
+    ticket: p => G('rotate(-16)', P('M-58 -32H58V-10A11 11 0 0 0 58 12V34H-58V12A11 11 0 0 0 -58 -10Z', p.a) + P('M20 -32H58V-10A11 11 0 0 0 58 12V34H20Z', p.b) + P('M-22 -20L-15 -5L2 -3L-10 8L-7 24L-22 16L-37 24L-34 8L-46 -3L-29 -5Z', p.c)),
+    /* work */
+    stack: p => [[30, p.k], [5, p.a], [-20, p.b]].map(([y, f]) => P(`M0 ${y - 29}L54 ${y}L0 ${y + 29}L-54 ${y}Z`, f)).join('') + P('M0 -36L30 -20L0 -4L-30 -20Z', p.c),
+    loop: p => `<g fill="none" stroke-width="17" stroke-linecap="round"><path d="M0 0C12 -18 22 -26 34 -26A26 26 0 0 1 34 26C22 26 12 18 0 0" stroke="${p.a}"/><path d="M0 0C-12 -18 -22 -26 -34 -26A26 26 0 0 0 -34 26C-22 26 -12 18 0 0" stroke="${p.b}"/><path d="M-11 15C-5 8 5 -8 11 -15" stroke="${p.k}"/></g>` + C(34, 0, 7, p.c),
+    rocket: p => S('M-34 34L-46 46M-20 44L-28 58M-46 22L-58 28', p.c, 7) + G('rotate(45)', P('M-18 18L-36 34V6L-18 -10ZM18 18L36 34V6L18 -10Z', p.b) + P('M0 -64C20 -46 22 -20 18 26H-18C-22 -20 -20 -46 0 -64Z', p.a) + P('M0 -64C10 -55 15 -45 18 -32H-18C-15 -45 -10 -55 0 -64Z', p.k) + C(0, -12, 10, p.w)),
+    blocks: p => R(-54, 4, 50, 50, 12, p.a) + R(4, 4, 50, 50, 25, p.b) + P('M-54 -4V-28A26 26 0 0 1 -4 -28V-4Z', p.k) + G('translate(29 -29) rotate(45)', R(-19, -19, 38, 38, 8, p.c)),
+    /* anything */
+    home: p => P('M-58 50V0L-16 -36L26 0V50Z', p.b) + R(-28, 16, 24, 34, 12, p.c) + P('M32 -58L60 -16H48L68 18H52V50H14V18H-2L18 -16H6Z', p.a) + P('M32 -58L60 -16H48L68 18H52V50H33Z', p.k),
+    pool: p => C(0, 0, 57, p.k) + C(8, 8, 43, p.a) + C(15, 15, 30, p.a2) + C(20, 20, 17, p.c) + C(-26, -28, 8, p.b),
+    fern: p => [[34, 31], [10, 27], [-12, 22], [-32, 16]].map(([y, r]) => E2(-r * 0.86, y, r, r * 0.44, p.a, 32) + E2(r * 0.86, y, r, r * 0.44, p.b, -32)).join('') + S('M0 60V-42', p.k, 6) + E2(0, -52, 7, 12, p.c),
+    bloom: p => [0, 72, 144, 216, 288].map((t, i) => G(`rotate(${t})`, E2(0, -33, 21, 27, i % 2 ? p.b : p.a))).join('') + C(0, 0, 18, p.c) + C(0, 0, 7, p.k),
+    sun: p => [0, 45, 90, 135, 180, 225, 270, 315].map((t, i) => G(`rotate(${t})`, R(-7, -60, 14, 26, 7, i % 2 ? p.c : p.b))).join('') + C(0, 0, 29, p.a) + P('M-29 0A29 29 0 0 0 29 0Z', p.k),
+    /* first letter */
+    letterdot: p => C(-6, 4, 50, p.a) + C(42, -40, 16, p.b) + C(30, 46, 9, p.c),
+    letterfold: p => R(-54, -54, 108, 108, 28, p.a) + P('M54 10V26A28 28 0 0 1 26 54H-6Z', p.b) + P('M54 30V26A28 28 0 0 1 26 54H22Z', p.c)
   };
-  const paths = id => document.getElementById('i-' + id).innerHTML;
+  const LETTER = { letterdot: [-6, 4, 60], letterfold: [-3, -2, 66] };
+  const BY = { money: ['seedcoin', 'coins', 'shield'], health: ['heart', 'drop', 'pill'], shopping: ['bag', 'gift', 'tag'], food: ['bowl', 'fruit', 'cup', 'bento'], travel: ['peaks', 'balloon', 'beach', 'kite'], learning: ['owl', 'lamp', 'book', 'quill'], fun: ['planet', 'play', 'cat', 'ticket'], work: ['rocket', 'stack', 'blocks', 'loop'], other: ['bloom', 'sun', 'home', 'pool'] };
+  const FREE = ['bloom', 'loop', 'pool', 'stack', 'sun', 'fern', 'planet', 'blocks', 'kite', 'peaks'];
   const hash = s => [...s].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7);
 
-  function ideas(name, industry, corners, round) {
-    const own = BY[industry] || BY.other, n = hash(name) + round * 3, sh = Object.keys(SHAPES), any = ANY.filter(x => !own.includes(x));
-    const box = { sharp: 'square', soft: 'soft', round: 'circle' }[corners];
-    const i = k => (round ? own.concat(any) : own)[(k + round * 3) % (round ? own.length + any.length : own.length)];
-    return [
-      { mark: 'icon', id: i(0), box }, { mark: 'letter', box: round % 2 ? 'circle' : box }, { mark: 'shape', id: sh[n % 5], box: 'none' },
-      { mark: 'icon', id: i(1), box: 'none' }, { mark: 'shape', id: sh[(n + 1) % 5], box }, { mark: 'letter', box: round % 2 ? 'tint' : 'ring' },
-      { mark: 'icon', id: i(2), box: round % 2 ? 'none' : 'tint' }, { mark: 'shape', id: sh[(n + 2) % 5], box: 'none' }, { mark: 'letter', box: 'none' }];
+  /* Partner colors, found on the color wheel from the brand color */
+  const PLANS = { contrast: ['Opposites', 180, 60], neighbors: ['Neighbors', 48, -48], trio: ['Trio', 120, 240], sunny: ['Sunny', null, null] };
+  function colors(brand, plan, n, tile) {
+    const E = window.Engine, x = E.lch(brand), flat = x.c < 0.035; if (flat && tile === 'deep') tile = 'pale'; const h = flat ? 255 : x.h; let a = brand;
+    const warm = h < 115 || h > 330, [, p, q] = PLANS[plan];
+    let hb = p === null ? (warm ? 195 : 82) : (h + p + 360) % 360, hc = p === null ? (warm ? 300 : 28) : (h + q + 360) % 360;
+    const tone = (hue, L, c) => { const yellow = hue > 65 && hue < 115, cyan = hue > 165 && hue < 235; return E.fromLch(yellow ? Math.max(L, 0.84) : cyan ? L - 0.06 : L, cyan ? 0.1 : c, hue); };
+    let b = tone(hb, x.l > 0.7 ? 0.62 : 0.8, 0.15), c = tone(hc, 0.72, 0.16);
+    const deep = tile === 'deep'; let k = E.fromLch(0.27, Math.min(0.08, x.c * 0.6), h), a2 = E.mix(a, '#FFFFFF', 0.32);
+    if (n < 3) c = E.mix(b, '#FFFFFF', 0.55);
+    if (n < 2) { b = E.mix(a, '#FFFFFF', 0.45); c = E.mix(a, '#FFFFFF', 0.76); }
+    const back = tile === 'pale' ? E.mix(n > 1 ? b : a, '#FFFFFF', 0.82) : deep ? k : null;
+    if (deep) { if (E.contrast(a, k) < 3) { let t = 0; while (E.contrast(E.mix(brand, '#FFFFFF', t), k) < 3 && t < 0.8) t += 0.04; a = E.mix(brand, '#FFFFFF', t); a2 = E.mix(a, '#FFFFFF', 0.35); if (n < 2) b = E.mix(a, '#FFFFFF', 0.5); } k = E.mix(a, '#FFFFFF', 0.86); }
+    else if (E.distance(a, k) < 0.16) k = E.mix(a, '#FFFFFF', 0.3);
+    return { a, a2, b, c, k, w: deep ? E.fromLch(0.27, Math.min(0.08, x.c * 0.6), h) : '#FFFFFF', l: E.mix(b, '#FFFFFF', 0.72), back, show: [brand, n > 1 && b, n > 2 && c].filter(Boolean) };
   }
-  const key = m => [m.mark, m.id || '', m.box].join('-');
-  /* The picture as SVG, 48 by 48. The letter is left out when "bare" is set, and drawn on canvas instead */
-  function svg(m, c, letter, font, bare, size) {
-    const E = window.Engine, on = E.textOn(c, 3), solid = ['square', 'soft', 'circle'].includes(m.box), tint = E.mix(c, '#FFFFFF', 0.86);
-    const fg = solid ? on : c, second = solid ? E.mix(c, on, 0.6) : E.mix(c, '#FFFFFF', 0.45);
-    const back = m.box === 'square' ? `<rect width="48" height="48" rx="3" fill="${c}"/>` : m.box === 'soft' ? `<rect width="48" height="48" rx="13" fill="${c}"/>` : m.box === 'circle' ? `<circle cx="24" cy="24" r="24" fill="${c}"/>` : m.box === 'tint' ? `<rect width="48" height="48" rx="13" fill="${tint}"/>` : m.box === 'ring' ? `<circle cx="24" cy="24" r="21.500" fill="none" stroke="${c}" stroke-width="5"/>` : '';
-    const none = m.box === 'none', k = none ? 1.9 : 1.2, o = 24 - 12 * k; let art = '';
-    if (m.mark === 'icon') art = `<g transform="translate(${o} ${o}) scale(${k})" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths(m.id)}</g>`;
-    if (m.mark === 'shape') art = `<g transform="translate(${o} ${o}) scale(${k})" fill="none">${SHAPES[m.id].replace(/"a"/g, `"${fg}"`).replace(/"b"/g, `"${second}"`)}</g>`;
-    if (m.mark === 'letter' && !bare) art = `<text x="24" y="24" dy=".355em" text-anchor="middle" font-family="'${font}',Inter,sans-serif" font-weight="600" font-size="${size48(m)}" fill="${fg}">${window.Kit.esc(letter)}</text>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"${size ? ` width="${size}" height="${size}"` : ''}>${back}${art}</svg>`;
+
+  function ideas(name, industry, corners, round, want) {
+    const own = BY[industry] || BY.other, extra = FREE.filter(x => !own.includes(x)), s = hash(name) + round * 4, all = own.concat(extra);
+    const pic = i => round ? all[(i + round * 6) % all.length] : i < own.length ? own[i] : extra[(s + i) % extra.length];
+    const plans = ['contrast', 'sunny', 'trio', 'neighbors'], tiles = [null, 'pale', 'deep', null, 'pale', null, 'deep', null, 'pale'], out = [], seen = new Set();
+    for (let i = 0, at = 0; out.length < 9; i++) {
+      const slot = out.length, id = slot === 4 ? 'letterdot' : slot === 8 ? 'letterfold' : pic(at++);
+      if (seen.has(id) && i < 40) continue; seen.add(id);
+      out.push({ id, plan: plans[(slot + round) % 4], n: want || [3, 2, 3, 2, 3, 3, 2, 1, 2][slot], tile: LETTER[id] ? null : tiles[(slot + round) % 9], corners });
+    }
+    return out;
   }
-  const size48 = m => m.box === 'none' ? 50 : m.box === 'ring' ? 23 : 28;
-  function png(m, c, letter, font, size) {
+  const key = m => [m.id, m.plan, m.n, m.tile || '', m.corners].join('-');
+  let count = 0;
+  /* The letter is left out when "bare" is set, and drawn on canvas instead */
+  function svg(m, brand, letter, font, bare, size) {
+    const p = colors(brand, m.plan, m.n, m.tile), r = { sharp: 6, soft: 34, round: 72 }[m.corners], L = LETTER[m.id];
+    const art = DRAW[m.id](p, ++count) + (L && !bare ? `<text x="${L[0]}" y="${L[1]}" dy=".355em" text-anchor="middle" font-family="'${font}',Inter,sans-serif" font-weight="600" font-size="${L[2]}" fill="${window.Engine.textOn(p.a, 3)}">${window.Kit.esc(letter)}</text>` : '');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-72 -72 144 144"${size ? ` width="${size}" height="${size}"` : ''}>${p.back ? R(-72, -72, 144, 144, r, p.back) + G('scale(.76)', art) : G('scale(1.06)', art)}</svg>`;
+  }
+  function png(m, brand, letter, font, size) {
     return new Promise((ok, no) => {
       const img = new Image(); img.onerror = no;
       img.onload = async () => {
-        const cv = document.createElement('canvas'); cv.width = cv.height = size; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, size, size);
-        if (m.mark === 'letter') { const f = `600 ${size48(m) * size / 48}px "${font}", Inter, sans-serif`; try { await document.fonts.load(f, letter); } catch (e) { /* the fallback font is fine */ } x.font = f; x.textAlign = 'center'; x.fillStyle = ['none', 'ring'].includes(m.box) ? c : window.Engine.textOn(c, 3); const q = x.measureText(letter); x.fillText(letter, size / 2, size / 2 + (q.actualBoundingBoxAscent - q.actualBoundingBoxDescent) / 2); }
+        const cv = document.createElement('canvas'); cv.width = cv.height = size; const x = cv.getContext('2d'), L = LETTER[m.id], u = size / 144; x.drawImage(img, 0, 0, size, size);
+        if (L) { const f = `600 ${L[2] * 1.06 * u}px "${font}", Inter, sans-serif`; try { await document.fonts.load(f, letter); } catch (e) { /* the fallback font is fine */ } x.font = f; x.textAlign = 'center'; x.fillStyle = window.Engine.textOn(colors(brand, m.plan, m.n, m.tile).a, 3); const q = x.measureText(letter); x.fillText(letter, (72 + L[0] * 1.06) * u, (72 + L[1] * 1.06) * u + (q.actualBoundingBoxAscent - q.actualBoundingBoxDescent) / 2); }
         ok(cv.toDataURL('image/png'));
       };
-      img.src = 'data:image/svg+xml,' + encodeURIComponent(svg(m, c, letter, font, true, size));
+      img.src = 'data:image/svg+xml,' + encodeURIComponent(svg(m, brand, letter, font, true, size));
     });
   }
-  window.Logos = { ideas, svg, png, key };
+  window.Logos = { ideas, svg, png, key, colors, DRAW, isLetter: m => !!LETTER[m.id], plan: m => PLANS[m.plan][0] };
 })();
 </script>
 <script>
-/* Made by build.py from the figma-plugin folder */
-window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\": \"open-arena-maker\",\n  \"api\": \"1.0.0\",\n  \"main\": \"code.js\",\n  \"ui\": \"ui.html\",\n  \"editorType\": [\"figma\"],\n  \"documentAccess\": \"dynamic-page\",\n  \"networkAccess\": { \"allowedDomains\": [\"none\"] }\n}\n", "code.js": "/* Open Arena Maker for Figma.\n   Takes the color file from the web app and turns a copy of Open Arena into your design system. */\nfigma.showUI(__html__, { width: 400, height: 330 });\nconst mixed = figma.mixed;\nconst say = s => figma.ui.postMessage({ s });\nconst rest = () => new Promise(r => setTimeout(r, 5));\nconst hx = c => '#' + ['r', 'g', 'b'].map(k => Math.round(c[k] * 255).toString(16).padStart(2, '0')).join('').toUpperCase();\nconst rgb = h => ({ r: parseInt(h.slice(1, 3), 16) / 255, g: parseInt(h.slice(3, 5), 16) / 255, b: parseInt(h.slice(5, 7), 16) / 255 });\nconst lum = c => { const v = ['r', 'g', 'b'].map(k => c[k] <= 0.03928 ? c[k] / 12.92 : ((c[k] + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };\nconst contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };\nconst own = n => !n.id.startsWith('I'); /* not inside a component copy */\n\nfigma.ui.onmessage = async m => {\n  if (m.t !== 'run') return;\n  try { say(await run(m.d)); } catch (e) { say('It stopped: ' + (e && e.message ? e.message : e) + '\\n\\nOpen version history and go back to “Before Open Arena Maker”.'); }\n};\n\nasync function run(d) {\n  const page = n => figma.root.children.find(p => p.name === n);\n  const doc = page('Design Documentation'), cover = page('Cover'), icons = page('Icons'), inv = page('Components Inventory'), logos = page('Free logo pack');\n  if (!doc || !inv || !icons) return 'This isn’t an Open Arena file. Open your copy of Open Arena first, then run this again.';\n  if (figma.root.getPluginData('maker')) return 'This copy already has its new colors. To try other colors, make a fresh copy of Open Arena.';\n  for (const p of [doc, cover, icons, inv, logos]) if (p) { say('Opening ' + p.name + '…'); await p.loadAsync(); }\n  await figma.saveVersionHistoryAsync('Before Open Arena Maker');\n  const M = d.map, count = { colors: 0, texts: 0, tests: 0 };\n\n  /* With a red brand, \"Info\" messages stay blue. Red ones would look like errors. */\n  const keepInfo = !!M['#CC3333'];\n  const isInfo = n => { if (!keepInfo) return false; for (let q = n; q && q.type !== 'PAGE'; q = q.parent) { if (q.type === 'COMPONENT' && /=\\s*Info\\b/i.test(q.name)) return true; if (q.type === 'INSTANCE' && Object.values(q.componentProperties || {}).some(v => v.type === 'VARIANT' && v.value === 'Info')) return true; } return false; };\n\n  /* 1. color variables */\n  for (const v of await figma.variables.getLocalVariablesAsync('COLOR')) for (const [mode, x] of Object.entries(v.valuesByMode)) {\n    if (!x || x.r === undefined || (keepInfo && /(^|\\/)info(\\/|$)/.test(v.name))) continue; const to = M[hx(x)];\n    if (to) { v.setValueForMode(mode, { ...rgb(to), a: x.a === undefined ? 1 : x.a }); count.colors++; }\n  }\n\n  /* 2. every fill and line that isn't a variable */\n  const swap = ps => { let c = false; const out = ps.map(q => { if (q.type === 'SOLID' && !(q.boundVariables && q.boundVariables.color) && M[hx(q.color)]) { c = true; return { ...q, color: rgb(M[hx(q.color)]) }; } return q; }); return c && out; };\n  const paint = n => { for (const k of ['fills', 'strokes']) { const ps = n[k];\n    if (ps === mixed) { if (n.type === 'TEXT') for (const g of n.getStyledTextSegments(['fills'])) { const f = swap(g.fills); if (f && !isInfo(n)) { n.setRangeFills(g.start, g.end, f); count.colors++; } } }\n    else if (ps && ps.length) { const f = swap(ps); if (f && !isInfo(n)) { n[k] = f; count.colors++; } } } };\n  const heading = logos && logos.children.filter(n => !/^Logo \\//.test(n.name)) || [];\n  const jobs = [[inv, inv.findAll()], [doc, doc.findAll()], [icons, icons.findAll(n => n.type !== 'VECTOR')]];\n  if (cover) jobs.push([cover, cover.findAll()]);\n  if (logos) jobs.push([logos, heading.reduce((a, n) => a.concat(n, n.findAll ? n.findAll() : []), [])]);\n  for (const [p, all] of jobs) for (const first of [true, false]) { /* components first, then their copies */\n    let i = 0; for (const n of all) { if (own(n) !== first) continue; paint(n); if (++i % 1500 === 0) { say('Coloring ' + p.name + '… ' + Math.round(i / all.length * 100) + '%'); await rest(); } }\n  }\n\n  /* 3. the words: color codes, color names and your company name */\n  say('Updating the words…'); await rest();\n  const loaded = new Set();\n  const load = async t => { for (const g of t.getStyledTextSegments(['fontName'])) { const k = JSON.stringify(g.fontName); if (!loaded.has(k)) { await figma.loadFontAsync(g.fontName); loaded.add(k); } } };\n  const rep = async (t, from, to) => { await load(t); let i = t.characters.indexOf(from); while (i >= 0) { t.insertCharacters(i + from.length, to, 'BEFORE'); t.deleteCharacters(i, i + from.length); i = t.characters.indexOf(from, i + to.length); } };\n  const W = d.word, w = W.toLowerCase(), an = /^[aeiou]/.test(w), missed = [];\n  for (const t of doc.findAllWithCriteria({ types: ['TEXT'] })) {\n    const c0 = t.characters;\n    if (!own(t) || !/#[0-9a-f]{6}|\\bblue\\b|Open Arena/i.test(c0) || /^Dark Blue/.test(c0)) continue;\n    const w0 = t.width, x0 = t.x, after = t.parent.children.filter(q => q !== t && /Palette Icon/.test(q.name) && q.x > t.x);\n    try {\n      for (const h of new Set(c0.match(/#[0-9a-fA-F]{6}/g) || [])) if (M[h.toUpperCase()]) await rep(t, h, M[h.toUpperCase()]);\n      if (/\\bblue\\b/i.test(c0)) { if (an && / a blue/.test(t.characters)) await rep(t, ' a blue', ' an ' + w); if (an && /^A blue/.test(t.characters)) await rep(t, 'A blue', 'An ' + w); if (W !== 'Blue') { await rep(t, 'Blue', W); await rep(t, 'blue', w); } }\n      if (/Open Arena/.test(c0)) await rep(t, 'Open Arena', d.company);\n      if (w === 'red' && /Use red only when/.test(c0)) { await load(t); t.characters = 'Use the danger red and a bin icon when something will be lost for good. Use your main red for everything else.'; }\n    } catch (e) { missed.push(c0.slice(0, 30)); continue; }\n    if (t.characters === c0) continue;\n    count.texts++; if (t.name === c0) t.name = t.characters;\n    const grew = t.width - w0; for (const q of after) q.x += grew;\n    if (/^title\\.bg/.test(t.parent.name) && t.parent.layoutMode === 'NONE') t.parent.resize(t.x + t.width + 13, t.parent.height);\n    else if (/^Label - #/.test(t.parent.name) && /^#/.test(t.characters)) t.x = x0 + w0 - t.width;\n  }\n  for (const n of doc.findAll(x => x.type !== 'TEXT' && own(x) && /#[0-9a-f]{6}/i.test(x.name))) { const h = n.name.match(/#[0-9a-f]{6}/i)[0], to = M[h.toUpperCase()]; if (to) n.name = n.name.replace(h, to.toLowerCase()); }\n  /* labels printed on swatches: white or black, whichever is easier to read */\n  for (const t of doc.findAllWithCriteria({ types: ['TEXT'] })) {\n    if (!own(t) || !/^#[0-9a-f]{6}$/i.test(t.characters) || t.fills === mixed || !t.fills.length) continue;\n    const h = t.characters.toUpperCase(), on = [t.parent, ...t.parent.children].some(q => q !== t && q.type !== 'TEXT' && q.fills && q.fills !== mixed && q.fills.length && q.fills[0].type === 'SOLID' && hx(q.fills[0].color) === h && q.width >= t.width && q.height >= t.height);\n    if (on && Object.values(M).includes(h)) { const to = contrast(rgb(h), rgb('#FFFFFF')) >= 4.5 ? '#FFFFFF' : '#000000'; if (hx(t.fills[0].color) !== to) t.fills = [{ type: 'SOLID', color: rgb(to) }]; }\n  }\n  for (const f of doc.findAll(x => x.type === 'FRAME' && own(x) && /^Label - #/.test(x.name))) {\n    const c = rgb(f.name.match(/#[0-9a-f]{6}/i)[0]), white = contrast(c, { r: 1, g: 1, b: 1 }) >= 4.5, to = white ? { r: 1, g: 1, b: 1 } : { r: 0, g: 0, b: 0 };\n    for (const t of f.children) if (t.type === 'TEXT' && t.fills !== mixed && t.fills.length && hx(t.fills[0].color) !== hx(to)) t.fills = [{ type: 'SOLID', color: to }];\n  }\n\n  for (const f of doc.findAll(x => x.type === 'FRAME' && own(x) && /^title\\.bg/.test(x.name) && x.fills !== mixed && x.fills.length && x.fills[0].type === 'SOLID')) {\n    const h = hx(f.fills[0].color); if (!Object.values(M).includes(h)) continue;\n    const to = contrast(rgb(h), rgb('#FFFFFF')) >= 4.5 ? '#FFFFFF' : '#000000';\n    for (const n of f.findAll(x => own(x) && ['TEXT', 'ELLIPSE', 'VECTOR'].includes(x.type))) if (n.fills !== mixed && n.fills.length && ['#000000', '#FFFFFF', '#1D1D1B'].includes(hx(n.fills[0].color || rgb('#808080')))) n.fills = [{ type: 'SOLID', color: rgb(to) }];\n  }\n\n  /* 4. test every contrast row again with the new colors */\n  say('Testing contrast…'); await rest();\n  const low = [];\n  for (const row of doc.findAll(n => n.name === 'RCONT')) {\n    const tx = row.findAll(n => n.type === 'TEXT'), h = tx.map(t => (t.characters.match(/#[0-9a-f]{6}/i) || [])[0]).filter(Boolean), r = tx.find(t => /^\\d+(\\.\\d+)?:1$/.test(t.characters.trim()));\n    if (h.length < 2 || !r) continue;\n    const v = contrast(rgb(h[0]), rgb(h[1])), s = (Math.floor(v * 100) / 100).toFixed(2) + ':1'; count.tests++;\n    if (Math.abs(v - parseFloat(r.characters)) > 0.011) { await load(r); r.characters = s; }\n    if (v < 3) low.push(h.join(' on '));\n  }\n  /* the button page and the icon page show these pairs with see-through tints */\n  const mixc = (a, b, k) => ({ r: a.r * k + b.r * (1 - k), g: a.g * k + b.g * (1 - k), b: a.b * k + b.b * (1 - k) });\n  const S = d.swatches.map(rgb), WH = rgb('#FFFFFF'), DK = rgb('#1D1D1B'), dl = rgb(M['#CC3333'] || '#CC3333'), dd = rgb(M['#E65656'] || '#E65656');\n  const pairs = { '2651:23764': [S[7], WH], '2651:23767': [S[5], DK], '2651:23777': [dl, WH], '2651:23780': [dd, DK], '2651:23803': [S[9], mixc(S[7], WH, 0.12)], '2651:23806': [S[2], mixc(S[5], DK, 0.12)], '2651:23816': [S[7], WH], '2651:23819': [S[4], DK], '2651:23842': [S[7], WH], '2651:23845': [S[2], DK], '2651:23867': [S[7], mixc(S[7], WH, 0.12)], '2651:23870': [S[5], mixc(S[5], DK, 0.12)], '2676:61824': [S[7], WH] };\n  for (const [id, [a, b]] of Object.entries(pairs)) { const t = await figma.getNodeByIdAsync(id); if (!t || t.type !== 'TEXT' || !/^\\d+\\.\\d+:1/.test(t.characters)) continue; await load(t); t.characters = (Math.floor(contrast(a, b) * 100) / 100).toFixed(2) + ':1' + (/contrast/.test(t.characters) ? ' contrast' : ''); count.tests++; }\n\n  /* 5. your name and logo */\n  say('Adding your name and logo…'); await rest();\n  const ink = [{ type: 'SOLID', color: rgb('#1D1D1B') }];\n  let image = null; if (d.logo) try { image = figma.createImage(figma.base64Decode(d.logo)).hash; } catch (e) { image = null; }\n  const picture = (parent, x, y, size) => { const r = figma.createRectangle(); r.name = d.company + ' logo'; r.fills = [{ type: 'IMAGE', scaleMode: 'FIT', imageHash: image }]; parent.appendChild(r); r.resize(size, size); r.x = x; r.y = y; };\n  const nav = doc.findOne(n => n.type === 'COMPONENT' && n.name === 'Nav Bar');\n  if (nav) {\n    const t = nav.children.find(n => n.type === 'TEXT'), mark = nav.children.find(n => n.name === 'Logo');\n    if (t) { try { await load(t); t.characters = d.company; t.fills = ink; t.name = d.company; t.textAutoResize = 'WIDTH_AND_HEIGHT'; while (t.width > 157 && t.fontSize > 11) t.fontSize = t.fontSize - 1; } catch (e) { missed.push('menu name'); } }\n    if (image && mark) { mark.visible = false; picture(nav, 18, 17, 24); }\n  }\n  const front = cover && cover.children.find(n => n.name === 'Cover');\n  if (front) {\n    const by = front.children.find(n => n.type === 'TEXT' && /^by /.test(n.characters)), title = front.children.find(n => n.type === 'TEXT' && n.characters === 'Open Arena'), art = front.children.find(n => n.name === 'Drawing');\n    if (by) { await load(by); by.characters = 'Made with Open Arena ' + by.characters; }\n    if (title) { await load(title); title.characters = d.company; title.fills = ink; title.name = d.company; const bottom = title.y + title.height; while (title.width > 900 && title.fontSize > 48) title.fontSize = title.fontSize - 6; title.y = bottom - title.height; }\n    if (image && art) { const g = art.children.find(n => n.type === 'GROUP'); if (g) { const s = 420; g.visible = false; picture(art, 198, 130, s); } }\n  }\n  figma.root.setPluginData('maker', d.company);\n  await figma.saveVersionHistoryAsync(d.company + ' design system');\n  return d.company + ' design system is ready.\\n\\n' + count.colors.toLocaleString() + ' colors changed\\n' + count.texts + ' texts updated\\n' + count.tests + ' contrast numbers tested again' + (low.length ? '\\nLow contrast to look at: ' + [...new Set(low)].join(', ') : '') + (missed.length ? '\\nNot changed because a font is missing: ' + missed.length : '');\n}\n", "ui.html": "<style>\n*{box-sizing:border-box}body{font:14px/1.5 Inter,system-ui,sans-serif;margin:20px;color:#1d1d1b}h1{font-size:18px;margin:0 0 6px;font-weight:600}p{margin:0 0 14px;color:#4c4c47}\nlabel.b,button{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid #1b63e8;background:#1b63e8;color:#fff;font:500 14px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}\nlabel.b:focus-within,button:focus-visible{outline:3px solid #1b63e8;outline-offset:2px}input[type=file]{position:absolute;opacity:0;width:1px}button.o{background:#fff;color:#1b63e8;margin-top:8px}\ntextarea{width:100%;height:44px;margin:12px 0 0;border:1px solid #6d6d6d;border-radius:8px;padding:8px;font:12px Inter,sans-serif}#s{white-space:pre-wrap;margin-top:14px;color:#1d1d1b}\n</style>\n<div id=\"f\"><h1>Make this file yours</h1><p>Use this in a copy of Open Arena. Choose the Figma color file you downloaded from Open Arena Maker.</p>\n<label class=\"b\">Choose the color file<input type=\"file\" id=\"file\" accept=\".json,application/json\"></label>\n<textarea id=\"t\" aria-label=\"Or paste the text of the color file\" placeholder=\"Or paste the text of the file here\"></textarea><button class=\"o\" id=\"go\">Use pasted text</button></div>\n<div id=\"s\" role=\"status\"></div>\n<script>\nconst f=document.getElementById('f'),s=document.getElementById('s'),t=document.getElementById('t');\nconst send=x=>{let d;try{d=JSON.parse(x);if(d.kind!=='open-arena-maker'||!d.map)throw 0}catch(e){s.textContent='That isn’t a color file from Open Arena Maker.';return}\n f.style.display='none';s.textContent='Starting. Keep this window open.';parent.postMessage({pluginMessage:{t:'run',d}},'*')};\ndocument.getElementById('file').onchange=e=>e.target.files[0]&&e.target.files[0].text().then(send);\ndocument.getElementById('go').onclick=()=>send(t.value);\nonmessage=e=>{const m=e.data.pluginMessage;if(m)s.textContent=m.s};\n<\/script>\n"};
+/* kiwi-schema by Evan Wallace, MIT license, github.com/evanw/kiwi */
+"use strict";var kiwi=(()=>{var u=(a,t)=>()=>(a&&(t=a(a=0)),t);var v=(a,t)=>()=>(t||a((t={exports:{}}).exports,t),t.exports);var f,g,d,b=u(()=>{"use strict";f=new Int32Array(1),g=new Float32Array(f.buffer),d=class{constructor(t){if(t&&!(t instanceof Uint8Array))throw new Error("Must initialize a ByteBuffer with a Uint8Array");this._data=t||new Uint8Array(256),this._index=0,this.length=t?t.length:0}toUint8Array(){return this._data.subarray(0,this.length)}readByte(){if(this._index+1>this._data.length)throw new Error("Index out of bounds");return this._data[this._index++]}readByteArray(){let t=this.readVarUint(),e=this._index,i=e+t;if(i>this._data.length)throw new Error("Read array out of bounds");this._index=i;let n=new Uint8Array(t);return n.set(this._data.subarray(e,i)),n}readVarFloat(){let t=this._index,e=this._data,i=e.length;if(t+1>i)throw new Error("Index out of bounds");let n=e[t];if(n===0)return this._index=t+1,0;if(t+4>i)throw new Error("Index out of bounds");let r=n|e[t+1]<<8|e[t+2]<<16|e[t+3]<<24;return this._index=t+4,r=r<<23|r>>>9,f[0]=r,g[0]}readVarUint(){let t=0,e=0;do{var i=this.readByte();t|=(i&127)<<e,e+=7}while(i&128&&e<35);return t>>>0}readVarInt(){let t=this.readVarUint()|0;return t&1?~(t>>>1):t>>>1}readVarUint64(){let t=BigInt(0),e=BigInt(0),i=BigInt(7),n;for(;(n=this.readByte())&128&&e<56;)t|=BigInt(n&127)<<e,e+=i;return t|=BigInt(n)<<e,t}readVarInt64(){let t=this.readVarUint64(),e=BigInt(1),i=t&e;return t>>=e,i?~t:t}readString(){let t="";for(;;){let e,i=this.readByte();if(i<192)e=i;else{let n=this.readByte();if(i<224)e=(i&31)<<6|n&63;else{let r=this.readByte();if(i<240)e=(i&15)<<12|(n&63)<<6|r&63;else{let s=this.readByte();e=(i&7)<<18|(n&63)<<12|(r&63)<<6|s&63}}}if(e===0)break;e<65536?t+=String.fromCharCode(e):(e-=65536,t+=String.fromCharCode((e>>10)+55296,(e&1024-1)+56320))}return t}_growBy(t){if(this.length+t>this._data.length){let e=new Uint8Array(this.length+t<<1);e.set(this._data),this._data=e}this.length+=t}writeByte(t){let e=this.length;this._growBy(1),this._data[e]=t}writeByteArray(t){this.writeVarUint(t.length);let e=this.length;this._growBy(t.length),this._data.set(t,e)}writeVarFloat(t){let e=this.length;g[0]=t;let i=f[0];if(i=i>>>23|i<<9,!(i&255)){this.writeByte(0);return}this._growBy(4);let n=this._data;n[e]=i,n[e+1]=i>>8,n[e+2]=i>>16,n[e+3]=i>>24}writeVarUint(t){if(t<0||t>4294967295)throw new Error("Outside uint range: "+t);do{let e=t&127;t>>>=7,this.writeByte(t?e|128:e)}while(t)}writeVarInt(t){if(t<-2147483648||t>2147483647)throw new Error("Outside int range: "+t);this.writeVarUint((t<<1^t>>31)>>>0)}writeVarUint64(t){if(typeof t=="string")t=BigInt(t);else if(typeof t!="bigint")throw new Error("Expected bigint but got "+typeof t+": "+t);if(t<0||t>BigInt("0xFFFFFFFFFFFFFFFF"))throw new Error("Outside uint64 range: "+t);let e=BigInt(127),i=BigInt(7);for(let n=0;t>e&&n<8;n++)this.writeByte(Number(t&e)|128),t>>=i;this.writeByte(Number(t))}writeVarInt64(t){if(typeof t=="string")t=BigInt(t);else if(typeof t!="bigint")throw new Error("Expected bigint but got "+typeof t+": "+t);if(t<-BigInt("0x8000000000000000")||t>BigInt("0x7FFFFFFFFFFFFFFF"))throw new Error("Outside int64 range: "+t);let e=BigInt(1);this.writeVarUint64(t<0?~(t<<e):t<<e)}writeString(t){let e;for(let i=0;i<t.length;i++){let n=t.charCodeAt(i);if(i+1===t.length||n<55296||n>=56320)e=n;else{let r=t.charCodeAt(++i);e=(n<<10)+r+(65536-56623104-56320)}if(e===0)throw new Error("Cannot encode a string containing the null character");e<128?this.writeByte(e):(e<2048?this.writeByte(e>>6&31|192):(e<65536?this.writeByte(e>>12&15|224):(this.writeByte(e>>18&7|240),this.writeByte(e>>12&63|128)),this.writeByte(e>>6&63|128)),this.writeByte(e&63|128))}this.writeByte(0)}}});function m(a){let t=a instanceof d?a:new d(a),e=t.readVarUint(),i=[];for(let n=0;n<e;n++){let r=t.readString(),s=t.readByte(),h=t.readVarUint(),o=[];for(let y=0;y<h;y++){let S=t.readString(),V=t.readVarInt(),k=!!(t.readByte()&1),A=t.readVarUint();o.push({name:S,line:0,column:0,type:c[s]==="ENUM"?null:V,isArray:k,isDeprecated:!1,value:A})}i.push({name:r,line:0,column:0,kind:c[s],fields:o})}for(let n=0;n<e;n++){let r=i[n].fields;for(let s=0;s<r.length;s++){let h=r[s],o=h.type;if(o!==null&&o<0){if(~o>=w.length)throw new Error("Invalid type "+o);h.type=w[~o]}else{if(o!==null&&o>=i.length)throw new Error("Invalid type "+o);h.type=o===null?null:i[o].name}}}return{package:null,definitions:i}}var w,c,x=u(()=>{"use strict";b();w=["bool","byte","int","uint","float","string","int64","uint64"],c=["ENUM","STRUCT","MESSAGE"]});function l(a){return JSON.stringify(a)}function p(a,t,e){var i=new Error(a);throw i.line=t,i.column=e,i}var B=u(()=>{"use strict"});function I(a,t){let e=[],i="  ";e.push("function (bb) {"),e.push("  var result = {};"),e.push("  if (!(bb instanceof this.ByteBuffer)) {"),e.push("    bb = new this.ByteBuffer(bb);"),e.push("  }"),e.push(""),a.kind==="MESSAGE"&&(e.push("  while (true) {"),e.push("    switch (bb.readVarUint()) {"),e.push("      case 0:"),e.push("        return result;"),e.push(""),i="        ");for(let n=0;n<a.fields.length;n++){let r=a.fields[n],s;switch(r.type){case"bool":{s="!!bb.readByte()";break}case"byte":{s="bb.readByte()";break}case"int":{s="bb.readVarInt()";break}case"uint":{s="bb.readVarUint()";break}case"float":{s="bb.readVarFloat()";break}case"string":{s="bb.readString()";break}case"int64":{s="bb.readVarInt64()";break}case"uint64":{s="bb.readVarUint64()";break}default:{let h=t[r.type];h?h.kind==="ENUM"?s="this["+l(h.name)+"][bb.readVarUint()]":s="this["+l("decode"+h.name)+"](bb)":p("Invalid type "+l(r.type)+" for field "+l(r.name),r.line,r.column)}}a.kind==="MESSAGE"&&e.push("      case "+r.value+":"),r.isArray?r.isDeprecated?r.type==="byte"?e.push(i+"bb.readByteArray();"):(e.push(i+"var length = bb.readVarUint();"),e.push(i+"while (length-- > 0) "+s+";")):r.type==="byte"?e.push(i+"result["+l(r.name)+"] = bb.readByteArray();"):(e.push(i+"var length = bb.readVarUint();"),e.push(i+"var values = result["+l(r.name)+"] = Array(length);"),e.push(i+"for (var i = 0; i < length; i++) values[i] = "+s+";")):r.isDeprecated?e.push(i+s+";"):e.push(i+"result["+l(r.name)+"] = "+s+";"),a.kind==="MESSAGE"&&(e.push("        break;"),e.push(""))}return a.kind==="MESSAGE"?(e.push("      default:"),e.push('        throw new Error("Attempted to parse invalid message");'),e.push("    }"),e.push("  }")):e.push("  return result;"),e.push("}"),e.join(`
+`)}function _(a,t){let e=[];e.push("function (message, bb) {"),e.push("  var isTopLevel = !bb;"),e.push("  if (isTopLevel) bb = new this.ByteBuffer();");for(let i=0;i<a.fields.length;i++){let n=a.fields[i],r;if(!n.isDeprecated){switch(n.type){case"bool":{r="bb.writeByte(value);";break}case"byte":{r="bb.writeByte(value);";break}case"int":{r="bb.writeVarInt(value);";break}case"uint":{r="bb.writeVarUint(value);";break}case"float":{r="bb.writeVarFloat(value);";break}case"string":{r="bb.writeString(value);";break}case"int64":{r="bb.writeVarInt64(value);";break}case"uint64":{r="bb.writeVarUint64(value);";break}default:{let s=t[n.type];if(s)s.kind==="ENUM"?r="var encoded = this["+l(s.name)+'][value]; if (encoded === void 0) throw new Error("Invalid value " + JSON.stringify(value) + '+l(" for enum "+l(s.name))+"); bb.writeVarUint(encoded);":r="this["+l("encode"+s.name)+"](value, bb);";else throw new Error("Invalid type "+l(n.type)+" for field "+l(n.name))}}e.push(""),e.push("  var value = message["+l(n.name)+"];"),e.push("  if (value != null) {"),a.kind==="MESSAGE"&&e.push("    bb.writeVarUint("+n.value+");"),n.isArray?n.type==="byte"?e.push("    bb.writeByteArray(value);"):(e.push("    var values = value, n = values.length;"),e.push("    bb.writeVarUint(n);"),e.push("    for (var i = 0; i < n; i++) {"),e.push("      value = values[i];"),e.push("      "+r),e.push("    }")):e.push("    "+r),a.kind==="STRUCT"&&(e.push("  } else {"),e.push("    throw new Error("+l("Missing required field "+l(n.name))+");")),e.push("  }")}}return a.kind==="MESSAGE"&&e.push("  bb.writeVarUint(0);"),e.push(""),e.push("  if (isTopLevel) return bb.toUint8Array();"),e.push("}"),e.join(`
+`)}function D(a){let t={},e=a.package,i=[];e!==null?i.push("var "+e+" = exports || "+e+" || {}, exports;"):(i.push("var exports = exports || {};"),e="exports"),i.push(e+".ByteBuffer = "+e+'.ByteBuffer || require("kiwi-schema").ByteBuffer;');for(let n=0;n<a.definitions.length;n++){let r=a.definitions[n];t[r.name]=r}for(let n=0;n<a.definitions.length;n++){let r=a.definitions[n];switch(r.kind){case"ENUM":{let s={};for(let h=0;h<r.fields.length;h++){let o=r.fields[h];s[o.name]=o.value,s[o.value]=o.name}i.push(e+"["+l(r.name)+"] = "+JSON.stringify(s,null,2)+";");break}case"STRUCT":case"MESSAGE":{i.push(""),i.push(e+"["+l("decode"+r.name)+"] = "+I(r,t)+";"),i.push(""),i.push(e+"["+l("encode"+r.name)+"] = "+_(r,t)+";");break}default:{p("Invalid definition kind "+l(r.kind),r.line,r.column);break}}}return i.push(""),i.join(`
+`)}function F(a){let t={ByteBuffer:d};return new Function("exports",D(a))(t),t}var U=u(()=>{"use strict";b();B()});var C=v((K,E)=>{x();U();E.exports={decodeBinarySchema:m,compileSchema:F,ByteBuffer:d}});return C();})();
+</script>
+<script>
+/* Open Arena Maker: makes a ready Figma file (.fig) in the browser.
+   It opens a stored copy of the Open Arena file, changes it like the plugin does, and packs it again. */
+(function (root) {
+  'use strict';
+  const id = g => g.sessionID + ':' + g.localID;
+  const b2 = v => Math.round(v * 255).toString(16).padStart(2, '0');
+  const hx = c => ('#' + b2(c.r) + b2(c.g) + b2(c.b)).toUpperCase();
+  const rgb = h => ({ r: Math.fround(parseInt(h.slice(1, 3), 16) / 255), g: Math.fround(parseInt(h.slice(3, 5), 16) / 255), b: Math.fround(parseInt(h.slice(5, 7), 16) / 255) });
+  const lum = c => { const v = ['r', 'g', 'b'].map(k => c[k] <= 0.03928 ? c[k] / 12.92 : ((c[k] + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const ratio = v => (Math.floor(v * 100) / 100).toFixed(2) + ':1';
+  const binary = o => ArrayBuffer.isView(o);
+
+  function apply(msg, d) {
+    const nodes = msg.nodeChanges, by = new Map(nodes.map(n => [id(n.guid), n])), M = d.map, kids = new Map(), log = { colors: 0, texts: 0, tests: 0 };
+    const up = n => n.parentIndex && by.get(id(n.parentIndex.guid));
+    for (const n of nodes) { const p = up(n); if (p) { const l = kids.get(p) || []; l.push(n); kids.set(p, l); } }
+    const children = n => kids.get(n) || [], under = n => { const out = [], q = [n]; while (q.length) { const x = q.pop(); for (const c of children(x)) { out.push(c); q.push(c); } } return out; };
+    const page = n => { let q = n; while (q && q.type !== 'CANVAS') q = up(q); return q ? q.name : ''; };
+    const keepInfo = !!M['#CC3333'], isSym = n => n && n.type === 'SYMBOL' && /=\s*Info\b/i.test(n.name || '');
+    const isInfo = n => { if (!keepInfo) return false; for (let q = n; q; q = up(q)) { if (isSym(q)) return true; if (q.type === 'INSTANCE' && q.symbolData && isSym(by.get(id(q.symbolData.symbolID)))) return true; } return false; };
+
+    /* 1. colors, wherever they are stored on a layer */
+    const setColor = (c, h) => { const v = rgb(h); c.r = v.r; c.g = v.g; c.b = v.b; };
+    const infoVar = p => { const a = p.colorVar && p.colorVar.value && p.colorVar.value.alias && p.colorVar.value.alias.guid, v = a && by.get(id(a)); return !!(keepInfo && v && /(^|\/)info(\/|$)/.test(v.name)); };
+    const paint = p => { const to = M[hx(p.color)]; if (!to || infoVar(p)) return; setColor(p.color, to); if (p.authoredColor) { const v = rgb(to); p.authoredColor.c0 = v.r; p.authoredColor.c1 = v.g; p.authoredColor.c2 = v.b; } log.colors++; };
+    const walk = o => { if (!o || typeof o !== 'object' || binary(o)) return; if (Array.isArray(o)) { for (const x of o) walk(x); return; } if (o.type === 'SOLID' && o.color) { paint(o); return; } for (const k in o) if (k !== 'editInfo' && k !== 'derivedTextData') walk(o[k]); };
+    for (const n of nodes) {
+      const p = page(n);
+      if (n.type === 'VARIABLE') { if (keepInfo && /(^|\/)info(\/|$)/.test(n.name)) continue; for (const e of (n.variableDataValues && n.variableDataValues.entries) || []) { const c = e.variableData && e.variableData.value && e.variableData.value.colorValue; if (c && M[hx(c)]) { setColor(c, M[hx(c)]); log.colors++; } } continue; }
+      if (n.type === 'CANVAS' || n.type === 'DOCUMENT') continue;
+      if (p === 'Free logo pack') { let t = n; while (up(t) && up(t).type !== 'CANVAS') t = up(t); if (/^Logo \//.test(t.name)) continue; }
+      if (isInfo(n)) continue;
+      walk(n);
+    }
+
+    /* 2. words */
+    /* Figma stores a drawing of every letter. Learn the shapes and spacing already in the file, and use the Inter letters for the rest */
+    const fk = f => f.family + '|' + f.style, shapes = new Map(), kern = new Map(), added = new Map(), digit = c => c !== undefined && c >= '0' && c <= '9';
+    const near = (s, i) => (digit(s[i - 1]) && digit(s[i + 1]) ? '1' : '0');
+    for (const n of nodes) if (n.type === 'TEXT' && n.fontName && n.fontName.family === 'Inter' && n.derivedTextData && n.derivedTextData.glyphs && !n.textData.styleOverrideTable) {
+      const gs = n.derivedTextData.glyphs, c = n.textData.characters, f = fk(n.fontName), ls = n.letterSpacing && n.letterSpacing.value;
+      if (gs.length !== c.length) continue;
+      gs.forEach((g, i) => { const k = f + '|' + near(c, i) + c[i]; if (!shapes.has(k)) shapes.set(k, [g.commandsBlob, g.advance]); const h = gs[i + 1]; if (h && !ls && h.position.y === g.position.y) { const q = f + '|' + c[i] + h_(c[i + 1]), dx = (h.position.x - g.position.x) / g.fontSize - g.advance; if (Math.abs(dx) > 0.0015 && !kern.has(q)) kern.set(q, dx); } });
+    }
+    function h_(x) { return x === undefined ? '' : x; }
+    const shape = (f, s, i) => {
+      const own = shapes.get(f + '|' + near(s, i) + s[i]) || shapes.get(f + '|0' + s[i]); if (own) return own;
+      const k = f + '|' + s[i]; if (added.has(k)) return added.get(k);
+      const l = d.letters && d.letters[f] && d.letters[f][s[i]]; if (!l) return null;
+      const len = { 0: 0, 1: 2, 2: 2, 3: 4 }, a = l[1]; let size = 0; for (let p = 0; p < a.length; p += 1 + len[a[p]]) size += 1 + 4 * len[a[p]];
+      const b = new DataView(new ArrayBuffer(size)); let o = 0; for (let p = 0; p < a.length;) { const c = a[p++]; b.setUint8(o++, c); for (let q = 0; q < len[c]; q++) { b.setFloat32(o, a[p++] / 2048, true); o += 4; } }
+      msg.blobs.push({ bytes: new Uint8Array(b.buffer) }); const v = [msg.blobs.length - 1, l[0] / 2048]; added.set(k, v); return v;
+    };
+    /* Lays out one style of text, with line breaks, and returns null if a letter is unknown */
+    const layout = (n, s, wrap) => {
+      const f = fk(n.fontName), fs = n.fontSize, ls = n.letterSpacing && n.letterSpacing.units === 'PERCENT' ? n.letterSpacing.value / 100 : 0, g = []; if (/[\n\u2028]/.test(s)) return null;
+      for (let i = 0; i < s.length; i++) { const v = shape(f, s, i); if (!v) return null; g.push([v[0], v[1], (v[1] + ls + (kern.get(f + '|' + s[i] + h_(s[i + 1])) || 0)) * fs]); }
+      const lines = []; let start = 0, x = 0, brk = -1, at = [];
+      for (let i = 0; i < s.length; i++) { at[i] = x; if (wrap && s[i] !== ' ' && x + g[i][1] * fs > wrap + 0.01 && brk > start) { lines.push([start, brk]); start = brk; i = brk - 1; x = 0; continue; } x += g[i][2]; if (s[i] === ' ') brk = i + 1; }
+      lines.push([start, s.length]);
+      const lh = n.lineHeight && n.lineHeight.units === 'PIXELS' ? n.lineHeight.value : 1.2102272510528564 * fs * ((n.lineHeight && n.lineHeight.units === 'PERCENT' ? n.lineHeight.value : 100) / 100), y0 = (lh - 1.2102272510528564 * fs) / 2 + 0.96875 * fs;
+      let wide = 0; const base = [], gl = [], map = [];
+      lines.forEach(([a, b], k) => { const y = y0 + k * lh; let w = 0; for (let i = a; i < b; i++) { gl.push({ commandsBlob: g[i][0], position: { x: at[i], y }, fontSize: fs, firstCharacter: i, advance: g[i][1], rotation: 0 }); map.push(at[i]); if (s[i] !== ' ') w = at[i] + g[i][1] * fs; } wide = Math.max(wide, w); base.push({ position: { x: 0, y }, width: w, lineY: k * lh, lineHeight: lh, lineAscent: Math.round(0.96875 * fs), firstCharacter: a, endCharacter: b }); });
+      const old = metrics.get(f); if (!old) return null;
+      return { width: wide, height: lh * lines.length, data: { layoutSize: { x: wrap || Math.ceil(wide), y: Math.round(lh * lines.length) }, baselines: base, glyphs: gl, fontMetaData: [{ ...old, key: { ...n.fontName } }], truncationStartIndex: -1, truncatedHeight: -1, logicalIndexToCharacterOffsetMap: map, derivedLines: [{ directionality: 'LTR' }] } };
+    };
+    const metrics = new Map(); for (const n of nodes) if (n.type === 'TEXT' && n.derivedTextData && n.derivedTextData.fontMetaData) for (const m of n.derivedTextData.fontMetaData) if (m.key && !metrics.has(fk(m.key))) metrics.set(fk(m.key), m);
+    const setText = (n, s, ids) => {
+      const t = n.textData, w0 = n.size.x, old = t.characters; t.characters = s;
+      if (ids) t.characterStyleIDs = ids;
+      const auto = n.textAutoResize === 'WIDTH_AND_HEIGHT', l = n.textData.styleOverrideTable ? null : layout(n, s, auto ? 0 : n.size.x);
+      if (l) { n.derivedTextData = l.data; if (auto) n.size = { x: Math.ceil(l.width), y: n.size.y }; else if (n.textAutoResize === 'HEIGHT') n.size = { x: n.size.x, y: l.data.layoutSize.y }; } else { delete n.derivedTextData; log.loose = (log.loose || 0) + 1; (log.which = log.which || []).push(s.slice(0, 40)); }
+      n.changed = true; if (n.name === old) n.name = s;
+      return n.size.x - w0;
+    };
+    const swap = (n, pairs) => { let s = n.textData.characters, ids = n.textData.characterStyleIDs && [...n.textData.characterStyleIDs]; for (const [a, b] of pairs) { let i = s.indexOf(a); while (i >= 0) { if (ids) { while (ids.length < s.length) ids.push(0); ids.splice(i, a.length, ...Array(b.length).fill(ids[i])); } s = s.slice(0, i) + b + s.slice(i + a.length); i = s.indexOf(a, i + b.length); } } return [s, ids]; };
+    const doc = nodes.filter(n => page(n) === 'Design Documentation'), W = d.word, w = W.toLowerCase(), an = /^[aeiou]/.test(w), texts = doc.filter(n => n.type === 'TEXT' && n.textData);
+    for (const t of texts) {
+      const c0 = t.textData.characters; if (!/#[0-9a-f]{6}|\bblue\b|Open Arena/i.test(c0) || /^Dark Blue/.test(c0)) continue;
+      const pr = []; for (const h of new Set(c0.match(/#[0-9a-fA-F]{6}/g) || [])) if (M[h.toUpperCase()]) pr.push([h, M[h.toUpperCase()]]);
+      if (/\bblue\b/i.test(c0) && W !== 'Blue') { if (an) pr.push([' a blue', ' an ' + w], ['A blue', 'An ' + w]); pr.push(['Blue', W], ['blue', w]); }
+      pr.push(['Open Arena', d.company]);
+      let [s, ids] = swap(t, pr); if (w === 'red' && /Use red only when/.test(c0)) s = 'Use the danger red and a bin icon when something will be lost for good. Use your main red for everything else.';
+      if (s === c0) continue; log.texts++;
+      const x0 = t.transform.m02, w0 = t.size.x, grew = setText(t, s, ids), par = up(t);
+      for (const q of children(par)) if (q !== t && /Palette Icon/.test(q.name) && q.transform.m02 > x0) q.transform = { ...q.transform, m02: q.transform.m02 + grew };
+      if (/^title\.bg/.test(par.name) && !par.stackMode) par.size = { x: par.size.x + grew, y: par.size.y };
+      else if (/^Label - #/.test(par.name) && /^#/.test(s)) t.transform = { ...t.transform, m02: x0 + w0 - t.size.x };
+    }
+    /* groups hug what is inside them */
+    const depth = n => { let k = 0; for (let q = n; q; q = up(q)) k++; return k; };
+    const hug = () => { for (const g of doc.filter(n => n.resizeToFit && under(n).some(t => t.changed)).sort((a, b) => depth(b) - depth(a))) { const c = children(g).filter(q => q.size && q.transform && q.visible !== false); if (c.length) g.size = { x: Math.max(...c.map(q => q.transform.m02 + q.size.x)), y: g.size.y }; } for (const n of nodes) delete n.changed; };
+    for (const n of doc) if (n.type !== 'TEXT' && /#[0-9a-f]{6}/i.test(n.name || '')) { const h = n.name.match(/#[0-9a-f]{6}/i)[0], to = M[h.toUpperCase()]; if (to) n.name = n.name.replace(h, to.toLowerCase()); }
+    const solid = h => ({ type: 'SOLID', color: { ...rgb(h), a: 1 }, opacity: 1, visible: true, blendMode: 'NORMAL' });
+    const first = n => n.fillPaints && n.fillPaints[0] && n.fillPaints[0].type === 'SOLID' ? hx(n.fillPaints[0].color) : null;
+    const values = new Set(Object.values(M)), best = h => contrast(rgb(h), rgb('#FFFFFF')) >= 4.5 ? '#FFFFFF' : '#000000';
+    for (const n of doc) {
+      if (n.type === 'FRAME' && /^Label - #/.test(n.name)) { const c = best(n.name.match(/#[0-9a-f]{6}/i)[0]); for (const t of children(n)) if (t.type === 'TEXT' && first(t) && first(t) !== c) t.fillPaints = [solid(c)]; }
+      if (n.type === 'FRAME' && /^title\.bg/.test(n.name) && values.has(first(n))) { const c = best(first(n)); for (const t of under(n)) if (['TEXT', 'ELLIPSE', 'VECTOR'].includes(t.type) && ['#000000', '#FFFFFF', '#1D1D1B'].includes(first(t))) t.fillPaints = [solid(c)]; }
+      if (n.type === 'TEXT' && n.textData && /^#[0-9a-f]{6}$/i.test(n.textData.characters) && first(n)) { const h = n.textData.characters.toUpperCase(), p = up(n); if (values.has(h) && [p, ...children(p)].some(q => q !== n && q.type !== 'TEXT' && first(q) === h && q.size && q.size.x >= n.size.x && q.size.y >= n.size.y) && first(n) !== best(h)) n.fillPaints = [solid(best(h))]; }
+    }
+
+    /* 3. contrast numbers */
+    for (const row of doc) if (row.name === 'RCONT') {
+      const tx = under(row).filter(n => n.type === 'TEXT' && n.textData), order = [...tx].sort((a, b) => abs(a) - abs(b)), h = order.map(t => (t.textData.characters.match(/#[0-9a-f]{6}/i) || [])[0]).filter(Boolean), r = tx.find(t => /^\d+(\.\d+)?:1$/.test(t.textData.characters.trim()));
+      if (h.length < 2 || !r) continue; const v = contrast(rgb(h[0]), rgb(h[1])); log.tests++; if (Math.abs(v - parseFloat(r.textData.characters)) > 0.011) setText(r, ratio(v));
+    }
+    function abs(n) { let x = 0; for (let q = n; q && q.name !== 'RCONT'; q = up(q)) x += q.transform ? q.transform.m02 : 0; return x; }
+    const mixc = (a, b, k) => ({ r: a.r * k + b.r * (1 - k), g: a.g * k + b.g * (1 - k), b: a.b * k + b.b * (1 - k) });
+    const S = d.swatches.map(rgb), WH = rgb('#FFFFFF'), DK = rgb('#1D1D1B'), dl = rgb(M['#CC3333'] || '#CC3333'), dd = rgb(M['#E65656'] || '#E65656');
+    const pairs = { '2651:23764': [S[7], WH], '2651:23767': [S[5], DK], '2651:23777': [dl, WH], '2651:23780': [dd, DK], '2651:23803': [S[9], mixc(S[7], WH, 0.12)], '2651:23806': [S[2], mixc(S[5], DK, 0.12)], '2651:23816': [S[7], WH], '2651:23819': [S[4], DK], '2651:23842': [S[7], WH], '2651:23845': [S[2], DK], '2651:23867': [S[7], mixc(S[7], WH, 0.12)], '2651:23870': [S[5], mixc(S[5], DK, 0.12)], '2676:61824': [S[7], WH] };
+    for (const [k, [a, b]] of Object.entries(pairs)) { const t = by.get(k); if (!t) continue; const s = ratio(contrast(a, b)) + (/contrast/.test(t.textData.characters) ? ' contrast' : ''); if (s !== t.textData.characters) setText(t, s); log.tests++; }
+
+    hug();
+
+    /* 4. name and logo */
+    const ink = [solid('#1D1D1B')], plain = (t, s, fs, wide) => { t.textData = { characters: s, lines: [t.textData.lines[0]] }; t.name = s; t.autoRename = false; t.fillPaints = ink.map(p => ({ ...p })); t.textAutoResize = 'WIDTH_AND_HEIGHT'; const h0 = t.size.y, keep = t.lineHeight && t.lineHeight.units === 'PIXELS'; t.fontSize = fs; let l = layout(t, s, 0), f = fs; while (l && l.width > wide.max && f > wide.min) { f -= wide.step; t.fontSize = f; l = layout(t, s, 0); } if (!l) { f = Math.max(wide.min, Math.min(fs, Math.floor(wide.max / (s.length * 0.6)))); t.fontSize = f; } t.size = { x: l ? Math.ceil(l.width) : Math.ceil(s.length * 0.6 * f), y: keep ? h0 : Math.round(1.21023 * f) }; if (l) t.derivedTextData = l.data; else { delete t.derivedTextData; log.loose = (log.loose || 0) + 1; } return h0 - t.size.y; };
+    const image = d.logoHash && { type: 'IMAGE', opacity: 1, visible: true, blendMode: 'NORMAL', transform: { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 }, image: { hash: d.logoHash, name: '' }, imageThumbnail: { hash: d.logoHash, name: '' }, animationFrame: 0, imageShouldColorManage: false, imageScaleMode: 'FIT', originalImageWidth: d.logoSize, originalImageHeight: d.logoSize, rotation: 0, scale: 1, thumbHash: '', altText: '' };
+    const OWNER = 'Open Arena and Open Arena Maker © 2026 Baskara Prabhu A';
+    const dup = o => { if (!o || typeof o !== 'object') return o; if (binary(o)) return o.slice(); if (Array.isArray(o)) return o.map(dup); const r = {}; for (const k in o) r[k] = dup(o[k]); return r; };
+    const copy = (n, par, position, x, y) => { const c = dup(n); c.guid = { sessionID: 9000, localID: next++ }; c.parentIndex = { guid: { ...par.guid }, position }; c.transform = { m00: 1, m01: 0, m02: x, m10: 0, m11: 1, m12: y }; for (const k of ['horizontalConstraint', 'verticalConstraint', 'prototypeInteractions', 'stackPositioning', 'stackChildAlignSelf', 'componentPropRefs']) delete c[k]; nodes.push(c); by.set(id(c.guid), c); kids.set(par, children(par).concat(c)); return c; };
+    let next = 1;
+    const nav = nodes.find(n => n.type === 'SYMBOL' && n.name === 'Nav Bar');
+    const picture = (par, after, x, y, size) => { const n = { guid: { sessionID: 9000, localID: next++ }, phase: 'CREATED', parentIndex: { guid: { ...par.guid }, position: after.parentIndex.position + '5' }, type: 'ROUNDED_RECTANGLE', name: d.company + ' logo', visible: true, opacity: 1, size: { x: size, y: size }, transform: { m00: 1, m01: 0, m02: x, m10: 0, m11: 1, m12: y }, strokeWeight: 1, strokeAlign: 'INSIDE', strokeJoin: 'MITER', fillPaints: [image], fillGeometry: [{ windingRule: 'NONZERO', commandsBlob: square(size), styleID: 0 }] , ...(par === nav ? { scrollBehavior: 'FIXED_WHEN_CHILD_OF_SCROLLING_FRAME' } : {}) }; nodes.splice(nodes.indexOf(after) + 1, 0, n); };
+    const square = s => { const b = new DataView(new ArrayBuffer(46)); let o = 0; const pt = (c, x, y) => { b.setUint8(o++, c); b.setFloat32(o, x, true); b.setFloat32(o + 4, y, true); o += 8; }; pt(1, 0, 0); pt(2, s, 0); pt(2, s, s); pt(2, 0, s); pt(2, 0, 0); b.setUint8(o++, 0); msg.blobs.push({ bytes: new Uint8Array(b.buffer, 0, o) }); return msg.blobs.length - 1; };
+    if (nav) { const t = children(nav).find(n => n.type === 'TEXT'), l = children(nav).find(n => n.name === 'Logo'); if (t) { t.fontName = { family: 'Inter', style: 'Medium', postscript: '' }; t.fontVersion = ''; t.fontVariations = []; const dy = plain(t, d.company, 16, { max: 156, min: 11, step: 1 }); t.transform = { ...t.transform, m12: 29 - t.size.y / 2 }; } if (image && l) { l.visible = false; picture(nav, l, 18, 17, 24); } }
+    const front = nodes.find(n => n.type === 'FRAME' && n.name === 'Cover' && page(n) === 'Cover');
+    if (front) {
+      const T = children(front).filter(n => n.type === 'TEXT'), by1 = T.find(n => /^by /.test(n.textData.characters)), title = T.find(n => n.textData.characters === 'Open Arena'), art = children(front).find(n => n.name === 'Drawing');
+      if (by1) setText(by1, 'Created with Open Arena Maker by Baskara Prabhu A');
+      if (title) { const dy = plain(title, d.company, 158, { max: 900, min: 48, step: 6 }); title.transform = { ...title.transform, m12: title.transform.m12 + dy }; }
+      const g = art && children(art).find(n => n.type === 'FRAME' && n.name === 'Group'); if (image && g) {
+        g.visible = false; picture(art, g, 236, 96, 340);
+        /* the name under the logo, like a finished logo */
+        const t = copy(title, art, g.parentIndex.position + '7', 0, 452); plain(t, d.company, 72, { max: 600, min: 24, step: 2 }); t.size.y = Math.round(1.21023 * t.fontSize); t.lineHeight = { value: 100, units: 'PERCENT' }; const l = layout(t, d.company, 0); if (l) { t.derivedTextData = l.data; t.size.x = Math.ceil(l.width); } t.transform.m02 = 406 - t.size.x / 2;
+      }
+      const line = by1 && copy(by1, front, by1.parentIndex.position + '5', 120, 1030); if (line) { line.fontSize = 18; line.lineHeight = { value: 100, units: 'PERCENT' }; setText(line, OWNER); line.size.y = 22; line.name = 'Copyright'; }
+      const home = nodes.find(n => n.type === 'FRAME' && n.name === 'Base - Introduction'), body = home && texts.find(n => n.fontSize === 14 && n.fontName.style === 'Regular' && n.textAutoResize === 'WIDTH_AND_HEIGHT' && !n.textData.styleOverrideTable && up(n));
+      if (line && body) { const t = copy(body, home, '~~~~', 241, home.size.y - 46); setText(t, 'Created with Open Arena Maker by Baskara Prabhu A. ' + OWNER + '.'); t.name = 'Copyright'; t.fillPaints = [solid('#5E5E5B')]; }
+    }
+    return log;
+  }
+  /* ---------- opening and packing, in the browser ---------- */
+  const flow = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+  let store;
+  async function open(url) { /* open-arena.bin: one compressed list of parts */
+    const res = await fetch(url); if (!res.ok) throw new Error('missing'); const all = await flow(await res.arrayBuffer(), new DecompressionStream('deflate-raw')), v = new DataView(all.buffer), n = v.getUint32(0, true), info = JSON.parse(new TextDecoder().decode(all.subarray(4, 4 + n))), parts = {}; let o = 4 + n;
+    for (const [name, size] of info.parts) { parts[name] = all.subarray(o, o + size); o += size; }
+    return { version: info.version, parts };
+  }
+  /* Some sites block code made on the fly, so a ready-made reader is kept beside the page for them */
+  async function codec(schema) {
+    try { return root.kiwi.compileSchema(root.kiwi.decodeBinarySchema(schema)); } catch (e) { if (!root.FigCodec) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fig-codec.js'; s.onload = ok; s.onerror = no; document.head.append(s); }); return root.FigCodec; }
+  }
+  async function make(url, d, zip) {
+    store = store || open(url); let t; try { t = await store; } catch (e) { store = null; throw e; }
+    const P = t.parts, C = await codec(P.schema), msg = C.decodeMessage(P.message), logo = d.logo && Uint8Array.from(atob(d.logo), c => c.charCodeAt(0));
+    const job = { ...d, letters: JSON.parse(new TextDecoder().decode(P.letters)), logoSize: d.logoSize || 512 }; if (logo) job.logoHash = new Uint8Array(await crypto.subtle.digest('SHA-1', logo));
+    const log = apply(msg, job), u4 = n => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; }, glue = l => { const r = new Uint8Array(l.reduce((a, b) => a + b.length, 0)); let o = 0; for (const b of l) { r.set(b, o); o += b.length; } return r; };
+    const [sc, data] = await Promise.all([flow(P.schema, new CompressionStream('deflate-raw')), flow(C.encodeMessage(msg), new CompressionStream('deflate-raw'))]);
+    const files = [['canvas.fig', glue([new TextEncoder().encode('fig-kiwi'), u4(t.version), u4(sc.length), sc, u4(data.length), data])], ['meta.json', JSON.stringify({ client_meta: { background_color: { r: 0.96, g: 0.96, b: 0.96, a: 1 }, thumbnail_size: { width: 400, height: 225 }, render_coordinates: { x: 0, y: 0, width: 1920, height: 1080 } }, file_name: d.company + ' design system', developer_related_links: [], exported_at: new Date().toISOString() })]];
+    if (d.thumb) files.push(['thumbnail.png', d.thumb]);
+    for (const k in P) if (/^images\//.test(k)) files.push([k, P[k]]);
+    if (logo) files.push(['images/' + [...job.logoHash].map(b => b.toString(16).padStart(2, '0')).join(''), logo]);
+    return { file: zip(files), log };
+  }
+  const api = { apply, id, make };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FigFile = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
 /* Open Arena Maker: the screens */
@@ -667,7 +908,7 @@ window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\
   const FOR = { money: 'money', health: 'health', shopping: 'shopping', food: 'food', travel: 'travel', learning: 'learning', fun: 'entertainment', work: 'work tools', other: 'your business' };
   const RED = { quiet: ['Quiet red', 'Red stays in the logo. Buttons get another color.', 'Money, health, travel, work tools'], two: ['Two reds', 'Buttons use your red. Delete gets a different red and an icon.', 'Shopping, food'], bold: ['Bold red', 'Buttons use your red. Delete is only an outline and asks twice.', 'Entertainment'] };
   const SAMPLE = { money: ['Send money', 'Amount', '₹2,400', 'Send'], health: ['Book a visit', 'Date', '14 March', 'Book'], shopping: ['Your bag', 'Discount code', 'SAVE10', 'Pay now'], learning: ['Join a class', 'Class code', 'ART-204', 'Join'], food: ['Order lunch', 'Deliver to', '12 Lake Road', 'Order'], travel: ['Plan a trip', 'Where to', 'Munnar', 'Search'], fun: ['Get tickets', 'Seats', '2 seats, row F', 'Book'], work: ['New task', 'Task name', 'Plan the launch', 'Add task'], other: ['New request', 'Title', 'Office chair', 'Send'] };
-  const FRESH = () => ({ step: 'start', path: 'logo', seen: [], name: '', logo: '', mark: null, round: 0, found: [], brand: '#1B63E8', a: { industry: 'other', product: 'app', users: 'everyone', feel: 'modern', corners: 'soft', space: 'normal', red: 'quiet' }, pick: 0, touched: false, lightId: '', darkId: '', ownLight: '', ownDark: '' });
+  const FRESH = () => ({ step: 'start', path: 'logo', seen: [], name: '', logo: '', mark: null, round: 0, want: 0, found: [], brand: '#1B63E8', a: { industry: 'other', product: 'app', users: 'everyone', feel: 'modern', corners: 'soft', space: 'normal', red: 'quiet' }, pick: 0, touched: false, lightId: '', darkId: '', ownLight: '', ownDark: '' });
   let st = FRESH();
   let note = '', confirmDelete = '';
 
@@ -715,11 +956,12 @@ window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\
       <h3>${fresh ? `Ideas for ${FOR[st.a.industry]}` : st.found.length > 1 ? 'Found in your logo' : 'From your logo'}</h3><div class="ideas">${(fresh ? E.ideas(st.a) : st.found.map(f => ({ hex: f.hex, name: E.colorName(f.hex) }))).map(c => `<button type="button" data-idea="${c.hex}"><i style="background:${c.hex}"></i>${c.name}</button>`).join('')}</div></div>
       <div id="story"></div></div><div id="buttons"></div>${foot(fresh ? 'Next: logo' : 'Next: backgrounds')}`; },
 
-    logo: () => { const list = L.ideas(company(), st.a.industry, st.a.corners, st.round), font = system().font;
-      return `<h1 tabindex="-1">Choose a logo to start with</h1><p class="sub">Made for ${esc(company())} with your color. Pick one, or skip this and add your own later.</p>
-      <div class="logos">${list.map((m, i) => `<label class="lgo"><input type="radio" name="mark" id="mark-${i}" value="${i}" ${st.mark && L.key(st.mark) === L.key(m) ? 'checked' : ''}><span class="lgp">${L.svg(m, st.brand, letter(), font)}<b style="font-family:'${font}',Inter,sans-serif">${esc(company())}</b></span></label>`).join('')}</div>
+    logo: () => { const list = L.ideas(company(), st.a.industry, st.a.corners, st.round, st.want), font = system().font;
+      return `<h1 tabindex="-1">Choose a logo to start with</h1><p class="sub">Each one uses your color with partner colors that suit it. Pick one, or skip this and add your own later.</p>
+      <fieldset class="q"><legend>How many colors?</legend><div class="chips">${[[0, 'Show a mix'], [1, 'One'], [2, 'Two'], [3, 'Three']].map(([v, l]) => `<label><input type="radio" id="want-${v}" name="want" value="${v}" ${st.want === v ? 'checked' : ''}><span>${ic('check')}${l}</span></label>`).join('')}</div></fieldset>
+      <div class="logos">${list.map((m, i) => `<label class="lgo"><input type="radio" name="mark" id="mark-${i}" value="${i}" ${st.mark && L.key(st.mark) === L.key(m) ? 'checked' : ''}><span class="lgp">${L.svg(m, st.brand, letter(), font)}<span class="dots"><span class="sr">Logo ${i + 1}, ${m.n} ${m.n === 1 ? 'color' : 'colors'}</span>${L.colors(st.brand, m.plan, m.n, m.tile).show.map(c => `<i style="background:${c}"></i>`).join('')}</span></span></label>`).join('')}</div>
       <div class="more"><button type="button" class="btn o" data-act="more">${ic('refresh')}Show more ideas</button><label class="btn o">I have a logo now<input type="file" id="file2" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="sr"></label></div>
-      <p class="hint">These are starting points. The icons are free Tabler icons that anyone can use, so ask a designer to make it special before you register it.</p>${foot(st.mark ? 'Next: backgrounds' : 'Skip for now')}`; },
+      <p class="hint">These are starting points. Other people can get the same pictures, so ask a designer to make yours special before you register it.</p>${foot(st.mark ? 'Next: backgrounds' : 'Skip for now')}`; },
 
     pages: () => { const o = option(), b = E.backgrounds(o.hex, st.a.product), s = system();
       const col = th => { const own = st[th === 'light' ? 'ownLight' : 'ownDark'], chk = own && E.checkBackground(own, th), id = st[th + 'Id'] || b[th][0].id, t = s[th];
@@ -739,18 +981,18 @@ window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\
         ${confirmDelete === d ? `<div class="ds-message" role="alertdialog" aria-label="Confirm delete">${ic('alert-triangle')}<div><b>Delete this project?</b><br>You can’t undo this.</div></div><div class="btns">${dangerBtn(t, 'Delete project', 'data-act="undel"')}<button type="button" class="ds-button outline" data-act="undel" id="keep-${d}">Keep it</button></div>` : `<div class="btns">${dangerBtn(t, 'Delete project', `data-del="${d}" id="del-${d}"`)}</div>`}</div>`; };
       const all = [...s.light.tests, ...s.dark.tests], ok = all.filter(t => t.pass).length;
       return `<div class="row"><div><h1 tabindex="-1">${esc(company())} design system is ready</h1><p class="sub">${ok} of ${all.length} contrast tests pass${s.light.need === 7 ? ', at the stricter 7:1 level for older people' : ''}. These are live components, so try them.</p>
-      <div class="panel figma"><div><h2>${ic('brand-figma')} Your whole Figma file</h2><p>All 26 pages, every component and the 1,134 icons, changed to your color, name and logo. The color codes and contrast numbers in the text change too.</p><ol><li>Open <a href="https://www.figma.com/design/EnoeHtM6S50Ikq0gNW2gy4/Open-Arena-by-Baskara-Prabhu" target="_blank" rel="noopener" style="color:#154BB0;font-weight:500">Open Arena in Figma</a>, sign in, and choose “Duplicate to your drafts” from the menu beside the file name.</li><li>Download the Figma files here, and add the plugin once (the steps are inside).</li><li>Run the plugin in your copy and choose your color file.</li></ol><button type="button" class="btn" data-dl="figma">Download Figma files</button></div>${cover()}</div>
+      <div class="panel figma"><div><h2>${ic('brand-figma')} Your whole Figma file</h2><p>All 26 pages, every component and the 1,134 icons, changed to your color, name and logo. The color codes and contrast numbers in the text change too.</p><ol><li>Download the file. It’s about 5 MB.</li><li>In Figma, click Import on the home page and choose it. You can also drag it in.</li><li>Open it. Everything is already changed, and you can edit it all.</li></ol><button type="button" class="btn" data-dl="figma">Download my Figma file</button><p class="hint" id="figsaid" role="status"></p></div>${cover()}</div>
       <div class="boards">${board(s.light)}${board(s.dark)}</div>
       <div class="panel"><h2>Swatches on light, ${s.light.tokens.page}</h2>${swatches(s.light)}<h2 class="mt">Swatches on dark, ${s.dark.tokens.page}</h2>${swatches(s.dark)}</div>
       <div class="panel"><h2>Contrast tests</h2><table><thead><tr><th>Where</th><th>Light</th><th>Dark</th><th>Needs</th><th>Result</th></tr></thead><tbody>${s.light.tests.map((t, i) => { const d = s.dark.tests[i], y = t.pass && d.pass, c = q => `<span class="aa" style="color:${q.fg};background:${q.bg}">Aa</span>${E.ratio(q.ratio)}`; return `<tr><td>${t.label}</td><td>${c(t)}</td><td>${c(d)}</td><td>${t.need}</td><td class="${y ? 'good' : 'bad'}">${y ? 'Pass' : 'Fail'}</td></tr>`; }).join('')}</tbody></table><p class="hint">Tests follow WCAG 2.2. They cover color contrast only. Keyboard and screen reader checks still need a person.</p></div></div>
       <aside class="panel stick"><h2>Download</h2>
-      ${[['zip', 'package', 'Everything', 'Figma, CSS, tokens, guide' + (st.logo ? ' and logo' : '')], ['figma', 'brand-figma', 'Figma', 'Color file and plugin that turn a copy of Open Arena into yours'], ['css', 'code', 'CSS', 'Colors and components for developers'], ['json', 'braces', 'Design tokens', 'All values as data, for tools'], ['guide', 'file-text', 'Guide', 'Why each color was chosen. Print it to make a PDF']].map(([k, i, t, d]) => `<button type="button" class="dl" data-dl="${k}">${ic(i)}<span><b>${t}</b><small>${d}</small></span>${ic('download')}</button>`).join('')}
+      ${[['zip', 'package', 'Everything', 'Figma, CSS, tokens, guide' + (st.logo ? ' and logo' : '')], ['figma', 'brand-figma', 'Figma', 'Your finished design system. Import it into Figma'], ['css', 'code', 'CSS', 'Colors and components for developers'], ['json', 'braces', 'Design tokens', 'All values as data, for tools'], ['guide', 'file-text', 'Guide', 'Why each color was chosen. Print it to make a PDF']].map(([k, i, t, d]) => `<button type="button" class="dl" data-dl="${k}">${ic(i)}<span><b>${t}</b><small>${d}</small></span>${ic('download')}</button>`).join('')}
       <button type="button" class="btn o w" data-act="copy">Copy CSS</button><p class="hint" id="said" role="status"></p>
       <h2 class="mt">Rules to follow</h2><ul class="rules">${rules().map(r => `<li>${r}</li>`).join('')}</ul>
       <button type="button" class="btn o w" data-go="pages">Back</button><button type="button" class="link c" data-act="restart">Start again</button></aside></div>`; }
   };
   const letter = () => company()[0].toUpperCase();
-  const cover = () => { const s = system().light; return `<div class="cover" aria-hidden="true"><small>Made with Open Arena</small><b>${esc(company())}</b><span>Design System</span><i>${logo('lg-c')}</i><u>${s.swatches.map(w => `<em style="background:${w.hex}"></em>`).join('')}</u></div>`; };
+  const cover = () => { const s = system().light; return `<div class="cover" aria-hidden="true"><small>Made with Open Arena by Baskara Prabhu A</small><b>${esc(company())}</b><span>Design System</span><i>${logo('lg-c')}<s>${esc(company())}</s></i><u>${s.swatches.map(w => `<em style="background:${w.hex}"></em>`).join('')}</u></div>`; };
   const FIT = { great: ['circle-check', 'A great fit for '], fine: ['circle-check', 'Can work well for '], rare: ['alert-triangle', 'Unusual for '] };
   /* a small picture of the product, in the chosen colors */
   function mock(s, t) { const x = SAMPLE[st.a.industry], p = st.a.product, bar = [38, 62, 48, 80, 58, 92].map(h => `<i style="height:${h}%"></i>`).join('');
@@ -846,19 +1088,32 @@ window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\
   }
 
   /* ----- downloads ----- */
+  const picture = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const sizeOf = async src => { const i = await picture(src); return Math.max(i.naturalWidth, i.naturalHeight); };
+  async function thumb(s, logoSrc) { /* the small picture Figma shows for the file */
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 400; c.height = 225; x.fillStyle = '#FAFAFA'; x.fillRect(0, 0, 400, 225); x.fillStyle = '#1D1D1B'; let f = 32; do { x.font = '700 ' + f + 'px Inter, sans-serif'; f--; } while (x.measureText(company()).width > 200 && f > 12); x.fillText(company(), 24, 100); x.font = '500 14px Inter, sans-serif'; x.fillText('Design System', 24, 122);
+    if (logoSrc) { const i = await picture(logoSrc), k = 90 / Math.max(i.width, i.height); x.drawImage(i, 300 - i.width * k / 2, 95 - i.height * k / 2, i.width * k, i.height * k); }
+    s.light.swatches.forEach((w, i) => { x.fillStyle = w.hex; x.fillRect(24 + i * 23.5, 184, 23.5, 12); }); return Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), q => q.charCodeAt(0));
+  }
   async function save(kind) {
     const s = system(), o = option(), slug = company().toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') || 'design-system', said = document.getElementById('said');
     const css = K.css(s, company()), json = K.tokens(s, company()), guide = K.guide(s, { name: company(), brand: st.brand, option: o, rules: rules(), logo: st.logo, story: E.story(st.brand, st.a) });
     const bytes = u => Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0));
-    const fig = [['figma/' + slug + '-figma.json', K.figma({ name: company(), base: s.light.pick.hex, word: E.word({ id: o.id, hex: s.light.pick.hex }), brand: st.brand, logo: st.logo })], ['figma/Read me first.txt', K.HOWTO], ...Object.entries(window.PLUGIN).map(([n, t]) => ['figma/figma-plugin/' + n, t])];
-    const art = st.logo ? [[slug + '-logo.png', bytes(st.logo)]] : []; if (st.mark && st.mark.mark !== 'letter') art.push([slug + '-logo.svg', L.svg(st.mark, st.brand, letter(), s.font)]);
+    const big = kind === 'zip' || kind === 'figma', note = big ? [said, document.getElementById('figsaid')] : [said], tell = t => note.forEach(n => { if (n && n.isConnected) n.textContent = t; });
+    let fig = null; if (big) {
+      tell('Making your Figma file. This takes a few seconds…'); await new Promise(r => setTimeout(r, 60));
+      try { const job = K.figma({ name: company(), base: s.light.pick.hex, word: E.word({ id: o.id, hex: s.light.pick.hex }), brand: st.brand, logo: st.logo }); job.thumb = await thumb(s, job.logo && st.logo); if (st.logo) job.logoSize = await sizeOf(st.logo); fig = (await window.FigFile.make('open-arena.bin', job, K.zip)).file; }
+      catch (e) { console.error(e); if (kind === 'figma') return tell('The Figma file couldn’t be made. Check your connection and try again.'); }
+    }
+    const figBytes = fig && new Uint8Array(await fig.arrayBuffer());
+    const art = st.logo ? [[slug + '-logo.png', bytes(st.logo)]] : []; if (st.mark && !L.isLetter(st.mark)) art.push([slug + '-logo.svg', L.svg(st.mark, st.brand, letter(), s.font)]);
     const pack = l => K.zip(l), hosted = window.claude && window.claude.use;
-    let file = { zip: [slug + '-design-system.zip', () => pack([[slug + '.css', css], [slug + '-tokens.json', json], [slug + '-guide.html', guide], ...art, ...fig])], figma: [slug + '-figma-files.zip', () => pack(fig)], css: hosted ? [slug + '-css.zip', () => pack([[slug + '.css', css]])] : [slug + '.css', () => new Blob([css], { type: 'text/css' })], json: [slug + '-tokens.json', () => new Blob([json], { type: 'application/json' })], guide: [slug + '-guide.html', () => new Blob([guide], { type: 'text/html' })] }[kind];
+    let file = { zip: [slug + '-design-system.zip', () => pack([[slug + '.css', css], [slug + '-tokens.json', json], [slug + '-guide.html', guide], ...art, ...(fig ? [[slug + '.fig', figBytes], ['How to open in Figma.txt', K.HOWTO]] : [])])], figma: [slug + '.fig', () => fig], css: hosted ? [slug + '-css.zip', () => pack([[slug + '.css', css]])] : [slug + '.css', () => new Blob([css], { type: 'text/css' })], json: [slug + '-tokens.json', () => new Blob([json], { type: 'application/json' })], guide: [slug + '-guide.html', () => new Blob([guide], { type: 'text/html' })] }[kind];
     const data = file[1]();
     try {
       if (hosted) { const d = await dl; if (!d) throw { code: 'unavailable' }; await d.save({ filename: file[0], data }); }
       else { const u = URL.createObjectURL(data), l = document.createElement('a'); l.href = u; l.download = file[0]; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
-      said.textContent = file[0] + ' is ready.';
+      tell(file[0] + ' is ready.' + (big && !fig ? ' The Figma file couldn’t be added. Try again.' : big ? ' Import it into Figma from the home page.' : ''));
     } catch (e) { said.textContent = e.code === 'declined' ? 'Nothing was saved.' : 'Downloads don’t work in this view. Use Copy CSS.'; }
   }
   const dl = window.claude && window.claude.use ? window.claude.use('downloads') : null;
@@ -884,7 +1139,8 @@ window.PLUGIN = {"manifest.json": "{\n  \"name\": \"Open Arena Maker\",\n  \"id\
   document.addEventListener('change', e => {
     const t = e.target, n = t.name;
     if (t.id === 'file' || t.id === 'file2') return useFile(t.files[0]);
-    if (n === 'mark') { st.mark = L.ideas(company(), st.a.industry, st.a.corners, st.round)[+t.value]; paintMark(); app.querySelector('.foot .btn:last-child').textContent = 'Next: backgrounds'; return; }
+    if (n === 'want') { st.want = +t.value; return draw(); }
+    if (n === 'mark') { st.mark = L.ideas(company(), st.a.industry, st.a.corners, st.round, st.want)[+t.value]; paintMark(); app.querySelector('.foot .btn:last-child').textContent = 'Next: backgrounds'; return; }
     if (n in st.a) { st.a[n] = t.value; st.pick = 0; if (n === 'industry') st.a.red = redTip(); if (n === 'red') { colorParts(); document.getElementById(t.id).focus(); } if (n === 'product') st.lightId = st.darkId = ''; return; }
     if (n === 'op') { st.pick = +t.value; st.lightId = st.darkId = ''; colorParts(); return document.getElementById(t.id).focus(); }
     if (/^bg-/.test(n)) { st[n.slice(3) + 'Id'] = t.value; return draw(); }
