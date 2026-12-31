@@ -4,7 +4,7 @@ Make an accessible design system from your logo, or from a few questions.
 
 **Try it: https://baskaraprabhu96-beep.github.io/open-arena-maker/**
 
-Pick a color, see what it says about your business, choose backgrounds, and download a finished Figma file with 26 pages, ready-made components and 1,134 icons, all in your color, with your name and logo. No logo yet? Choose one of the suggested pictures in one, two or three colors. You also get CSS, design tokens and a guide. Every swatch is tested for contrast in light and dark.
+Pick a color, see what it says about your business, choose backgrounds, and download a finished Figma file with 26 pages, ready-made components and 1,134 icons, all in your color, with your name and logo. No logo yet? Choose one of the suggested pictures in one, two or three colors. You also get CSS, design tokens and a documentation website. Every swatch is tested for contrast in light and dark.
 
 Everything runs in the browser. Logos are never uploaded.
 
